@@ -1,0 +1,4 @@
+/* 城市旗标 / 省名的悬停提示（旗标本身画在 canvas 上） */
+#tooltip .bn-tip { font-size: 12px; color: #e9e1cc; }
+#tooltip .bn-tip.muted, #tooltip .bn-tip .muted { color: #b9ab88; }
+#tooltip .bn-low { display: inline-block; font-size: 10.5px; padding: 0 5px; border: 1px solid rgba(201,164,92,.55); border-radius: 8px; color: #ecd08e; margin-left: 3px; }

@@ -1,0 +1,51 @@
+/* 精选视角 / 叠加层 —— civlenses.js、overlays.js */
+#lensbar .more-group { margin-left: auto; padding-left: 6px; border-left: 1px solid #22384f; border-right: 0; position: sticky; right: 0; background: #0e1926; }
+#lensbar .more-btn { background: #102033; border: 1px dashed #3a5470; color: var(--muted); }
+#lensbar .more-btn:hover { color: var(--gold-2); border-color: var(--gold); }
+#lensbar .more-btn.on { background: var(--gold); color: #1b1404; border-style: solid; }
+
+#more-lenses { position: fixed; z-index: 25; max-height: min(70vh, 560px); display: flex; flex-direction: column; background: var(--panel); border: 1px solid #3a5470; border-radius: 10px; box-shadow: 0 10px 30px #000c; }
+#more-lenses .ml-head { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid #22384f; }
+#more-lenses input { flex: 1; min-width: 0; background: #0c1724; border: 1px solid var(--line); color: var(--text); padding: 6px 10px; border-radius: 14px; outline: none; font: inherit; }
+#more-lenses input:focus { border-color: var(--gold); }
+#more-lenses .ml-x { background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; padding: 0 4px; }
+#more-lenses .ml-body { overflow: auto; padding: 4px 8px 10px; }
+#more-lenses .ml-gt { font-size: 11.5px; color: var(--gold); margin: 8px 0 4px; letter-spacing: 1px; }
+#more-lenses .ml-g button { background: #15263a; border: 1px solid #27405a; border-radius: 12px; padding: 2px 9px; margin: 0 4px 4px 0; font-size: 12px; }
+#more-lenses .ml-g button:hover { border-color: var(--gold); color: var(--gold-2); }
+#more-lenses .ml-g button.on { background: var(--gold); color: #1b1404; border-color: var(--gold); }
+
+/* 图例扩展 */
+#legend { max-height: calc(100% - 24px); overflow: auto; }
+#legend .lt { cursor: pointer; }
+#legend .lx-subs { display: flex; flex-wrap: wrap; gap: 4px; margin: 7px 0 2px; }
+#legend .lx-subs button { background: #15263a; border: 1px solid #27405a; border-radius: 11px; padding: 1px 8px; font-size: 11.5px; color: var(--text); }
+#legend .lx-subs button:hover { border-color: var(--gold); }
+#legend .lx-subs button.on { background: var(--gold); color: #1b1404; border-color: var(--gold); font-weight: 600; }
+#legend .lx-meta { margin-top: 7px; padding-top: 6px; border-top: 1px solid #22384f; font-size: 11px; color: var(--muted); line-height: 1.45; }
+#legend .lx-meta b { color: #c9b98f; font-weight: 600; margin-right: 5px; }
+#legend .lx-cats { display: grid; grid-template-columns: repeat(2, auto); gap: 2px 12px; margin-top: 6px; font-size: 11.5px; }
+#legend .lx-cats i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+#legend .lx-res { margin-top: 6px; font-size: 11.5px; line-height: 1.7; }
+#legend .lx-res b { display: block; font-size: 11px; }
+#legend .lx-res span { display: inline-block; margin-right: 8px; white-space: nowrap; cursor: help; }
+#legend .lx-res small { color: var(--muted); margin-left: 2px; font-size: 10px; }
+#legend.collapsed > :not(.lt) { display: none; }
+#legend.collapsed .lt { margin-bottom: 0; }
+#legend .lt::after { content: ' ▾'; color: var(--muted); font-size: 10px; }
+#legend.collapsed .lt::after { content: ' ▸'; }
+
+#tooltip .tt-sub { color: var(--muted); font-size: 11.5px; margin-top: 2px; line-height: 1.45; }
+
+@media (max-width: 720px) {
+  #legend { max-height: 30vh; max-width: calc(100vw - 70px); font-size: 11px; padding: 7px 9px; }
+  #legend.expanded { max-height: 60vh; }
+  #legend .cats { gap: 0 8px; }
+  /* 手机：默认只显示色带/类别，点标题展开说明与来源 */
+  #legend:not(.expanded) .src, #legend:not(.expanded) .lx-meta, #legend:not(.expanded) .lx-res { display: none; }
+  #legend .lt::after { content: ' ⓘ'; }
+  #legend.collapsed > :not(.lt) { display: revert; }
+  #legend .lx-meta { font-size: 10.5px; }
+  #lensbar .more-group { position: sticky; right: 0; box-shadow: -10px 0 10px -4px #0e1926; }
+}
+/* 网格列 minmax(0,1fr) 的布局修正已移到 style.css */

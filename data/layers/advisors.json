@@ -1,0 +1,2626 @@
+{
+ "id": "advisors",
+ "title": "顾问",
+ "year": "随各领域图层",
+ "sources": [
+  {
+   "name": "本项目各领域图层现算（data/layers/*.json，含 civ.json）",
+   "publisher": "chinaciv pipeline/85-advisors.mjs",
+   "url": "sources/civ.md",
+   "license": "随各图层",
+   "retrieved": "2026-11-26"
+  }
+ ],
+ "method": "每条洞见的数字都由 pipeline/85-advisors.mjs 从图层字段现算；相关系数为 Pearson r（n 为参与的单位数），只说明相关不说明因果。胡焕庸线取黑河（127.50°E, 50.25°N）—腾冲（98.49°E, 25.02°N）在本网格 Albers 等积圆锥投影上的直线，按格中心所在侧划分。",
+ "huLine": {
+  "a": [
+   98.49,
+   25.02
+  ],
+  "b": [
+   127.5,
+   50.25
+  ]
+ },
+ "advisors": [
+  {
+   "id": "science",
+   "name": "科技顾问",
+   "icon": "🔬",
+   "domain": "科技",
+   "color": "#5fb3d9",
+   "motto": "知识就是力量。"
+  },
+  {
+   "id": "economy",
+   "name": "经济顾问",
+   "icon": "💰",
+   "domain": "金币",
+   "color": "#e8b64c",
+   "motto": "国库充盈，方能远图。"
+  },
+  {
+   "id": "agriculture",
+   "name": "农业顾问",
+   "icon": "🌾",
+   "domain": "食物",
+   "color": "#8bc34a",
+   "motto": "民以食为天。"
+  },
+  {
+   "id": "industry",
+   "name": "工业顾问",
+   "icon": "⚙️",
+   "domain": "生产力",
+   "color": "#e0804c",
+   "motto": "工欲善其事，必先利其器。"
+  },
+  {
+   "id": "culture",
+   "name": "文化顾问",
+   "icon": "🏛️",
+   "domain": "文化",
+   "color": "#c77dff",
+   "motto": "文以载道。"
+  },
+  {
+   "id": "religion",
+   "name": "宗教顾问",
+   "icon": "🕯️",
+   "domain": "信仰",
+   "color": "#f0e6a0",
+   "motto": "信仰的版图同样真实。"
+  },
+  {
+   "id": "population",
+   "name": "人口顾问",
+   "icon": "👥",
+   "domain": "人口",
+   "color": "#ff8fa3",
+   "motto": "人是一切的根本。"
+  },
+  {
+   "id": "hazards",
+   "name": "环境与灾害顾问",
+   "icon": "🌋",
+   "domain": "灾害·气候",
+   "color": "#e0604c",
+   "motto": "敬畏自然。"
+  },
+  {
+   "id": "transport",
+   "name": "交通与贸易顾问",
+   "icon": "🚄",
+   "domain": "交通·贸易",
+   "color": "#4dd0c0",
+   "motto": "路通则商通。"
+  }
+ ],
+ "insights": [
+  {
+   "id": "science-1",
+   "advisor": "science",
+   "kind": "ranking",
+   "title": "R&D 经费：三省占全国近四成",
+   "text": "2025 年研发经费前三：广东省 5510 亿元、江苏省 4948 亿元、北京市 3696 亿元，合计占 31 省总额 39,290 亿元的 36.0%。",
+   "evidence": [
+    {
+     "layer": "science",
+     "level": "province",
+     "field": "rd2025",
+     "label": "R&D 经费"
+    }
+   ],
+   "sources": [
+    "教育部",
+    "Wikimedia",
+    "OpenStreetMap contributors",
+    "OpenStreetMap Foundation",
+    "维基百科（原始：教育部 2022-02 公布）"
+   ],
+   "resolution": "省级统计值（科技经费投入统计公报）；地图上的格值是按人口与科研机构摊分的模型值。",
+   "action": {
+    "lens": "auto:science.rdModel",
+    "lensField": "science.rdModel",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 440000
+    }
+   }
+  },
+  {
+   "id": "science-2",
+   "advisor": "science",
+   "kind": "contrast",
+   "title": "研发强度：北京市是西藏自治区的 26 倍",
+   "text": "R&D 投入强度（R&D 经费 / GDP）最高的是北京市 7.1%，其次上海市 4.55%、广东省 3.78%；最低的是西藏自治区 0.27%。",
+   "evidence": [
+    {
+     "layer": "science",
+     "level": "province",
+     "field": "rdIntensity2025",
+     "label": "R&D 投入强度"
+    }
+   ],
+   "sources": [
+    "教育部",
+    "Wikimedia",
+    "OpenStreetMap contributors",
+    "OpenStreetMap Foundation",
+    "维基百科（原始：教育部 2022-02 公布）"
+   ],
+   "resolution": "省级统计值。",
+   "action": {
+    "lens": "auto:science.rdIntensity",
+    "lensField": "science.rdIntensity",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 110000
+    }
+   }
+  },
+  {
+   "id": "science-3",
+   "advisor": "science",
+   "kind": "outlier",
+   "title": "北京市独占全国 24% 的双一流高校",
+   "text": "全国 2951 所普通高校中，最多的城市是北京市 92 所、武汉市 81 所、广州市 80 所、重庆市 77 所、郑州市 72 所。双一流高校更集中：北京市一地 34 所，占全国 144 所的 23.6%。",
+   "evidence": [
+    {
+     "layer": "science",
+     "level": "city",
+     "field": "univCount",
+     "label": "普通高校数"
+    },
+    {
+     "layer": "science",
+     "level": "city",
+     "field": "univDoubleFirst",
+     "label": "双一流高校数"
+    }
+   ],
+   "sources": [
+    "教育部",
+    "Wikimedia",
+    "OpenStreetMap contributors",
+    "OpenStreetMap Foundation",
+    "维基百科（原始：教育部 2022-02 公布）"
+   ],
+   "resolution": "高校按校址坐标落到城市（点数据）。",
+   "action": {
+    "lens": "auto:science.univDoubleFirst",
+    "lensField": "science.univDoubleFirst",
+    "lensAlt": [
+     "science.univCount"
+    ],
+    "place": {
+     "kind": "city",
+     "ad": 110000
+    }
+   }
+  },
+  {
+   "id": "science-4",
+   "advisor": "science",
+   "kind": "outlier",
+   "title": "海淀区：一个区的 Nature Index 份额占全国 11%",
+   "text": "按机构所在县区汇总，Nature Index 份额最高的是北京市海淀区（4180），占全国合计 38,800 的 10.8%；其后是江苏省南京市鼓楼区（1890）、浙江省杭州市西湖区（1640）、上海市杨浦区（1530）。全国重点实验室最多的县区是北京市海淀区，45 个。",
+   "evidence": [
+    {
+     "layer": "science",
+     "level": "county",
+     "field": "natureIndexShare",
+     "label": "Nature Index 份额"
+    },
+    {
+     "layer": "science",
+     "level": "county",
+     "field": "keyLabs",
+     "label": "全国重点实验室数"
+    }
+   ],
+   "sources": [
+    "教育部",
+    "Wikimedia",
+    "OpenStreetMap contributors",
+    "OpenStreetMap Foundation",
+    "维基百科（原始：教育部 2022-02 公布）"
+   ],
+   "resolution": "机构点位按坐标落县。",
+   "action": {
+    "lens": "auto:science.natureIndexShare",
+    "lensField": "science.natureIndexShare",
+    "lensAlt": [],
+    "place": {
+     "kind": "county",
+     "ad": 110108
+    }
+   }
+  },
+  {
+   "id": "science-5",
+   "advisor": "science",
+   "kind": "correlation",
+   "title": "研发强度与人均 GDP：r = +0.84（31 省）",
+   "text": "跨省看，R&D 投入强度与 2025 年人均地区生产总值强正相关（Pearson r = +0.84，n = 31）。越富的省份把越大比例的 GDP 投入研发——但这只是相关，不说明因果方向。",
+   "evidence": [
+    {
+     "layer": "science",
+     "level": "province",
+     "field": "rdIntensity2025",
+     "label": "R&D 投入强度"
+    },
+    {
+     "layer": "economy",
+     "level": "province",
+     "field": "gdpPerCapita2025",
+     "label": "人均地区生产总值 2025"
+    }
+   ],
+   "sources": [
+    "教育部",
+    "Wikimedia",
+    "OpenStreetMap contributors",
+    "OpenStreetMap Foundation",
+    "维基百科（原始：教育部 2022-02 公布）"
+   ],
+   "resolution": "省级统计值。",
+   "stats": {
+    "r": 0.839,
+    "n": 31
+   },
+   "action": {
+    "lens": "auto:science.rdIntensity",
+    "lensField": "science.rdIntensity",
+    "lensAlt": [],
+    "place": null
+   }
+  },
+  {
+   "id": "science-6",
+   "advisor": "science",
+   "kind": "correlation",
+   "title": "科技产出前五城占全国 33%",
+   "text": "《文明》科技点（50% R&D 摊分 + 35% 科研机构 + 15% Nature Index）前五：北京市 12,700、上海市 7490、南京市 5160、深圳市 4240、广州市 3630，合计占全国 33.2%。科技点与 GDP 在对数尺度上强正相关（r = +0.90，n = 366 个地级单位）。",
+   "evidence": [
+    {
+     "layer": "civ",
+     "level": "city",
+     "field": "science",
+     "label": "科技"
+    },
+    {
+     "layer": "economy",
+     "level": "city",
+     "field": "gdp2025",
+     "label": "地区生产总值 2025"
+    }
+   ],
+   "sources": [
+    "国家统计局等（本项目合成，详见百科）",
+    "教育部",
+    "Wikimedia",
+    "OpenStreetMap contributors",
+    "OpenStreetMap Foundation"
+   ],
+   "resolution": "科技点是合成指标（权重为设计选择，见 sources/civ.md）。",
+   "stats": {
+    "r": 0.899,
+    "n": 366
+   },
+   "action": {
+    "lens": "auto:civ.science",
+    "lensField": "civ.science",
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 110000
+    }
+   }
+  },
+  {
+   "id": "science-7",
+   "advisor": "science",
+   "kind": "regional",
+   "title": "胡焕庸线东南：92.7% 的高校",
+   "text": "沿黑河—腾冲线把格子分成两半：东南侧集中了 92.7% 的普通高校（2737 所 vs 西北 214 所），与人口份额 93.6% 几乎一致——高校跟着人走。",
+   "evidence": [
+    {
+     "layer": "science",
+     "level": "hex",
+     "field": "univCount",
+     "label": "普通高校数"
+    },
+    {
+     "layer": "population",
+     "level": "hex",
+     "field": "pop",
+     "label": "人口（2025）"
+    }
+   ],
+   "sources": [
+    "教育部",
+    "Wikimedia",
+    "OpenStreetMap contributors",
+    "OpenStreetMap Foundation",
+    "维基百科（原始：教育部 2022-02 公布）"
+   ],
+   "resolution": "按格中心所在侧划分；跨线的格整体归入一侧。",
+   "action": {
+    "lens": "auto:science.univCount",
+    "lensField": "science.univCount",
+    "lensAlt": [],
+    "place": null
+   }
+  },
+  {
+   "id": "science-8",
+   "advisor": "science",
+   "kind": "outlier",
+   "title": "北京市：每 7.8 名就业者就有 1 名科技人员",
+   "text": "七普长表中，科研人员 + 工程技术人员 + IT 服务人员占就业比例最高的地级单位是北京市（每 7.8 人 1 名）、上海市（每 10 人 1 名）、南京市（每 11 人 1 名）；最低的是绥化市（每 118 人 1 名）。",
+   "evidence": [
+    {
+     "layer": "census",
+     "level": "city",
+     "field": "sciOneIn",
+     "label": "每N名就业者有1名科研/工程技术/IT人员"
+    }
+   ],
+   "sources": [
+    "国家统计局 / 国务院第七次全国人口普查领导小组办公室",
+    "河北省统计局",
+    "辽宁省统计局",
+    "吉林省统计局",
+    "黑龙江省统计局"
+   ],
+   "resolution": "仅 124 个地级单位有七普长表职业数据（10% 抽样）。",
+   "action": {
+    "lens": null,
+    "lensField": null,
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 110000
+    }
+   }
+  },
+  {
+   "id": "economy-9",
+   "advisor": "economy",
+   "kind": "ranking",
+   "title": "五省贡献全国 40% 的 GDP",
+   "text": "2025 年地区生产总值前五：广东省 146,000 亿元、江苏省 142,000 亿元、山东省 103,000 亿元、浙江省 94,500 亿元、四川省 67,700 亿元，合计占 31 省总和 1,390,000 亿元 的 39.7%。最小的西藏自治区为 3030 亿元。",
+   "evidence": [
+    {
+     "layer": "economy",
+     "level": "province",
+     "field": "gdp2025",
+     "label": "地区生产总值 2025"
+    }
+   ],
+   "sources": [
+    "国家统计局",
+    "福州标点文化传播有限公司（汇编各省市统计局公报/统计数据）",
+    "湖北省统计局",
+    "广东省统计局",
+    "山东省统计局"
+   ],
+   "resolution": "省级统计值。",
+   "action": {
+    "lens": "auto:civ.gold",
+    "lensField": "civ.gold",
+    "lensAlt": [
+     "economy.gdp"
+    ],
+    "place": {
+     "kind": "province",
+     "ad": 440000
+    }
+   }
+  },
+  {
+   "id": "economy-10",
+   "advisor": "economy",
+   "kind": "contrast",
+   "title": "人均 GDP：北京市是甘肃省的 4.3 倍",
+   "text": "2025 年人均地区生产总值最高的是北京市 23.9 万元、上海市 22.8 万元、江苏省 16.7 万元；最低的是黑龙江省 5.6 万元、甘肃省 5.59 万元。",
+   "evidence": [
+    {
+     "layer": "economy",
+     "level": "province",
+     "field": "gdpPerCapita2025",
+     "label": "人均地区生产总值 2025"
+    }
+   ],
+   "sources": [
+    "国家统计局",
+    "福州标点文化传播有限公司（汇编各省市统计局公报/统计数据）",
+    "湖北省统计局",
+    "广东省统计局",
+    "山东省统计局"
+   ],
+   "resolution": "省级统计值。",
+   "action": {
+    "lens": "auto:civ.gold",
+    "lensField": "civ.gold",
+    "lensAlt": [
+     "economy.gdp"
+    ],
+    "place": {
+     "kind": "province",
+     "ad": 110000
+    }
+   }
+  },
+  {
+   "id": "economy-11",
+   "advisor": "economy",
+   "kind": "outlier",
+   "title": "350 个县区产出全国一半 GDP",
+   "text": "把 2847 个县级单位按 2024 年 GDP 排序：前 1%（29 个）占 12.4%，前 10%（285 个）占 45.4%；只需前 350 个（12.3%）就凑够全国一半。榜首是上海市浦东新区 17,500 亿元、北京市海淀区 12,900 亿元、广东省东莞市 12,300 亿元。",
+   "evidence": [
+    {
+     "layer": "economy",
+     "level": "county",
+     "field": "gdp2024",
+     "label": "地区生产总值 2024"
+    },
+    {
+     "layer": "economy",
+     "level": "county",
+     "field": "gdpMethod",
+     "label": "县级 GDP 取得方式"
+    }
+   ],
+   "sources": [
+    "国家统计局",
+    "福州标点文化传播有限公司（汇编各省市统计局公报/统计数据）",
+    "湖北省统计局",
+    "广东省统计局",
+    "山东省统计局"
+   ],
+   "resolution": "县级 GDP 只有 331 个为官方实报，其余多为在地级市内按 Chen 2022 栅格与七普人口估算（见 gdpMethod）。",
+   "action": {
+    "lens": "auto:civ.gold",
+    "lensField": "civ.gold",
+    "lensAlt": [
+     "economy.gdp"
+    ],
+    "place": {
+     "kind": "county",
+     "ad": 310115
+    }
+   }
+  },
+  {
+   "id": "economy-12",
+   "advisor": "economy",
+   "kind": "outlier",
+   "title": "实报县里人均 GDP 最高：南山区",
+   "text": "只看 GDP 为官方实报的县级单位（330 个，人口 ≥ 5 万），2024 GDP ÷ 七普人口最高的是广东省深圳市南山区（52.9 万元）、广东省深圳市福田区（38.3 万元）、广东省广州市黄埔区（34.3 万元）；最低是广东省梅州市五华县（2.2 万元），相差 24 倍。",
+   "evidence": [
+    {
+     "layer": "economy",
+     "level": "county",
+     "field": "gdp2024",
+     "label": "地区生产总值 2024"
+    },
+    {
+     "layer": "economy",
+     "level": "county",
+     "field": "gdpMethod",
+     "label": "县级 GDP 取得方式"
+    },
+    {
+     "layer": "population",
+     "level": "county",
+     "field": "pop2020",
+     "label": "七普常住人口"
+    }
+   ],
+   "sources": [
+    "国家统计局",
+    "福州标点文化传播有限公司（汇编各省市统计局公报/统计数据）",
+    "湖北省统计局",
+    "广东省统计局",
+    "山东省统计局"
+   ],
+   "resolution": "分母用 2020 年七普人口（与 2024 GDP 年份不同，人口流入区会偏高）；估算县不参与，避免模型自证。",
+   "action": {
+    "lens": "auto:civ.gold",
+    "lensField": "civ.gold",
+    "lensAlt": [
+     "economy.gdp"
+    ],
+    "place": {
+     "kind": "county",
+     "ad": 440305
+    }
+   }
+  },
+  {
+   "id": "economy-13",
+   "advisor": "economy",
+   "kind": "regional",
+   "title": "胡焕庸线东南：43% 的国土，94% 的 GDP",
+   "text": "东南侧面积 412 万km²（43.4%），人口 93.6%，2025 GDP 94.3%。西北侧地均 GDP 只有东南侧的 4.6%；人均 GDP 是东南侧的 88.1%。",
+   "evidence": [
+    {
+     "layer": "economy",
+     "level": "hex",
+     "field": "gdp",
+     "label": "GDP 2025"
+    },
+    {
+     "layer": "population",
+     "level": "hex",
+     "field": "pop",
+     "label": "人口（2025）"
+    }
+   ],
+   "sources": [
+    "国家统计局",
+    "福州标点文化传播有限公司（汇编各省市统计局公报/统计数据）",
+    "湖北省统计局",
+    "广东省统计局",
+    "山东省统计局"
+   ],
+   "resolution": "格级 GDP 为县级 GDP 摊分，按格中心所在侧划分。",
+   "stats": {
+    "eastAreaShare": 0.4343,
+    "eastPopShare": 0.9358,
+    "eastGdpShare": 0.943
+   },
+   "action": {
+    "lens": "auto:civ.gold",
+    "lensField": "civ.gold",
+    "lensAlt": [
+     "economy.gdp"
+    ],
+    "place": null
+   }
+  },
+  {
+   "id": "economy-14",
+   "advisor": "economy",
+   "kind": "ranking",
+   "title": "北京市坐拥 44 家世界 500 强总部",
+   "text": "数据中大陆世界 500 强总部共 108 家，分布在 30 个城市：北京市 44 家、深圳市 9 家、上海市 8 家、杭州市 8 家。A 股上市公司最多的是北京市 479 家、上海市 447 家、深圳市 433 家（全国 5567 家）。",
+   "evidence": [
+    {
+     "layer": "cities",
+     "level": "city",
+     "field": "fortune500",
+     "label": "世界500强总部（2026）"
+    },
+    {
+     "layer": "cities",
+     "level": "city",
+     "field": "listedA",
+     "label": "A股上市公司"
+    }
+   ],
+   "sources": [
+    "阿里云 DataV",
+    "Wikidata",
+    "GeoNames",
+    "第一财经·新一线城市研究所",
+    "工业和信息化部"
+   ],
+   "resolution": "按总部注册地落到城市。",
+   "action": {
+    "lens": "auto:cities.listedA",
+    "lensField": "cities.listedA",
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 110000
+    }
+   }
+  },
+  {
+   "id": "economy-15",
+   "advisor": "economy",
+   "kind": "correlation",
+   "title": "人均 GDP 与收入同向，但收入占比差很多：r = +0.83",
+   "text": "地级市人均 GDP 与居民人均可支配收入在对数尺度上强正相关（r = +0.83，n = 202）。收入占人均 GDP 比例最高的是贵港市（87%）、玉林市（86%），最低的是鄂尔多斯市（21%）、榆林市（17%）——资源型、重工业城市的产值更多留在企业而非居民。",
+   "evidence": [
+    {
+     "layer": "economy",
+     "level": "city",
+     "field": "gdpPerCapita",
+     "label": "人均地区生产总值（最新）"
+    },
+    {
+     "layer": "livelihood",
+     "level": "city",
+     "field": "income",
+     "label": "居民人均可支配收入"
+    }
+   ],
+   "sources": [
+    "国家统计局",
+    "福州标点文化传播有限公司（汇编各省市统计局公报/统计数据）",
+    "湖北省统计局",
+    "广东省统计局",
+    "山东省统计局"
+   ],
+   "resolution": "只有同时公布两项的 202 个地级单位参与；收入年份 2023–2024 混合。",
+   "stats": {
+    "r": 0.834,
+    "n": 202
+   },
+   "action": {
+    "lens": "auto:livelihood.income",
+    "lensField": "livelihood.income",
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 610800
+    }
+   }
+  },
+  {
+   "id": "agriculture-16",
+   "advisor": "agriculture",
+   "kind": "ranking",
+   "title": "黑龙江省产粮全国第一",
+   "text": "2025 年粮食总产量前三：黑龙江省 8200 万吨、河南省 6755 万吨、山东省 5711 万吨，合计占全国 71,488 万吨的 28.9%。最少的是北京市，59.6 万吨。",
+   "evidence": [
+    {
+     "layer": "agriculture",
+     "level": "province",
+     "field": "grainOutput2025",
+     "label": "粮食总产量 2025（统计局）"
+    }
+   ],
+   "sources": [
+    "FAO / IIASA",
+    "FAO (Harvard Dataverse)",
+    "国家统计局",
+    "Wikipedia",
+    "黑龙江省统计局"
+   ],
+   "resolution": "省级统计值（国家统计局公告）；格级粮食是 SPAM2010 作物格局校准到 2025 省总量的模型值。",
+   "action": {
+    "lens": "auto:agriculture.grain",
+    "lensField": "agriculture.grain",
+    "lensAlt": [
+     "civ.food"
+    ],
+    "place": {
+     "kind": "province",
+     "ad": 230000
+    }
+   }
+  },
+  {
+   "id": "agriculture-17",
+   "advisor": "agriculture",
+   "kind": "contrast",
+   "title": "人均粮食：黑龙江省 2733 公斤，北京市仅 27 公斤",
+   "text": "2025 粮食产量 ÷ 2025 年末常住人口：最高黑龙江省 2733 公斤、吉林省 1898 公斤、内蒙古自治区 1771 公斤，全国约 510 公斤；最低浙江省 99 公斤、上海市 42 公斤、北京市 27 公斤。粮仓在东北与中原，消费在沿海。",
+   "evidence": [
+    {
+     "layer": "agriculture",
+     "level": "province",
+     "field": "grainOutput2025",
+     "label": "粮食总产量 2025（统计局）"
+    },
+    {
+     "layer": "population",
+     "level": "province",
+     "field": "pop2025",
+     "label": "2025 年末常住人口"
+    }
+   ],
+   "sources": [
+    "FAO / IIASA",
+    "FAO (Harvard Dataverse)",
+    "国家统计局",
+    "Wikipedia",
+    "黑龙江省统计局"
+   ],
+   "resolution": "省级；产量 2025 年、人口 2025 年末。",
+   "action": {
+    "lens": "auto:agriculture.grain",
+    "lensField": "agriculture.grain",
+    "lensAlt": [
+     "civ.food"
+    ],
+    "place": {
+     "kind": "province",
+     "ad": 230000
+    }
+   }
+  },
+  {
+   "id": "agriculture-18",
+   "advisor": "agriculture",
+   "kind": "outlier",
+   "title": "单产冠军：新疆维吾尔自治区 8292 公斤/公顷",
+   "text": "2025 年粮食单产最高新疆维吾尔自治区 8292、上海市 7899、吉林省 7431（公斤/公顷）；最低贵州省 4215、青海省 3919，相差 2.1 倍。",
+   "evidence": [
+    {
+     "layer": "agriculture",
+     "level": "province",
+     "field": "grainYield2025",
+     "label": "粮食单产 2025（统计局）"
+    }
+   ],
+   "sources": [
+    "FAO / IIASA",
+    "FAO (Harvard Dataverse)",
+    "国家统计局",
+    "Wikipedia",
+    "黑龙江省统计局"
+   ],
+   "resolution": "省级统计值。",
+   "action": {
+    "lens": "auto:agriculture.grain",
+    "lensField": "agriculture.grain",
+    "lensAlt": [
+     "civ.food"
+    ],
+    "place": {
+     "kind": "province",
+     "ad": 650000
+    }
+   }
+  },
+  {
+   "id": "agriculture-19",
+   "advisor": "agriculture",
+   "kind": "outlier",
+   "title": "新疆维吾尔自治区：全国 93% 的棉花",
+   "text": "2025 年全国棉花 664 万吨，新疆维吾尔自治区一省 616.5 万吨，占 92.8%；第二名山东省仅 12.8 万吨。",
+   "evidence": [
+    {
+     "layer": "agriculture",
+     "level": "province",
+     "field": "cottonOutput2025",
+     "label": "棉花产量 2025（统计局）"
+    }
+   ],
+   "sources": [
+    "FAO / IIASA",
+    "FAO (Harvard Dataverse)",
+    "国家统计局",
+    "Wikipedia",
+    "黑龙江省统计局"
+   ],
+   "resolution": "省级统计值。",
+   "action": {
+    "lens": "auto:agriculture.cotton",
+    "lensField": "agriculture.cotton",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 650000
+    }
+   }
+  },
+  {
+   "id": "agriculture-20",
+   "advisor": "agriculture",
+   "kind": "ranking",
+   "title": "产粮第一县（模型）：五常市",
+   "text": "按格网模型汇总到县，粮食产量最高的是黑龙江省哈尔滨市五常市（32.8 亿公斤）、吉林省长春市榆树市（31.3 亿公斤）、黑龙江省双鸭山市宝清县（31.1 亿公斤）、黑龙江省鸡西市密山市（30.8 亿公斤）。前 100 个县占全国模型总量的 19.9%。",
+   "evidence": [
+    {
+     "layer": "agriculture",
+     "level": "county",
+     "field": "grain",
+     "label": "粮食产量（模型）"
+    }
+   ],
+   "sources": [
+    "FAO / IIASA",
+    "FAO (Harvard Dataverse)",
+    "国家统计局",
+    "Wikipedia",
+    "黑龙江省统计局"
+   ],
+   "resolution": "县值是 SPAM2010 作物格局 × 2025 省总量的模型分配，不是县统计数；面积大的县天然靠前。",
+   "action": {
+    "lens": "auto:agriculture.grain",
+    "lensField": "agriculture.grain",
+    "lensAlt": [
+     "civ.food"
+    ],
+    "place": {
+     "kind": "county",
+     "ad": 230184
+    }
+   }
+  },
+  {
+   "id": "agriculture-21",
+   "advisor": "agriculture",
+   "kind": "outlier",
+   "title": "双湖县：每人 72 只羊",
+   "text": "GLW4 2015 牲畜格网汇总到县，羊（绵羊+山羊）÷ 人口最高的是西藏自治区那曲市双湖县（每人 72 只）、内蒙古自治区锡林郭勒盟苏尼特左旗（每人 56 只）、内蒙古自治区锡林郭勒盟阿巴嘎旗（每人 55 只）。",
+   "evidence": [
+    {
+     "layer": "agriculture",
+     "level": "county",
+     "field": "sheep",
+     "label": "绵羊 GLW4 2015"
+    },
+    {
+     "layer": "agriculture",
+     "level": "county",
+     "field": "goats",
+     "label": "山羊 GLW4 2015"
+    },
+    {
+     "layer": "agriculture",
+     "level": "county",
+     "field": "pigs",
+     "label": "猪 GLW4 2015"
+    },
+    {
+     "layer": "population",
+     "level": "county",
+     "field": "pop2020",
+     "label": "七普常住人口"
+    }
+   ],
+   "sources": [
+    "FAO / IIASA",
+    "FAO (Harvard Dataverse)",
+    "国家统计局",
+    "Wikipedia",
+    "黑龙江省统计局"
+   ],
+   "resolution": "牲畜为 2015 年 5′ 栅格模型（存栏密度），人口 2020；仅人口 ≥ 1 万的县。",
+   "action": {
+    "lens": "auto:agriculture.sheep",
+    "lensField": "agriculture.sheep",
+    "lensAlt": [],
+    "place": {
+     "kind": "county",
+     "ad": 540630
+    }
+   }
+  },
+  {
+   "id": "agriculture-22",
+   "advisor": "agriculture",
+   "kind": "correlation",
+   "title": "降水越多的县稻谷占比越高：r = +0.86",
+   "text": "跨县看，年降水量与耕地比例弱负相关（r = −0.31，n = 2846）——耕地更多由地形决定；但降水与稻谷占粮食比重强正相关（r = +0.86，n = 2763），南稻北麦一目了然。",
+   "evidence": [
+    {
+     "layer": "terrain",
+     "level": "county",
+     "field": "precip",
+     "label": "年降水量（1970–2000 常年值）"
+    },
+    {
+     "layer": "terrain",
+     "level": "county",
+     "field": "cropFrac",
+     "label": "耕地比例"
+    },
+    {
+     "layer": "agriculture",
+     "level": "county",
+     "field": "rice",
+     "label": "稻谷（模型）"
+    },
+    {
+     "layer": "agriculture",
+     "level": "county",
+     "field": "grain",
+     "label": "粮食产量（模型）"
+    }
+   ],
+   "sources": [
+    "Mapzen / AWS Open Data（底层 SRTM、GMTED2010、ETOPO1 等）",
+    "European Space Agency",
+    "Natural Earth",
+    "WWF / HydroSHEDS (Lehner & Grill 2013)",
+    "WorldClim (Fick & Hijmans 2017)"
+   ],
+   "resolution": "降水为 1970–2000 常年值；作物结构为模型县值。",
+   "stats": {
+    "r": 0.859,
+    "n": 2763
+   },
+   "action": {
+    "lens": "auto:agriculture.rice",
+    "lensField": "agriculture.rice",
+    "lensAlt": [],
+    "place": null
+   }
+  },
+  {
+   "id": "agriculture-23",
+   "advisor": "agriculture",
+   "kind": "regional",
+   "title": "胡焕庸线东南：92% 的粮食，西北：13% 的牲畜",
+   "text": "东南侧（43.4% 的国土）产出 91.5% 的粮食；西北侧粮食仅 8.5%，却拥有 13.4% 的牲畜单位——农耕与游牧的分界在数据里依旧清晰。",
+   "evidence": [
+    {
+     "layer": "agriculture",
+     "level": "hex",
+     "field": "grain",
+     "label": "粮食产量"
+    },
+    {
+     "layer": "agriculture",
+     "level": "hex",
+     "field": "livestockUnits",
+     "label": "牲畜单位"
+    }
+   ],
+   "sources": [
+    "FAO / IIASA",
+    "FAO (Harvard Dataverse)",
+    "国家统计局",
+    "Wikipedia",
+    "黑龙江省统计局"
+   ],
+   "resolution": "格级模型值，按格中心所在侧划分。",
+   "action": {
+    "lens": "auto:agriculture.livestockUnits",
+    "lensField": "agriculture.livestockUnits",
+    "lensAlt": [],
+    "place": null
+   }
+  },
+  {
+   "id": "industry-24",
+   "advisor": "industry",
+   "kind": "ranking",
+   "title": "生产力之都：鄂尔多斯市",
+   "text": "《文明》生产力点（60% 第二产业增加值 + 21% 发电 + 19% 采掘）前五：鄂尔多斯市 1910、深圳市 1840、重庆市 1830、上海市 1700、苏州市 1700，合计 9.0%（全国 = 100,000 点）。",
+   "evidence": [
+    {
+     "layer": "civ",
+     "level": "city",
+     "field": "production",
+     "label": "生产力"
+    }
+   ],
+   "sources": [
+    "国家统计局等（本项目合成，详见百科）",
+    "国家统计局",
+    "福州标点文化传播有限公司（汇编各省市统计局公报/统计数据）",
+    "湖北省统计局",
+    "广东省统计局"
+   ],
+   "resolution": "合成指标；第二产业为县级 GDP × 产业占比，权重为设计选择。",
+   "action": {
+    "lens": "auto:civ.production",
+    "lensField": "civ.production",
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 150600
+    }
+   }
+  },
+  {
+   "id": "industry-25",
+   "advisor": "industry",
+   "kind": "contrast",
+   "title": "工业比重最高：福建省 42%",
+   "text": "2025 年第二产业增加值占 GDP 比重最高的是福建省 42.4%、内蒙古自治区 42.3%、江苏省 42.2%，最低的是海南省 18.1%、北京市 13.8%。总量上，第二产业最大的是江苏省 60,000 亿元、广东省 55,000 亿元、山东省 40,500 亿元。",
+   "evidence": [
+    {
+     "layer": "economy",
+     "level": "province",
+     "field": "secondary2025",
+     "label": "第二产业增加值 2025"
+    },
+    {
+     "layer": "economy",
+     "level": "province",
+     "field": "gdp2025",
+     "label": "地区生产总值 2025"
+    }
+   ],
+   "sources": [
+    "国家统计局",
+    "福州标点文化传播有限公司（汇编各省市统计局公报/统计数据）",
+    "湖北省统计局",
+    "广东省统计局",
+    "山东省统计局"
+   ],
+   "resolution": "省级统计值。",
+   "action": {
+    "lens": "auto:economy.gdpSecondary",
+    "lensField": "economy.gdpSecondary",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 350000
+    }
+   }
+  },
+  {
+   "id": "industry-26",
+   "advisor": "industry",
+   "kind": "ranking",
+   "title": "三省挖出全国 70% 的煤",
+   "text": "2024 年原煤产量：内蒙古自治区 13 亿吨、山西省 12.8 亿吨、陕西省 7.82 亿吨，合计占有数据省份总和 47.8 亿吨的 70.3%。",
+   "evidence": [
+    {
+     "layer": "energy",
+     "level": "province",
+     "field": "coalOutput2024",
+     "label": "原煤产量（2024）"
+    }
+   ],
+   "sources": [
+    "World Resources Institute",
+    "Ember",
+    "国家统计局",
+    "U.S. Geological Survey",
+    "OpenStreetMap contributors"
+   ],
+   "resolution": "省级统计值（23 省有产量）；地图上的格值是按煤矿点摊分的估算。",
+   "action": {
+    "lens": "auto:energy.coalOutputEst",
+    "lensField": "energy.coalOutputEst",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 150000
+    }
+   }
+  },
+  {
+   "id": "industry-27",
+   "advisor": "industry",
+   "kind": "contrast",
+   "title": "电力输出大省：宁夏回族自治区发电是用电的 1.7 倍",
+   "text": "2024 年发电量 ÷ 全社会用电量：最高宁夏回族自治区 1.7、云南省 1.7、内蒙古自治区 1.6（向外送电）；最低浙江省 0.74、上海市 0.54、北京市 0.33（靠外来电）。",
+   "evidence": [
+    {
+     "layer": "energy",
+     "level": "province",
+     "field": "elecSelfSufficiency2024",
+     "label": "电力自给率（发电/用电，2024）"
+    }
+   ],
+   "sources": [
+    "World Resources Institute",
+    "Ember",
+    "国家统计局",
+    "U.S. Geological Survey",
+    "OpenStreetMap contributors"
+   ],
+   "resolution": "省级统计值。",
+   "action": {
+    "lens": "auto:energy.genEstGWh",
+    "lensField": "energy.genEstGWh",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 640000
+    }
+   }
+  },
+  {
+   "id": "industry-28",
+   "advisor": "industry",
+   "kind": "outlier",
+   "title": "最大电站：长江三峡水利枢纽工程 2250 万kW",
+   "text": "有装机数据的 2813 座电厂中，最大的五座是长江三峡水利枢纽工程（22.5 GW）、白鹤滩水电站（16 GW）、溪洛渡水电站（13.9 GW）、乌东德水电站（10.2 GW）、甘肃酒泉风电基地（7.97 GW），其中 4 座是水电，五座合计占有坐标装机 1995 GW 的 3.5%。",
+   "evidence": [
+    {
+     "layer": "energy",
+     "level": "points",
+     "field": "capacityMW",
+     "label": "电厂装机（点）"
+    }
+   ],
+   "sources": [
+    "World Resources Institute",
+    "Ember",
+    "国家统计局",
+    "U.S. Geological Survey",
+    "OpenStreetMap contributors"
+   ],
+   "resolution": "电厂底表约 2020 年（GPPD + Wikidata + OSM），之后新建电厂可能缺失。",
+   "action": {
+    "lens": "auto:energy.capHydroMW",
+    "lensField": "energy.capHydroMW",
+    "lensAlt": [],
+    "place": {
+     "kind": "county",
+     "ad": 420527
+    }
+   }
+  },
+  {
+   "id": "industry-29",
+   "advisor": "industry",
+   "kind": "contrast",
+   "title": "清洁电力：西藏自治区 98%，上海市 12%",
+   "text": "2025 年（Ember）非化石发电占比最高西藏自治区 98%、青海省 88%、云南省 88%，最低天津市 22%、北京市 17%、上海市 12%；按发电量加权全国约 41%。",
+   "evidence": [
+    {
+     "layer": "energy",
+     "level": "province",
+     "field": "cleanShare2025",
+     "label": "清洁电力占比（2025）"
+    },
+    {
+     "layer": "energy",
+     "level": "province",
+     "field": "genTotal2025",
+     "label": "发电量（2025，Ember）"
+    }
+   ],
+   "sources": [
+    "World Resources Institute",
+    "Ember",
+    "国家统计局",
+    "U.S. Geological Survey",
+    "OpenStreetMap contributors"
+   ],
+   "resolution": "省级（Ember 2025）。",
+   "action": {
+    "lens": "auto:energy.genHydroGWh",
+    "lensField": "energy.genHydroGWh",
+    "lensAlt": [
+     "energy.genWindGWh"
+    ],
+    "place": {
+     "kind": "province",
+     "ad": 540000
+    }
+   }
+  },
+  {
+   "id": "industry-30",
+   "advisor": "industry",
+   "kind": "outlier",
+   "title": "吴江区：56% 的就业在制造业",
+   "text": "七普长表就业结构中，制造业占比最高的县区是江苏省苏州市吴江区（56%）、江苏省无锡市江阴市（52%）、福建省泉州市晋江市（51%）；电子设备制造占比最高的是福建省厦门市翔安区（19%）、江苏省苏州市昆山市（18%）。",
+   "evidence": [
+    {
+     "layer": "census",
+     "level": "county",
+     "field": "indC",
+     "label": "行业C 制造业 就业占比"
+    },
+    {
+     "layer": "census",
+     "level": "county",
+     "field": "ind_electronics",
+     "label": "行业大类：计算机、通信和其他电子设备制造业 就业占比"
+    }
+   ],
+   "sources": [
+    "国家统计局 / 国务院第七次全国人口普查领导小组办公室",
+    "河北省统计局",
+    "辽宁省统计局",
+    "吉林省统计局",
+    "黑龙江省统计局"
+   ],
+   "resolution": "仅 455 个县区公开了七普长表行业数据（10% 抽样）。",
+   "action": {
+    "lens": null,
+    "lensField": null,
+    "lensAlt": [],
+    "place": {
+     "kind": "county",
+     "ad": 320509
+    }
+   }
+  },
+  {
+   "id": "industry-31",
+   "advisor": "industry",
+   "kind": "ranking",
+   "title": "矿产得分最高：凉山彝族自治州",
+   "text": "按已知矿山/矿床点加权，矿产得分最高的地级单位是凉山彝族自治州（84）、海西蒙古族藏族自治州（60）、赣州市（46）。稀土矿点共 49 处，最多的省份是广东省 10 处、四川省 7 处、江西省 5 处。",
+   "evidence": [
+    {
+     "layer": "mining",
+     "level": "city",
+     "field": "mineralScore",
+     "label": "矿产得分"
+    },
+    {
+     "layer": "mining",
+     "level": "county",
+     "field": "sites_rareEarth",
+     "label": "稀土 点数"
+    }
+   ],
+   "sources": [
+    "USGS",
+    "Wikimedia",
+    "OpenStreetMap contributors",
+    "国家统计局",
+    "Wikipedia"
+   ],
+   "resolution": "点位数据（USGS 等），反映已登记矿点，不等于储量或产量。",
+   "action": {
+    "lens": "auto:mining.mineralScore",
+    "lensField": "mining.mineralScore",
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 513400
+    }
+   }
+  },
+  {
+   "id": "culture-32",
+   "advisor": "culture",
+   "kind": "ranking",
+   "title": "文化之都：北京市",
+   "text": "《文明》文化点（70% 文化得分 + 30% 旅游得分）前五：北京市 3670、重庆市 1880、上海市 1670、杭州市 1450、苏州市 1420，合计占全国 10.1%。",
+   "evidence": [
+    {
+     "layer": "civ",
+     "level": "city",
+     "field": "culture",
+     "label": "文化"
+    }
+   ],
+   "sources": [
+    "国家统计局等（本项目合成，详见百科）",
+    "UNESCO World Heritage Centre",
+    "Wikimedia Foundation",
+    "zh.wikipedia.org（据文旅部/国家文物局/国务院/住建部公告整理）",
+    "中国非物质文化遗产网·中国非物质文化遗产数字博物馆"
+   ],
+   "resolution": "合成指标（世界遗产、国保、博物馆、名城名镇、非遗、5A 景区等加权）。",
+   "action": {
+    "lens": "auto:civ.culture",
+    "lensField": "civ.culture",
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 110000
+    }
+   }
+  },
+  {
+   "id": "culture-33",
+   "advisor": "culture",
+   "kind": "ranking",
+   "title": "国保最多：山西省 532 处",
+   "text": "全国重点文物保护单位在大陆 31 省共 5224 处（另有港澳 2 处，全部合计 5226 处）；按坐标落省，最多的是山西省 532 处、河南省 421 处、浙江省 313 处。若按每万亿元 GDP 计，西藏自治区以 237 处遥遥领先——文物大省未必是经济大省。",
+   "evidence": [
+    {
+     "layer": "culture",
+     "level": "province",
+     "field": "wenbao",
+     "label": "全国重点文物保护单位"
+    },
+    {
+     "layer": "economy",
+     "level": "province",
+     "field": "gdp2025",
+     "label": "地区生产总值 2025"
+    }
+   ],
+   "sources": [
+    "UNESCO World Heritage Centre",
+    "Wikimedia Foundation",
+    "zh.wikipedia.org（据文旅部/国家文物局/国务院/住建部公告整理）",
+    "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+    "OpenStreetMap contributors"
+   ],
+   "resolution": "点位按坐标落省。",
+   "action": {
+    "lens": "auto:culture.wenbao",
+    "lensField": "culture.wenbao",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 140000
+    }
+   }
+  },
+  {
+   "id": "culture-34",
+   "advisor": "culture",
+   "kind": "ranking",
+   "title": "最受关注的奇观：长城",
+   "text": "按 2025 年维基百科浏览量（中+英），遗产类奇观前三：长城（185 万次）、明清故宫（北京故宫、沈阳故宫）（89.5 万次）、登封 “天地之中”历史古迹（37.7 万次）。全部 80 座奇观中，北京市独揽 9 座，其次上海市 7 座、凉山彝族自治州 4 座。",
+   "evidence": [
+    {
+     "layer": "civ",
+     "level": "wonders",
+     "field": "value",
+     "label": "奇观（按公开规则选出）"
+    },
+    {
+     "layer": "culture",
+     "level": "hex",
+     "field": "pageviews",
+     "label": "维基百科浏览量（2025）"
+    }
+   ],
+   "sources": [
+    "国家统计局等（本项目合成，详见百科）",
+    "UNESCO World Heritage Centre",
+    "Wikimedia Foundation",
+    "zh.wikipedia.org（据文旅部/国家文物局/国务院/住建部公告整理）",
+    "中国非物质文化遗产网·中国非物质文化遗产数字博物馆"
+   ],
+   "resolution": "奇观由公开规则排名选出（见 sources/civ.md）。",
+   "action": {
+    "lens": "auto:culture.whs",
+    "lensField": "culture.whs",
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 110000
+    }
+   }
+  },
+  {
+   "id": "culture-35",
+   "advisor": "culture",
+   "kind": "outlier",
+   "title": "非遗密度：丹寨县每十万人 10 项",
+   "text": "国家级非遗代表性项目按申报地落县：总数最多的是北京市东城区 51 项、浙江省杭州市余杭区 38 项、北京市西城区 37 项（省会主城区常代表全省申报）；按人口算（人口 ≥ 10 万），最密集的是贵州省黔东南苗族侗族自治州丹寨县（10 项/十万人）、贵州省黔东南苗族侗族自治州雷山县（8.8 项/十万人）、西藏自治区拉萨市堆龙德庆区（8.7 项/十万人）。",
+   "evidence": [
+    {
+     "layer": "culture",
+     "level": "county",
+     "field": "ich",
+     "label": "国家级非遗代表性项目"
+    },
+    {
+     "layer": "population",
+     "level": "county",
+     "field": "pop2020",
+     "label": "七普常住人口"
+    }
+   ],
+   "sources": [
+    "UNESCO World Heritage Centre",
+    "Wikimedia Foundation",
+    "zh.wikipedia.org（据文旅部/国家文物局/国务院/住建部公告整理）",
+    "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+    "OpenStreetMap contributors"
+   ],
+   "resolution": "非遗项目按申报地区落县。",
+   "action": {
+    "lens": "auto:culture.ich",
+    "lensField": "culture.ich",
+    "lensAlt": [],
+    "place": {
+     "kind": "county",
+     "ad": 522636
+    }
+   }
+  },
+  {
+   "id": "culture-36",
+   "advisor": "culture",
+   "kind": "correlation",
+   "title": "文化与财富：r = +0.75，但有「文化超配」城市",
+   "text": "地级单位文化得分与 GDP 在对数尺度上强正相关（r = +0.75，n = 365）。按回归线算，文化得分比其经济体量预期高出最多的是黄山市（8.8 倍）、玉树藏族自治州（7.6 倍）、黄南藏族自治州（6.2 倍）。",
+   "evidence": [
+    {
+     "layer": "culture",
+     "level": "city",
+     "field": "cultureScore",
+     "label": "文化得分"
+    },
+    {
+     "layer": "economy",
+     "level": "city",
+     "field": "gdp2025",
+     "label": "地区生产总值 2025"
+    }
+   ],
+   "sources": [
+    "UNESCO World Heritage Centre",
+    "Wikimedia Foundation",
+    "zh.wikipedia.org（据文旅部/国家文物局/国务院/住建部公告整理）",
+    "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+    "OpenStreetMap contributors"
+   ],
+   "resolution": "文化得分为点位加权合成（见 sources/culture.md）。",
+   "stats": {
+    "r": 0.753,
+    "n": 365
+   },
+   "action": {
+    "lens": "auto:culture.cultureScore",
+    "lensField": "culture.cultureScore",
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 341000
+    }
+   }
+  },
+  {
+   "id": "culture-37",
+   "advisor": "culture",
+   "kind": "regional",
+   "title": "胡焕庸线东南：89% 的国保",
+   "text": "东南侧集中了 89.0% 的全国重点文物保护单位（4651 vs 575 处）和 84.7% 的世界遗产点位；西北侧占国土 56.6%，文物密度只有东南的 9.5%。",
+   "evidence": [
+    {
+     "layer": "culture",
+     "level": "hex",
+     "field": "wenbao",
+     "label": "全国重点文物保护单位"
+    },
+    {
+     "layer": "culture",
+     "level": "hex",
+     "field": "whs",
+     "label": "世界遗产"
+    }
+   ],
+   "sources": [
+    "UNESCO World Heritage Centre",
+    "Wikimedia Foundation",
+    "zh.wikipedia.org（据文旅部/国家文物局/国务院/住建部公告整理）",
+    "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+    "OpenStreetMap contributors"
+   ],
+   "resolution": "按格中心所在侧划分。",
+   "action": {
+    "lens": "auto:culture.wenbao",
+    "lensField": "culture.wenbao",
+    "lensAlt": [],
+    "place": null
+   }
+  },
+  {
+   "id": "culture-38",
+   "advisor": "culture",
+   "kind": "ranking",
+   "title": "历史文化名城：江苏省最多",
+   "text": "147 座国家历史文化名城中，最多的是江苏省 14 座、山东省 11 座、浙江省 10 座；中国历史文化名村最多的是山西省 96 个、福建省 57 个、浙江省 44 个。",
+   "evidence": [
+    {
+     "layer": "culture",
+     "level": "province",
+     "field": "historicCity",
+     "label": "国家历史文化名城"
+    },
+    {
+     "layer": "culture",
+     "level": "province",
+     "field": "historicVillage",
+     "label": "中国历史文化名村"
+    }
+   ],
+   "sources": [
+    "UNESCO World Heritage Centre",
+    "Wikimedia Foundation",
+    "zh.wikipedia.org（据文旅部/国家文物局/国务院/住建部公告整理）",
+    "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+    "OpenStreetMap contributors"
+   ],
+   "resolution": "名录按坐标落省。",
+   "action": {
+    "lens": "auto:culture.historicVillage",
+    "lensField": "culture.historicVillage",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 140000
+    }
+   }
+  },
+  {
+   "id": "religion-39",
+   "advisor": "religion",
+   "kind": "ranking",
+   "title": "地图上的 1.9 万处宗教场所",
+   "text": "OSM/Wikidata 快照中大陆共 19,022 处宗教场所；按传统：藏传佛教 5,361（28%）、汉传佛教 5,177（27%）、道教 1,588（8%）、民间信仰/祠庙 1,383（7%）、伊斯兰教 1,211（6%）。注意：这是制图密度，不是官方登记数。",
+   "evidence": [
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "n_buddhist",
+     "label": "汉传佛教/未注明宗派的佛教场所"
+    },
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "n_tibetan",
+     "label": "藏传佛教（含苯教）场所"
+    },
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "n_theravada",
+     "label": "南传上座部佛教场所"
+    },
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "n_taoist",
+     "label": "道教场所"
+    },
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "n_folk",
+     "label": "民间信仰·儒·祖先祠庙场所"
+    },
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "n_muslim",
+     "label": "伊斯兰教场所"
+    },
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "n_catholic",
+     "label": "天主教场所"
+    },
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "n_christian",
+     "label": "基督教新教/东正教等场所"
+    },
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "n_other",
+     "label": "其他（印度教、神道、犹太教、多信仰等）场所"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "OpenStreetMap contributors via maps.mail.ru / overpass-api.de",
+    "Wikimedia Foundation",
+    "中文维基百科",
+    "中文维基百科 + Wikidata P625"
+   ],
+   "resolution": "OSM 场所覆盖率因地区与宗教差异很大（清真寺覆盖率约 3%，见 sources/religion.md）。",
+   "action": {
+    "lens": "auto:civ.faith",
+    "lensField": "civ.faith",
+    "lensAlt": [
+     "religion.faithBlend"
+    ],
+    "place": null
+   }
+  },
+  {
+   "id": "religion-40",
+   "advisor": "religion",
+   "kind": "ranking",
+   "title": "1059 个县以汉传佛教场所为主",
+   "text": "1807 个有场所记录的县中，按场所数的主导传统：汉传佛教 1059 县、藏传佛教（含苯教） 192 县、民间信仰·儒·祖先祠庙 143 县、道教 134 县、伊斯兰教 128 县。",
+   "evidence": [
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "dominantTradition",
+     "label": "主导传统（按场所数）"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "OpenStreetMap contributors via maps.mail.ru / overpass-api.de",
+    "Wikimedia Foundation",
+    "中文维基百科",
+    "中文维基百科 + Wikidata P625"
+   ],
+   "resolution": "按县内 OSM/Wikidata 场所数取最多者；场所少的县结论不稳。",
+   "action": {
+    "lens": "auto:religion.dominant",
+    "lensField": "religion.dominant",
+    "lensAlt": [],
+    "place": null
+   }
+  },
+  {
+   "id": "religion-41",
+   "advisor": "religion",
+   "kind": "regional",
+   "title": "藏传佛教场所：92% 在三省区",
+   "text": "藏传佛教（含苯教）场所 5361 处，最多的是西藏自治区 1841、青海省 1598、四川省 1483；伊斯兰教场所最多的是甘肃省 493、宁夏回族自治区 142、云南省 127。",
+   "evidence": [
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "n_tibetan",
+     "label": "藏传佛教（含苯教）场所"
+    },
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "n_muslim",
+     "label": "伊斯兰教场所"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "OpenStreetMap contributors via maps.mail.ru / overpass-api.de",
+    "Wikimedia Foundation",
+    "中文维基百科",
+    "中文维基百科 + Wikidata P625"
+   ],
+   "resolution": "OSM 场所计数，按县代码汇总到省。",
+   "action": {
+    "lens": "auto:religion.n_tibetan",
+    "lensField": "religion.n_tibetan",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 540000
+    }
+   }
+  },
+  {
+   "id": "religion-42",
+   "advisor": "religion",
+   "kind": "outlier",
+   "title": "场所最密：囊谦县每万人 20 处",
+   "text": "人口 ≥ 5 万的县里，每万人宗教场所最多的是青海省玉树藏族自治州囊谦县（20）、青海省玉树藏族自治州称多县（19）、青海省玉树藏族自治州杂多县（16）；全国县中位数为 0.031。",
+   "evidence": [
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "sitesPer10k",
+     "label": "每万人宗教场所"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "OpenStreetMap contributors via maps.mail.ru / overpass-api.de",
+    "Wikimedia Foundation",
+    "中文维基百科",
+    "中文维基百科 + Wikidata P625"
+   ],
+   "resolution": "OSM 制图密度影响很大。",
+   "action": {
+    "lens": "auto:religion.sites",
+    "lensField": "religion.sites",
+    "lensAlt": [
+     "religion.faithBlend"
+    ],
+    "place": {
+     "kind": "county",
+     "ad": 632725
+    }
+   }
+  },
+  {
+   "id": "religion-43",
+   "advisor": "religion",
+   "kind": "contrast",
+   "title": "调查：佛教信仰比例最高的是西藏自治区",
+   "text": "2009–2012 年抽样调查估计，佛教信仰比例最高西藏自治区 80%、福建省 40.4%、浙江省 24%；基督教比例最高河南省 4.95%、安徽省 4.32%、福建省 3.97%。",
+   "evidence": [
+    {
+     "layer": "religion",
+     "level": "province",
+     "field": "surveyBuddhism",
+     "label": "佛教信仰比例（调查估计）"
+    },
+    {
+     "layer": "religion",
+     "level": "province",
+     "field": "surveyChristianity",
+     "label": "基督教信仰比例（调查估计）"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "OpenStreetMap contributors via maps.mail.ru / overpass-api.de",
+    "Wikimedia Foundation",
+    "中文维基百科",
+    "中文维基百科 + Wikidata P625"
+   ],
+   "resolution": "省级调查估计（佛教 26 省、基督教 31 省有数据），格级信众是省比例 × 格人口。",
+   "action": {
+    "lens": "auto:religion.buddhistEst",
+    "lensField": "religion.buddhistEst",
+    "lensAlt": [
+     "religion.christianEst"
+    ],
+    "place": {
+     "kind": "province",
+     "ad": 540000
+    }
+   }
+  },
+  {
+   "id": "religion-44",
+   "advisor": "religion",
+   "kind": "ranking",
+   "title": "重点寺观与名山：山西省最多",
+   "text": "名录共 176 处（汉族地区佛教全国重点寺院（1983） 141；道教全国重点宫观（1983） 19；四大佛教名山 4；四大道教名山 4；五岳 5；藏地神山 3）。按省：山西省 16、安徽省 16、浙江省 15、江苏省 14。",
+   "evidence": [
+    {
+     "layer": "religion",
+     "level": "points",
+     "field": "key_temple",
+     "label": "全国重点寺院/宫观与名山（点）"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "OpenStreetMap contributors via maps.mail.ru / overpass-api.de",
+    "Wikimedia Foundation",
+    "中文维基百科",
+    "中文维基百科 + Wikidata P625"
+   ],
+   "resolution": "1983 年国务院确定的名录及传统名山，按坐标落县。",
+   "action": {
+    "lens": "auto:religion.keySites",
+    "lensField": "religion.keySites",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 140000
+    }
+   }
+  },
+  {
+   "id": "religion-45",
+   "advisor": "religion",
+   "kind": "correlation",
+   "title": "少数民族比例与场所密度：r = −0.12",
+   "text": "跨县看，少数民族人口比例与每万人宗教场所几乎没有线性相关（r = −0.12，n = 624）；平均海拔与场所密度中等正相关（r = +0.65，n = 2818）——高原寺院密集。",
+   "evidence": [
+    {
+     "layer": "census",
+     "level": "county",
+     "field": "minorityShare",
+     "label": "少数民族占比"
+    },
+    {
+     "layer": "religion",
+     "level": "county",
+     "field": "sitesPer10k",
+     "label": "每万人宗教场所"
+    },
+    {
+     "layer": "terrain",
+     "level": "county",
+     "field": "elevMean",
+     "label": "平均海拔"
+    }
+   ],
+   "sources": [
+    "国家统计局 / 国务院第七次全国人口普查领导小组办公室",
+    "河北省统计局",
+    "辽宁省统计局",
+    "吉林省统计局",
+    "黑龙江省统计局"
+   ],
+   "resolution": "民族比例只有 625 个县公开；仅人口 ≥ 2 万的县。",
+   "stats": {
+    "r": -0.122,
+    "n": 624
+   },
+   "action": {
+    "lens": "auto:religion.n_tibetan",
+    "lensField": "religion.n_tibetan",
+    "lensAlt": [],
+    "place": null
+   }
+  },
+  {
+   "id": "population-46",
+   "advisor": "population",
+   "kind": "regional",
+   "title": "胡焕庸线：43% 的国土住着 93.6% 的人",
+   "text": "用 WorldPop/七普格网现算：东南侧面积 43.4%，人口 13.1 亿人（93.6%）；西北侧 56.6% 的土地只住着 9010 万人。人口密度相差 19 倍。",
+   "evidence": [
+    {
+     "layer": "population",
+     "level": "hex",
+     "field": "pop",
+     "label": "人口（2025）"
+    }
+   ],
+   "sources": [
+    "WorldPop, University of Southampton",
+    "citypopulation.de (Thomas Brinkhoff), data: National Bureau of Statistics of China",
+    "维基百科（汇编自国家统计局七普公报、各省统计公报）",
+    "国家统计局",
+    "各省/市统计局；多数经第一财经、聚汇数据 gotohui.com、红黑人口库 hongheiku.com、马克集数等转录"
+   ],
+   "resolution": "格级人口（2020），按格中心所在侧划分。",
+   "stats": {
+    "eastAreaShare": 0.4343,
+    "eastPopShare": 0.9358
+   },
+   "action": {
+    "lens": "auto:population.density",
+    "lensField": "population.density",
+    "lensAlt": [
+     "population.pop"
+    ],
+    "place": null
+   }
+  },
+  {
+   "id": "population-47",
+   "advisor": "population",
+   "kind": "outlier",
+   "title": "十年人口增长最快：观山湖区 +250%",
+   "text": "2010→2020（人口 ≥ 10 万的县区）增长最快的是贵州省贵阳市观山湖区 +250%、内蒙古自治区鄂尔多斯市康巴什区 +170%、西藏自治区拉萨市堆龙德庆区 +163%；减少最多的是陕西省榆林市佳县 -45%、吉林省白山市江源区 -46%、黑龙江省齐齐哈尔市拜泉县 -46%。",
+   "evidence": [
+    {
+     "layer": "population",
+     "level": "county",
+     "field": "growth1020",
+     "label": "2010→2020 人口增长"
+    }
+   ],
+   "sources": [
+    "WorldPop, University of Southampton",
+    "citypopulation.de (Thomas Brinkhoff), data: National Bureau of Statistics of China",
+    "维基百科（汇编自国家统计局七普公报、各省统计公报）",
+    "国家统计局",
+    "各省/市统计局；多数经第一财经、聚汇数据 gotohui.com、红黑人口库 hongheiku.com、马克集数等转录"
+   ],
+   "resolution": "六普/七普县级常住人口；部分县区边界调整会放大变化。",
+   "action": {
+    "lens": "auto:population.growth1020",
+    "lensField": "population.growth1020",
+    "lensAlt": [],
+    "place": {
+     "kind": "county",
+     "ad": 520115
+    }
+   }
+  },
+  {
+   "id": "population-48",
+   "advisor": "population",
+   "kind": "contrast",
+   "title": "6 个省份十年人口减少",
+   "text": "2010→2020 省级人口增长最快的是西藏自治区 +21.6%、广东省 +20.8%、浙江省 +18.6%；减少的有甘肃省 -2.2%、山西省 -2.2%、辽宁省 -2.6%、内蒙古自治区 -2.7%、吉林省 -12%、黑龙江省 -17%。",
+   "evidence": [
+    {
+     "layer": "population",
+     "level": "province",
+     "field": "growth1020",
+     "label": "2010→2020 人口增长"
+    }
+   ],
+   "sources": [
+    "WorldPop, University of Southampton",
+    "citypopulation.de (Thomas Brinkhoff), data: National Bureau of Statistics of China",
+    "维基百科（汇编自国家统计局七普公报、各省统计公报）",
+    "国家统计局",
+    "各省/市统计局；多数经第一财经、聚汇数据 gotohui.com、红黑人口库 hongheiku.com、马克集数等转录"
+   ],
+   "resolution": "省级普查值。",
+   "action": {
+    "lens": "auto:population.growth1020",
+    "lensField": "population.growth1020",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 230000
+    }
+   }
+  },
+  {
+   "id": "population-49",
+   "advisor": "population",
+   "kind": "outlier",
+   "title": "最老的县：如东县，30% 在 65 岁以上",
+   "text": "七普（人口 ≥ 5 万）65 岁及以上占比最高的是江苏省南通市如东县 30%、上海市崇明区 29.6%、内蒙古自治区乌兰察布市卓资县 28.5%；0–14 岁占比最高的是四川省凉山彝族自治州布拖县 40.8%、西藏自治区那曲市比如县 40.3%、四川省凉山彝族自治州昭觉县 39.4%。",
+   "evidence": [
+    {
+     "layer": "population",
+     "level": "county",
+     "field": "share65p",
+     "label": "65 岁及以上占比"
+    },
+    {
+     "layer": "population",
+     "level": "county",
+     "field": "share0_14",
+     "label": "0–14 岁占比"
+    }
+   ],
+   "sources": [
+    "WorldPop, University of Southampton",
+    "citypopulation.de (Thomas Brinkhoff), data: National Bureau of Statistics of China",
+    "维基百科（汇编自国家统计局七普公报、各省统计公报）",
+    "国家统计局",
+    "各省/市统计局；多数经第一财经、聚汇数据 gotohui.com、红黑人口库 hongheiku.com、马克集数等转录"
+   ],
+   "resolution": "县级普查值。",
+   "action": {
+    "lens": "auto:population.share65p",
+    "lensField": "population.share65p",
+    "lensAlt": [],
+    "place": {
+     "kind": "county",
+     "ad": 320623
+    }
+   }
+  },
+  {
+   "id": "population-50",
+   "advisor": "population",
+   "kind": "correlation",
+   "title": "人口流出与老龄化：r = −0.54",
+   "text": "跨县看，2010→2020 人口增长率与 65 岁以上占比中等负相关（r = −0.54，n = 2841）：年轻人走了，留下的人口自然更老。",
+   "evidence": [
+    {
+     "layer": "population",
+     "level": "county",
+     "field": "growth1020",
+     "label": "2010→2020 人口增长"
+    },
+    {
+     "layer": "population",
+     "level": "county",
+     "field": "share65p",
+     "label": "65 岁及以上占比"
+    }
+   ],
+   "sources": [
+    "WorldPop, University of Southampton",
+    "citypopulation.de (Thomas Brinkhoff), data: National Bureau of Statistics of China",
+    "维基百科（汇编自国家统计局七普公报、各省统计公报）",
+    "国家统计局",
+    "各省/市统计局；多数经第一财经、聚汇数据 gotohui.com、红黑人口库 hongheiku.com、马克集数等转录"
+   ],
+   "resolution": "县级普查值；剔除增长率 < −60% 或 > 200% 的县（多为区划调整）。",
+   "stats": {
+    "r": -0.544,
+    "n": 2841
+   },
+   "action": {
+    "lens": "auto:population.share65p",
+    "lensField": "population.share65p",
+    "lensAlt": [],
+    "place": null
+   }
+  },
+  {
+   "id": "population-51",
+   "advisor": "population",
+   "kind": "outlier",
+   "title": "最密的县区：和平区每 km² 3.55 万人",
+   "text": "七普人口密度最高的是天津市和平区（3.55 万）、上海市虹口区（3.24 万）、上海市黄浦区（3.23 万） 人/km²；最低的是西藏自治区那曲市双湖县（0.098 人/km²）。地级城镇化率从深圳市 99.7% 到昌都市 17.5%。",
+   "evidence": [
+    {
+     "layer": "population",
+     "level": "county",
+     "field": "density2020",
+     "label": "人口密度（七普）"
+    },
+    {
+     "layer": "population",
+     "level": "city",
+     "field": "urbanRate2020",
+     "label": "城镇化率（七普）"
+    }
+   ],
+   "sources": [
+    "WorldPop, University of Southampton",
+    "citypopulation.de (Thomas Brinkhoff), data: National Bureau of Statistics of China",
+    "维基百科（汇编自国家统计局七普公报、各省统计公报）",
+    "国家统计局",
+    "各省/市统计局；多数经第一财经、聚汇数据 gotohui.com、红黑人口库 hongheiku.com、马克集数等转录"
+   ],
+   "resolution": "县级普查值。",
+   "action": {
+    "lens": "auto:population.density",
+    "lensField": "population.density",
+    "lensAlt": [],
+    "place": {
+     "kind": "county",
+     "ad": 120101
+    }
+   }
+  },
+  {
+   "id": "population-52",
+   "advisor": "population",
+   "kind": "correlation",
+   "title": "本科率最高：北京市",
+   "text": "七普每 10 万人中本科及以上人数最多的是北京市 2.86 万、南京市 2.16 万、上海市 2.15 万（124 个地级单位有数据）。地级大学文化程度人口比例与居民收入强正相关（r = +0.75，n = 159）。",
+   "evidence": [
+    {
+     "layer": "census",
+     "level": "city",
+     "field": "bachelorPlusPer100k",
+     "label": "本科及以上（每10万人）"
+    },
+    {
+     "layer": "census",
+     "level": "city",
+     "field": "collegePer100k",
+     "label": "大学文化程度（每10万人）"
+    },
+    {
+     "layer": "livelihood",
+     "level": "city",
+     "field": "income",
+     "label": "居民人均可支配收入"
+    }
+   ],
+   "sources": [
+    "国家统计局 / 国务院第七次全国人口普查领导小组办公室",
+    "河北省统计局",
+    "辽宁省统计局",
+    "吉林省统计局",
+    "黑龙江省统计局"
+   ],
+   "resolution": "七普公报，仅部分地级单位公开。",
+   "stats": {
+    "r": 0.749,
+    "n": 159
+   },
+   "action": {
+    "lens": null,
+    "lensField": null,
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 110000
+    }
+   }
+  },
+  {
+   "id": "hazards-53",
+   "advisor": "hazards",
+   "kind": "ranking",
+   "title": "有记录最强地震：1950年墨脫地震 M8.6",
+   "text": "USGS 目录中境内最强的地震：1950年墨脫地震（M8.6）、1906 年 M7.95 地震、1920 年 M7.94 地震、1931年富蕴地震（M7.9）。1900 年以来 M≥5 震中最多的县是新疆维吾尔自治区克孜勒苏柯尔克孜自治州阿克陶县 74 次、新疆维吾尔自治区克孜勒苏柯尔克孜自治州乌恰县 56 次、新疆维吾尔自治区阿克苏地区乌什县 47 次。",
+   "evidence": [
+    {
+     "layer": "hazards",
+     "level": "points",
+     "field": "mag",
+     "label": "地震（点）"
+    },
+    {
+     "layer": "hazards",
+     "level": "county",
+     "field": "eqEpicenters",
+     "label": "县内震中数（M≥5，1900–）"
+    }
+   ],
+   "sources": [
+    "U.S. Geological Survey",
+    "Wikimedia Foundation",
+    "Global Earthquake Model Foundation (Styron & Pagani 2020)",
+    "NOAA National Centers for Environmental Information (Knapp et al. 2010; Gahtan et al. 2024)",
+    "WorldClim (Fick & Hijmans 2017)"
+   ],
+   "resolution": "震中点位；早期地震定位误差可达数十公里。",
+   "action": {
+    "lens": "auto:hazards.eqMaxMag",
+    "lensField": "hazards.eqMaxMag",
+    "lensAlt": [
+     "hazards.riskQuake"
+    ],
+    "place": {
+     "kind": "county",
+     "ad": 653022
+    }
+   }
+  },
+  {
+   "id": "hazards-54",
+   "advisor": "hazards",
+   "kind": "ranking",
+   "title": "台风最常光顾：西沙区年均 1.3 次",
+   "text": "1980 年以来热带气旋影响次数（年均）最多的县是海南省三沙市西沙区 1.3、广东省湛江市雷州市 1.1、海南省文昌市 1.1；100 km 内出现过最大风速的城市是三沙市 74.6 m/s、海口市 72 m/s、琼海市 72 m/s。",
+   "evidence": [
+    {
+     "layer": "hazards",
+     "level": "county",
+     "field": "tcPerYear",
+     "label": "年均台风影响次数"
+    },
+    {
+     "layer": "hazards",
+     "level": "city",
+     "field": "tcMaxWind",
+     "label": "最大台风风速"
+    }
+   ],
+   "sources": [
+    "U.S. Geological Survey",
+    "Wikimedia Foundation",
+    "Global Earthquake Model Foundation (Styron & Pagani 2020)",
+    "NOAA National Centers for Environmental Information (Knapp et al. 2010; Gahtan et al. 2024)",
+    "WorldClim (Fick & Hijmans 2017)"
+   ],
+   "resolution": "IBTrACS 路径缓冲统计。",
+   "action": {
+    "lens": "auto:hazards.tcPerYear",
+    "lensField": "hazards.tcPerYear",
+    "lensAlt": [
+     "hazards.riskTyphoon"
+    ],
+    "place": {
+     "kind": "county",
+     "ad": 460301
+    }
+   }
+  },
+  {
+   "id": "hazards-55",
+   "advisor": "hazards",
+   "kind": "contrast",
+   "title": "PM2.5：八年降了 51%",
+   "text": "人口加权的县级 PM2.5 年均浓度从 2013 年 65.6 降到 2021 年 32.2 μg/m³。降幅最大的城市是石家庄市（-85.8）、邢台市（-74.5）、邯郸市（-69） μg/m³；2021 年仍最高的是和田地区 85.4、昆玉市 82.3、喀什地区 67.3。",
+   "evidence": [
+    {
+     "layer": "hazards",
+     "level": "county",
+     "field": "pm25_2013",
+     "label": "PM2.5 年均 2013（人口加权）"
+    },
+    {
+     "layer": "hazards",
+     "level": "county",
+     "field": "pm25_2021",
+     "label": "PM2.5 年均 2021（人口加权）"
+    },
+    {
+     "layer": "population",
+     "level": "county",
+     "field": "pop2020",
+     "label": "七普常住人口"
+    }
+   ],
+   "sources": [
+    "U.S. Geological Survey",
+    "Wikimedia Foundation",
+    "Global Earthquake Model Foundation (Styron & Pagani 2020)",
+    "NOAA National Centers for Environmental Information (Knapp et al. 2010; Gahtan et al. 2024)",
+    "WorldClim (Fick & Hijmans 2017)"
+   ],
+   "resolution": "卫星反演格网（人口加权到县/市）。",
+   "action": {
+    "lens": "auto:hazards.pm25Change",
+    "lensField": "hazards.pm25Change",
+    "lensAlt": [
+     "hazards.pm25_2021"
+    ],
+    "place": {
+     "kind": "city",
+     "ad": 130100
+    }
+   }
+  },
+  {
+   "id": "hazards-56",
+   "advisor": "hazards",
+   "kind": "contrast",
+   "title": "最冷的县 1 月 -28.1°C，最暖的 1 月 20.5°C",
+   "text": "人口加权 1 月均温：最冷黑龙江省大兴安岭地区漠河市 -28.1°C、内蒙古自治区呼伦贝尔市根河市 -27.6°C，最暖海南省三亚市吉阳区 20.5°C、海南省三亚市海棠区 20.5°C。最热月平均最高温最高的是新疆维吾尔自治区吐鲁番市高昌区 38.7°C、新疆维吾尔自治区吐鲁番市鄯善县 37.5°C。",
+   "evidence": [
+    {
+     "layer": "hazards",
+     "level": "county",
+     "field": "tJanPop",
+     "label": "1 月均温（人口加权）"
+    },
+    {
+     "layer": "hazards",
+     "level": "county",
+     "field": "tMaxHotPop",
+     "label": "最热月平均最高温（人口加权）"
+    }
+   ],
+   "sources": [
+    "U.S. Geological Survey",
+    "Wikimedia Foundation",
+    "Global Earthquake Model Foundation (Styron & Pagani 2020)",
+    "NOAA National Centers for Environmental Information (Knapp et al. 2010; Gahtan et al. 2024)",
+    "WorldClim (Fick & Hijmans 2017)"
+   ],
+   "resolution": "WorldClim 1970–2000 常年值，按格人口加权到县。",
+   "action": {
+    "lens": "auto:hazards.tJan",
+    "lensField": "hazards.tJan",
+    "lensAlt": [],
+    "place": {
+     "kind": "county",
+     "ad": 232701
+    }
+   }
+  },
+  {
+   "id": "hazards-57",
+   "advisor": "hazards",
+   "kind": "ranking",
+   "title": "综合灾害指数最高：石嘴山市",
+   "text": "地震、台风、洪水、干旱、滑坡、沙尘综合指数最高的地级单位是石嘴山市（0.78）、石河子市（0.74）、嘉峪关市（0.74）。百年一遇洪水淹没比例最高的县是江苏省盐城市盐都区（100%）、江苏省盐城市建湖县（100%）、江苏省泰州市兴化市（100%）。",
+   "evidence": [
+    {
+     "layer": "hazards",
+     "level": "city",
+     "field": "riskTotal",
+     "label": "综合灾害指数"
+    },
+    {
+     "layer": "hazards",
+     "level": "county",
+     "field": "floodFrac100",
+     "label": "百年一遇洪水淹没比例"
+    }
+   ],
+   "sources": [
+    "U.S. Geological Survey",
+    "Wikimedia Foundation",
+    "Global Earthquake Model Foundation (Styron & Pagani 2020)",
+    "NOAA National Centers for Environmental Information (Knapp et al. 2010; Gahtan et al. 2024)",
+    "WorldClim (Fick & Hijmans 2017)"
+   ],
+   "resolution": "综合指数为本项目合成（0–1，见 sources/hazards.md）。",
+   "action": {
+    "lens": "auto:hazards.riskTotal",
+    "lensField": "hazards.riskTotal",
+    "lensAlt": [
+     "hazards.floodFrac100"
+    ],
+    "place": {
+     "kind": "city",
+     "ad": 640200
+    }
+   }
+  },
+  {
+   "id": "hazards-58",
+   "advisor": "hazards",
+   "kind": "regional",
+   "title": "胡焕庸线≈400 mm 等雨量线",
+   "text": "面积加权年降水：东南侧平均 1003 mm，西北侧 286 mm。东南侧 97.2% 的土地年降水 ≥ 400 mm，西北侧 73.3% 的土地 < 400 mm——人口分界与气候分界高度重合。",
+   "evidence": [
+    {
+     "layer": "hazards",
+     "level": "hex",
+     "field": "precip",
+     "label": "年降水量"
+    }
+   ],
+   "sources": [
+    "U.S. Geological Survey",
+    "Wikimedia Foundation",
+    "Global Earthquake Model Foundation (Styron & Pagani 2020)",
+    "NOAA National Centers for Environmental Information (Knapp et al. 2010; Gahtan et al. 2024)",
+    "WorldClim (Fick & Hijmans 2017)"
+   ],
+   "resolution": "WorldClim 1970–2000 常年值，按格中心所在侧划分。",
+   "action": {
+    "lens": "auto:hazards.precip",
+    "lensField": "hazards.precip",
+    "lensAlt": [
+     "terrain.precip"
+    ],
+    "place": null
+   }
+  },
+  {
+   "id": "hazards-59",
+   "advisor": "hazards",
+   "kind": "correlation",
+   "title": "人口密度与 PM2.5：r = +0.37",
+   "text": "跨县看，人口密度（对数）与 2021 年 PM2.5 弱正相关（r = +0.37，n = 2845）。另一面：OSM / WDPA 中能匹配到边界的国家公园与国家级自然保护区约覆盖大陆陆地格的 4.0%——名录约 474 处国家级保护区只有部分找到了边界，实际覆盖更高。",
+   "evidence": [
+    {
+     "layer": "hazards",
+     "level": "county",
+     "field": "pm25_2021",
+     "label": "PM2.5 年均 2021（人口加权）"
+    },
+    {
+     "layer": "population",
+     "level": "county",
+     "field": "density2020",
+     "label": "人口密度（七普）"
+    },
+    {
+     "layer": "culture",
+     "level": "hex",
+     "field": "protectedFrac",
+     "label": "国家公园/国家级自然保护区覆盖"
+    }
+   ],
+   "sources": [
+    "U.S. Geological Survey",
+    "Wikimedia Foundation",
+    "Global Earthquake Model Foundation (Styron & Pagani 2020)",
+    "NOAA National Centers for Environmental Information (Knapp et al. 2010; Gahtan et al. 2024)",
+    "WorldClim (Fick & Hijmans 2017)"
+   ],
+   "resolution": "保护地覆盖按格面积比例累加（格内多块保护地不重复计）；只含 OSM / WDPA 中按名称匹配到边界的保护地（国家级自然保护区约 280 / 474 处有点位，边界更少），是下限而非全国真实覆盖率（见 sources/culture.md）。",
+   "stats": {
+    "r": 0.372,
+    "n": 2845
+   },
+   "action": {
+    "lens": "auto:hazards.pm25_2021",
+    "lensField": "hazards.pm25_2021",
+    "lensAlt": [
+     "culture.protectedFrac"
+    ],
+    "place": null
+   }
+  },
+  {
+   "id": "transport-60",
+   "advisor": "transport",
+   "kind": "ranking",
+   "title": "最繁忙机场：上海/浦东 8500 万人次",
+   "text": "2025 年 266 个民航机场共 15.3 亿人次；前三上海/浦东（8500 万）、广州/白云（8360 万）、北京/首都（7070 万）。前 10 名占全国 40.3%。",
+   "evidence": [
+    {
+     "layer": "transport",
+     "level": "points",
+     "field": "pax2025",
+     "label": "机场旅客吞吐量（点）"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "中国民用航空局",
+    "OurAirports",
+    "交通运输部综合规划司",
+    "NGA（经 RIMES CKAN 镜像）"
+   ],
+   "resolution": "机场级统计（民航局 2025）。",
+   "action": {
+    "lens": "auto:transport.airportPax",
+    "lensField": "transport.airportPax",
+    "lensAlt": [],
+    "place": {
+     "kind": "county",
+     "ad": 310115
+    }
+   }
+  },
+  {
+   "id": "transport-61",
+   "advisor": "transport",
+   "kind": "ranking",
+   "title": "港口：宁波市货物第一，上海市集装箱第一",
+   "text": "2025 年港口货物吞吐量前三：宁波市 14.3 亿吨、唐山市 8.84 亿吨、上海市 8.12 亿吨；集装箱前三：上海市 5506 万 TEU、宁波市 4387 万 TEU、深圳市 3541 万 TEU。",
+   "evidence": [
+    {
+     "layer": "transport",
+     "level": "city",
+     "field": "portCargo2025",
+     "label": "港口货物吞吐量(2025)"
+    },
+    {
+     "layer": "transport",
+     "level": "city",
+     "field": "portTeu2025",
+     "label": "港口集装箱吞吐量(2025)"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "中国民用航空局",
+    "OurAirports",
+    "交通运输部综合规划司",
+    "NGA（经 RIMES CKAN 镜像）"
+   ],
+   "resolution": "港口统计按港口所在城市。",
+   "action": {
+    "lens": "auto:transport.portCargo",
+    "lensField": "transport.portCargo",
+    "lensAlt": [
+     "transport.harbor"
+    ],
+    "place": {
+     "kind": "city",
+     "ad": 330200
+    }
+   }
+  },
+  {
+   "id": "transport-62",
+   "advisor": "transport",
+   "kind": "ranking",
+   "title": "高铁里程（OSM）：湖北省最长",
+   "text": "OSM 去重高铁约 5.13 万km。按省：湖北省 3160 km、安徽省 3040 km、广东省 2970 km；按每百万人：甘肃省 70 km、宁夏回族自治区 65 km、吉林省 61 km。",
+   "evidence": [
+    {
+     "layer": "transport",
+     "level": "province",
+     "field": "hsrKmOsm",
+     "label": "高速铁路里程(OSM)"
+    },
+    {
+     "layer": "population",
+     "level": "province",
+     "field": "pop2025",
+     "label": "2025 年末常住人口"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "中国民用航空局",
+    "OurAirports",
+    "交通运输部综合规划司",
+    "NGA（经 RIMES CKAN 镜像）"
+   ],
+   "resolution": "OSM 路网（2026-11）几何长度，与官方营业里程口径不同。",
+   "action": {
+    "lens": "auto:transport.hsrKm",
+    "lensField": "transport.hsrKm",
+    "lensAlt": [],
+    "place": {
+     "kind": "province",
+     "ad": 420000
+    }
+   }
+  },
+  {
+   "id": "transport-63",
+   "advisor": "transport",
+   "kind": "outlier",
+   "title": "90% 的人住在高铁站 50 km 内",
+   "text": "按格人口加权，89.8% 的人口所在格距最近高铁/城际站 ≤ 50 km。格人口 ≥ 2 万的格里离高铁最远的在西藏自治区日喀则市桑珠孜区，约 1350 km。",
+   "evidence": [
+    {
+     "layer": "transport",
+     "level": "hex",
+     "field": "distHsrStationKm",
+     "label": "到最近高铁站距离"
+    },
+    {
+     "layer": "population",
+     "level": "hex",
+     "field": "pop",
+     "label": "人口（2025）"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "中国民用航空局",
+    "OurAirports",
+    "交通运输部综合规划司",
+    "NGA（经 RIMES CKAN 镜像）"
+   ],
+   "resolution": "格中心到最近站点的直线距离（OSM 站点）。",
+   "action": {
+    "lens": "auto:transport.distHsrStationKm",
+    "lensField": "transport.distHsrStationKm",
+    "lensAlt": [],
+    "place": {
+     "kind": "county",
+     "ad": 540202
+    }
+   }
+  },
+  {
+   "id": "transport-64",
+   "advisor": "transport",
+   "kind": "regional",
+   "title": "胡焕庸线东南：84% 的高速公路",
+   "text": "东南侧（43.4% 的国土）拥有 84.2% 的高速公路里程；交通可达性指数面积均值东南 25、西北 5.24（0–100）。",
+   "evidence": [
+    {
+     "layer": "transport",
+     "level": "hex",
+     "field": "expresswayKm",
+     "label": "高速公路里程"
+    },
+    {
+     "layer": "transport",
+     "level": "hex",
+     "field": "accessIndex",
+     "label": "交通可达性指数"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "中国民用航空局",
+    "OurAirports",
+    "交通运输部综合规划司",
+    "NGA（经 RIMES CKAN 镜像）"
+   ],
+   "resolution": "OSM 路网；按格中心所在侧划分。",
+   "action": {
+    "lens": "auto:transport.accessIndex",
+    "lensField": "transport.accessIndex",
+    "lensAlt": [
+     "transport.expresswayKm"
+    ],
+    "place": null
+   }
+  },
+  {
+   "id": "transport-65",
+   "advisor": "transport",
+   "kind": "correlation",
+   "title": "机场客流与 GDP：r = +0.62；旅游城市是例外",
+   "text": "有机场的地级单位，旅客吞吐量与 GDP 在对数尺度上中等正相关（r = +0.62，n = 217）。人均客流最高的是三亚市（每人 20 人次）、山南市（每人 17 人次）、咸阳市（每人 12 人次）。",
+   "evidence": [
+    {
+     "layer": "transport",
+     "level": "city",
+     "field": "airportPax2025",
+     "label": "机场旅客吞吐量(2025)"
+    },
+    {
+     "layer": "economy",
+     "level": "city",
+     "field": "gdp2025",
+     "label": "地区生产总值 2025"
+    },
+    {
+     "layer": "population",
+     "level": "city",
+     "field": "pop2025",
+     "label": "2025 年末常住人口"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "中国民用航空局",
+    "OurAirports",
+    "交通运输部综合规划司",
+    "NGA（经 RIMES CKAN 镜像）"
+   ],
+   "resolution": "机场按所在城市汇总；人口用 2025 年末常住人口。",
+   "stats": {
+    "r": 0.616,
+    "n": 217
+   },
+   "action": {
+    "lens": "auto:transport.airportPax",
+    "lensField": "transport.airportPax",
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 460200
+    }
+   }
+  },
+  {
+   "id": "transport-66",
+   "advisor": "transport",
+   "kind": "ranking",
+   "title": "地铁/轻轨：北京市 729 km",
+   "text": "OSM 中 68 个城市有地铁/轻轨，共约 1.09 万km；最长的是北京市 729 km、上海市 707 km、广州市 580 km、成都市 562 km。",
+   "evidence": [
+    {
+     "layer": "transport",
+     "level": "city",
+     "field": "metroKm",
+     "label": "地铁/轻轨里程(OSM)"
+    }
+   ],
+   "sources": [
+    "Geofabrik / OpenStreetMap contributors",
+    "中国民用航空局",
+    "OurAirports",
+    "交通运输部综合规划司",
+    "NGA（经 RIMES CKAN 镜像）"
+   ],
+   "resolution": "OSM 线路几何长度（含支线、复线去重后），与官方运营里程口径不同。",
+   "action": {
+    "lens": "auto:transport.metroKm",
+    "lensField": "transport.metroKm",
+    "lensAlt": [],
+    "place": {
+     "kind": "city",
+     "ad": 110000
+    }
+   }
+  }
+ ]
+}

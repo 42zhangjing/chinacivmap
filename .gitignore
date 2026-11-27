@@ -1,0 +1,33 @@
+# 依赖 / dependencies
+node_modules/
+
+# 原始下载缓存（体积大，由 pipeline/*-fetch*.mjs 重新下载） / raw downloads, re-fetched by the pipeline
+raw/
+
+# 本地临时脚本 / local scratch scripts
+pipeline/_*_tmp.mjs
+
+# 环境变量与密钥 / environment files and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# 部署工具的本地状态 / deploy tool local state
+.vercel/
+.wrangler/
+web/.vercel/
+
+# 构建产物与缓存 / build output and caches
+dist/
+build/
+.cache/
+*.log
+npm-debug.log*
+
+# 编辑器与系统文件 / editor and OS files
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

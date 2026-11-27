@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把中国真实公开数据统一到 25 km 六边形网格上，用《文明》的语言来看。">
+<meta name="theme-color" content="#131e2a">
+<title>中华文明地图</title>
+<link rel="canonical" href="https://chinacivmap.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中华文明地图">
+<meta property="og:title" content="中华文明地图">
+<meta property="og:description" content="把中国真实公开数据统一到 25 km 六边形网格上，用《文明》的语言来看。统计数据可视化示意图，非地图审核成品。">
+<meta property="og:url" content="https://chinacivmap.com/">
+<meta property="og:image" content="https://chinacivmap.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="中华文明地图：中国大陆六边形地形图与南海诸岛附图">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中华文明地图">
+<meta name="twitter:description" content="把中国真实公开数据统一到 25 km 六边形网格上，用《文明》的语言来看。">
+<meta name="twitter:image" content="https://chinacivmap.com/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 1.5 28.6 8.75v14.5L16 30.5 3.4 23.25V8.75z%22 fill=%22%232a4d8f%22 stroke=%22%23c9a45c%22 stroke-width=%222%22/%3E%3Cpath d=%22M16 9l2.1 4.6 5 .5-3.8 3.4 1.1 4.9L16 19.9l-4.4 2.5 1.1-4.9-3.8-3.4 5-.5z%22 fill=%22%23ecd08e%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/toolbar.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="tb-scroll">
+      <div class="brand" title="中华文明地图 · 真实数据 · 25 km 六边形">
+        <svg class="emblem" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#ee1c25"/><path fill="#ffff00" d="M5.000,2.000L5.674,4.073L7.853,4.073L6.090,5.354L6.763,7.427L5.000,6.146L3.237,7.427L3.910,5.354L2.147,4.073L4.326,4.073ZM9.143,2.514L9.620,1.966L9.246,1.343L9.914,1.628L10.391,1.080L10.328,1.803L10.996,2.088L10.288,2.251L10.224,2.975L9.851,2.352ZM11.010,4.141L11.662,3.821L11.560,3.102L12.065,3.624L12.718,3.304L12.378,3.946L12.884,4.467L12.168,4.343L11.829,4.985L11.726,4.266ZM11.038,6.725L11.765,6.699L11.964,6.001L12.213,6.683L12.939,6.657L12.367,7.105L12.616,7.787L12.014,7.382L11.442,7.830L11.641,7.131ZM9.219,8.375L9.899,8.632L10.353,8.064L10.319,8.790L10.999,9.046L10.298,9.239L10.265,9.964L9.865,9.357L9.165,9.550L9.618,8.982Z"/></svg>
+        <span class="bt">中华人民共和国</span>
+      </div>
+      <div class="search-wrap">
+        <svg class="s-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="搜索城市、区县、省份" autocomplete="off" aria-label="搜索城市、区县、省份">
+        <kbd class="s-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <div id="yields" class="yields" role="toolbar" aria-label="全国产出"></div>
+      <div class="tb-spacer"></div>
+      <div class="top-actions">
+        <span id="turn" class="turn"></span>
+        <button id="btn-share" class="topbtn" title="分享当前视图" aria-label="分享"><span class="tb-ic">🔗</span><span class="tb-l">分享</span></button>
+        <button id="btn-help" class="icon-btn" title="快捷键（?）" aria-label="快捷键">?</button>
+        <button id="btn-almanac" class="topbtn" title="百科：说明、口径与数据来源" aria-label="百科"><span class="tb-ic">📖</span><span class="tb-l">百科</span></button>
+      </div>
+    </div>
+  </header>
+  <div id="search-results" class="dropdown hidden" role="listbox"></div>
+  <!-- 旧视角栏：已由右下角视角工具条取代；保留隐藏元素供 civlenses 的「更多…」钩子挂载 -->
+  <nav id="lensbar" hidden></nav>
+  <main id="stage">
+    <canvas id="map" role="img" aria-label="中华文明地图：中国 25 公里六边形地图。用方向键平移、加减号缩放、0 回到全国；按 / 搜索城市或省份，按 ? 查看操作说明。"></canvas>
+    <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="tooltip" class="hidden"></div>
+    <div id="lens-area">
+      <div id="lens-pop"></div>
+      <div id="legend" class="panel"></div>
+      <div id="dock" class="panel" role="toolbar" aria-label="视角与图层"></div>
+    </div>
+    <div id="disclaimer" role="note">本图为统计数据可视化示意图，非地图审核成品，国界线与行政区划以国家标准地图为准</div>
+    <div id="zoomctl"><button data-z="in" title="放大（+）" aria-label="放大">＋</button><button data-z="out" title="缩小（-）" aria-label="缩小">－</button><button data-z="home" title="回到全国（0）" aria-label="回到全国">⌂</button></div>
+  </main>
+  <aside id="panel" class="hidden"><button class="close" id="panel-close" aria-label="关闭">×</button><div id="panel-body"></div></aside>
+  <div id="modal" class="hidden"><div class="modal-card" role="dialog" aria-modal="true"><button class="close" id="modal-close" aria-label="关闭">×</button><div id="modal-body"></div></div></div>
+  <div id="loading"><div class="ld-emblem">⬡</div>正在载入地图…</div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

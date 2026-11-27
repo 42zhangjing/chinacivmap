@@ -1,0 +1,295 @@
+{
+  "source": {
+    "name": "中华人民共和国县级以上行政区划代码（2025 年版，截至 2025-12-31），民政部国家地名信息库发布；经 yescallop/areacodes 镜像（data/2025.txt + result.csv 新旧代码对应，CC0，2026-01-27 更新）",
+    "url": "https://dmfw.mca.gov.cn/XzqhVersionPublish.html",
+    "mirror": "https://github.com/yescallop/areacodes (data/2025.txt, result.csv)",
+    "date": "2025-12-31",
+    "note": "www.mca.gov.cn 行政区划代码栏目自 2026 年起停更并跳转到 dmfw.mca.gov.cn；该站数据接口对本机返回 502，故用镜像。两江新区变更已与重庆市政府公告/新华社报道核对；错那市 540581、米林市 540481 与镜像一致。"
+  },
+  "summary": {
+    "mainlandCompared": "byAdcode 2875 + cities 370（不含台港澳）",
+    "renames": 2,
+    "merges": 2,
+    "adcodeOnly": 21
+  },
+  "fixes": [
+    {
+      "adcode": 540530,
+      "officialAdcode": 540581,
+      "oldName": "错那县",
+      "newName": "错那市",
+      "type": "rename+adcode",
+      "reason": "撤销错那县，设立县级错那市（山南市）",
+      "effective": 2023
+    },
+    {
+      "adcode": 540422,
+      "officialAdcode": 540481,
+      "oldName": "米林县",
+      "newName": "米林市",
+      "type": "rename+adcode",
+      "reason": "撤销米林县，设立县级米林市（林芝市）",
+      "effective": 2023
+    },
+    {
+      "adcode": 500105,
+      "officialAdcode": 500157,
+      "oldName": "江北区",
+      "newName": "两江新区",
+      "type": "merge",
+      "reason": "撤销江北区、渝北区，设立两江新区（2025 年 11 月公告，2026-01-25 挂牌）",
+      "effective": 2025,
+      "note": "原江北区全部并入两江新区；与 500112 渝北区（大部）合并为同一单元。北碚区水土、复兴、蔡家岗街道及施家梁、童家溪镇也划入两江新区，而原渝北区大湾、统景、大盛、兴隆、茨竹 5 镇划归北碚区 500109。若无新边界，可近似为 江北+渝北 合并为两江新区，北碚保持原边界。",
+      "mergeInto": 500157
+    },
+    {
+      "adcode": 500112,
+      "officialAdcode": 500157,
+      "oldName": "渝北区",
+      "newName": "两江新区",
+      "type": "merge",
+      "reason": "撤销渝北区，大部并入两江新区，北部 5 镇划归北碚区",
+      "effective": 2025,
+      "note": "官方新旧代码对应：500112 → 500109;500157。",
+      "mergeInto": 500157
+    },
+    {
+      "adcode": 320602,
+      "officialAdcode": 320613,
+      "oldName": "崇川区",
+      "newName": "崇川区",
+      "type": "adcode",
+      "reason": "2020 年崇川区、港闸区合并设新崇川区，代码改为 320613；名称已是新名，仅代码过时",
+      "effective": 2020
+    },
+    {
+      "adcode": 320684,
+      "officialAdcode": 320614,
+      "oldName": "海门区",
+      "newName": "海门区",
+      "type": "adcode",
+      "reason": "2020 年撤销海门市设海门区，代码改为 320614；名称已是新名，仅代码过时",
+      "effective": 2020
+    },
+    {
+      "adcode": 340211,
+      "officialAdcode": 340212,
+      "oldName": "繁昌区",
+      "newName": "繁昌区",
+      "type": "adcode",
+      "reason": "2020 年撤销繁昌县设繁昌区，官方代码 340212（DataV 用 340211）；名称已是新名，仅代码过时",
+      "effective": 1990
+    },
+    {
+      "adcode": 350403,
+      "officialAdcode": 350404,
+      "oldName": "三元区",
+      "newName": "三元区",
+      "type": "adcode",
+      "reason": "2021 年梅列区、三元区合并设新三元区，代码改为 350404；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 350427,
+      "officialAdcode": 350405,
+      "oldName": "沙县区",
+      "newName": "沙县区",
+      "type": "adcode",
+      "reason": "2021 年撤销沙县设沙县区，代码改为 350405；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 350625,
+      "officialAdcode": 350605,
+      "oldName": "长泰区",
+      "newName": "长泰区",
+      "type": "adcode",
+      "reason": "2021 年撤销长泰县设长泰区，代码改为 350605；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 350681,
+      "officialAdcode": 350604,
+      "oldName": "龙海区",
+      "newName": "龙海区",
+      "type": "adcode",
+      "reason": "2021 年撤销龙海市设龙海区，代码改为 350604；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 410306,
+      "officialAdcode": 410308,
+      "oldName": "孟津区",
+      "newName": "孟津区",
+      "type": "adcode",
+      "reason": "2021 年吉利区、孟津县合并设孟津区，代码改为 410308；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 410381,
+      "officialAdcode": 410307,
+      "oldName": "偃师区",
+      "newName": "偃师区",
+      "type": "adcode",
+      "reason": "2021 年撤销偃师市设偃师区，代码改为 410307；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 421023,
+      "officialAdcode": 421088,
+      "oldName": "监利市",
+      "newName": "监利市",
+      "type": "adcode",
+      "reason": "2020 年撤销监利县设监利市，代码改为 421088；名称已是新名，仅代码过时",
+      "effective": 2020
+    },
+    {
+      "adcode": 431121,
+      "officialAdcode": 431181,
+      "oldName": "祁阳市",
+      "newName": "祁阳市",
+      "type": "adcode",
+      "reason": "2021 年撤销祁阳县设祁阳市，代码改为 431181；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 450127,
+      "officialAdcode": 450181,
+      "oldName": "横州市",
+      "newName": "横州市",
+      "type": "adcode",
+      "reason": "2021 年撤销横县设横州市，代码改为 450181；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 513425,
+      "officialAdcode": 513402,
+      "oldName": "会理市",
+      "newName": "会理市",
+      "type": "adcode",
+      "reason": "2021 年撤销会理县设会理市，代码改为 513402；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 520221,
+      "officialAdcode": 520204,
+      "oldName": "水城区",
+      "newName": "水城区",
+      "type": "adcode",
+      "reason": "2020 年撤销水城县设水城区，代码改为 520204；名称已是新名，仅代码过时",
+      "effective": 2020
+    },
+    {
+      "adcode": 520522,
+      "officialAdcode": 520581,
+      "oldName": "黔西市",
+      "newName": "黔西市",
+      "type": "adcode",
+      "reason": "2021 年撤销黔西县设黔西市，代码改为 520581；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 532331,
+      "officialAdcode": 532302,
+      "oldName": "禄丰市",
+      "newName": "禄丰市",
+      "type": "adcode",
+      "reason": "2021 年撤销禄丰县设禄丰市，代码改为 532302；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 610322,
+      "officialAdcode": 610305,
+      "oldName": "凤翔区",
+      "newName": "凤翔区",
+      "type": "adcode",
+      "reason": "2021 年撤销凤翔县设凤翔区，代码改为 610305；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 610928,
+      "officialAdcode": 610981,
+      "oldName": "旬阳市",
+      "newName": "旬阳市",
+      "type": "adcode",
+      "reason": "2021 年撤销旬阳县设旬阳市，代码改为 610981；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 654223,
+      "officialAdcode": 654203,
+      "oldName": "沙湾市",
+      "newName": "沙湾市",
+      "type": "adcode",
+      "reason": "2021 年撤销沙湾县设沙湾市，代码改为 654203；名称已是新名，仅代码过时",
+      "effective": 2021
+    },
+    {
+      "adcode": 460301,
+      "officialAdcode": 460302,
+      "oldName": "西沙区",
+      "newName": "西沙区",
+      "type": "adcode",
+      "reason": "三沙市西沙区官方代码为 460302（DataV 用 460301）；名称不变",
+      "effective": 2020
+    },
+    {
+      "adcode": 460302,
+      "officialAdcode": 460303,
+      "oldName": "南沙区",
+      "newName": "南沙区",
+      "type": "adcode",
+      "reason": "三沙市南沙区官方代码为 460303（DataV 用 460302，与官方西沙区代码冲突）；名称不变",
+      "effective": 2020
+    }
+  ],
+  "unmatched": [
+    {
+      "adcode": 232718,
+      "name": "加格达奇区",
+      "note": "DataV 自编代码。加格达奇在法理上属内蒙古鄂伦春自治旗，官方表中大兴安岭地区（232700）只有漠河市、呼玛县、塔河县。保留作地图单元即可，无官方代码。"
+    },
+    {
+      "adcode": 632825,
+      "name": "海西蒙古族藏族自治州直辖",
+      "note": "DataV 自编代码（官方表从未有过 632825），指海西州州直辖区域（大柴旦、冷湖、茫崖等行委旧区域残余）。官方表海西州下只有格尔木、德令哈、茫崖三市与乌兰、都兰、天峻三县。保留作地图单元即可，无官方代码。"
+    }
+  ],
+  "newUnits": [
+    {
+      "officialAdcode": 653228,
+      "name": "和康县",
+      "parent": "653200 和田地区",
+      "effective": 2024,
+      "note": "2024 年新设，DataV 无边界；需要边界时才能加，否则其区域仍落在原所属县内。"
+    },
+    {
+      "officialAdcode": 653229,
+      "name": "和安县",
+      "parent": "653200 和田地区",
+      "effective": 2024,
+      "note": "同上，2024 年新设。"
+    },
+    {
+      "officialAdcode": 500157,
+      "name": "两江新区",
+      "parent": "重庆市",
+      "effective": 2025,
+      "note": "已在 fixes 中作为 500105+500112 的合并目标处理。"
+    },
+    {
+      "officialAdcode": 659011,
+      "name": "新星市",
+      "parent": "659000 自治区直辖县级行政区划",
+      "effective": 2021,
+      "note": "兵团城市（十三师），DataV 无边界；按约定为兵团特例，可忽略。"
+    },
+    {
+      "officialAdcode": 659012,
+      "name": "白杨市",
+      "parent": "659000 自治区直辖县级行政区划",
+      "effective": 2023,
+      "note": "兵团城市（十九团），DataV 无边界；兵团特例，可忽略。"
+    }
+  ]
+}
