@@ -217,3 +217,7 @@ body.lens-loading #legend .lg-name::after { content: ' · 载入中…'; color: 
 
 /* 产出报告打开时（左上角被报告卡占用），声明挪到左下角（此时小地图收起） */
 body:has(.tb-report) #disclaimer { top: auto; bottom: 12px; }
+
+/* GitHub 源码入口（顶栏） */
+.gh-btn { color: var(--gold-bright); text-decoration: none; }
+.gh-btn:hover { border-color: var(--gold-bright); background: rgba(201, 164, 92, 0.18); }
