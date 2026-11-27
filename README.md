@@ -52,6 +52,7 @@ Administrative names were checked against the Ministry of Civil Affairs 2025 cou
 
 ### Map notice
 
+- **This project is a data-visualization demo. The map is not a basis for delimiting national boundaries.**
 - Boundaries and administrative divisions use DataV.GeoAtlas data. The South China Sea islands, the ten-dash line (including the segment east of Taiwan), the South China Sea inset, Diaoyu Island and its affiliated islands, Zangnan (southern Tibet) and Aksai Chin follow the layout of the **standard map service of the Ministry of Natural Resources of China** (http://bzdt.ch.mnr.gov.cn/).
 - This is a **statistical data visualization (schematic map), not a map product that has passed official map review**; national borders and administrative divisions are subject to the national standard map.
 - **Anyone redistributing or modifying this project must make sure their use complies with the laws and regulations of their own jurisdiction.**
@@ -147,6 +148,7 @@ The repository is about 95 MB, mostly JSON data (`data/` ≈ 47 MB, `web/data/` 
 
 ### 地图说明
 
+- **本项目为数据可视化演示，地图不作为国界划定依据。**
 - 国界与行政区划采用 DataV.GeoAtlas 边界数据；南海诸岛、十段线（含台湾岛以东一段）、南海诸岛附图、钓鱼岛及其附属岛屿、藏南、阿克赛钦的表示，参照**自然资源部标准地图服务**（http://bzdt.ch.mnr.gov.cn/）的版式。
 - 本图为**统计数据可视化示意图，非地图审核成品**，国界线与行政区划以国家标准地图为准。
 - **使用者如需二次分发或修改，须自行确保符合所在地法律法规。**
