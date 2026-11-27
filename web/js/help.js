@@ -254,7 +254,7 @@ const RENDER = {
     const S = SRC || await srcPromise().catch(() => null);
     const top = S ? S.publishers.slice(0, 12).map((p) => esc(p.name)).join('、') : '';
     return `${h2('about')}
-    <p class="help-disclaimer">本图为统计数据可视化示意图，非地图审核成品，国界线与行政区划以国家标准地图为准。南海诸岛、钓鱼岛等按自然资源部标准地图的版式绘制。</p>
+    <p class="help-disclaimer">本项目为数据可视化演示，地图不作为国界划定依据。本图为统计数据可视化示意图，非地图审核成品，国界线与行政区划以国家标准地图为准。南海诸岛、钓鱼岛等按自然资源部标准地图的版式绘制。</p>
     <p class="help-lead">这是一张用<b>真实公开数据</b>铺成的《文明》式地图，没有任何随机生成的内容。中国大陆被切成约两万个尖顶六边形（中心距 25 km，每格约 541 km²），每一格的地形、资源、产出都来自统计公报、普查、卫星栅格和开放地图。</p>
     <p>每格属于其中心所在的县；城市是地级单位（直辖市整体算一个），城市数字是全市（含所辖县）而不是城区。灵感与界面版式参考 Andrej Karpathy 的 <a href="https://karpathy.ai/usaciv" target="_blank" rel="noopener noreferrer">USA Civilization</a>（本项目代码与图形为独立实现，未复制原作代码或美术素材；如引用原作内容，以原作许可为准），这里用同样的思路做中国：${S ? `${S.counts.layers} 个图层、${S.counts.sources} 个去重后的数据来源` : '十余个数据领域'}。</p>
     ${facts.length ? `<h3>全国总览</h3><div class="help-facts">${facts.map(([k, v, s]) => `<div><span>${k}</span><b>${esc(v)}</b>${s ? `<small title="${esc(s)}">${esc(APP.store.humanize(s))}</small>` : ''}</div>`).join('')}</div>` : ''}

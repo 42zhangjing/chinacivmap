@@ -378,7 +378,7 @@ function viewCaption() {
   if (m.selected >= 0 && vis($('#panel'))) { const c = S.countyOfHex(m.selected); if (c) return [S.provName(c.prov), c.name].filter((x, i, a) => x && a.indexOf(x) === i).join(' · '); }
   return '';
 }
-export const DISCLAIMER = '本图为统计数据可视化示意图，非地图审核成品，国界线与行政区划以国家标准地图为准';
+export const DISCLAIMER = '本项目为数据可视化演示，地图不作为国界划定依据。本图为统计数据可视化示意图，非地图审核成品，国界线与行政区划以国家标准地图为准';
 export async function exportImage(W = 1600, H = 900, opts = {}) {
   const m = APP.map; if (!m) throw new Error('地图未就绪');
   const STRIP = 98, MH = H - STRIP;
