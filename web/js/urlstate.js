@@ -89,6 +89,8 @@ function serialize() {
   if (!v.view && m.selected >= 0 && vis($('#panel')) && APP.state.panelHex === m.selected) p.push('hex=' + m.selected);
   if (v.view) p.push('view=' + v.view);
   const ly = layersParam(); if (ly) p.push('layers=' + ly);
+  // 模块追加的参数（排行榜 rank=、图例区间 band= 等）
+  for (const x of APP.urlExtras || []) { try { const kv = x.serialize(); if (kv) p.push(...[].concat(kv)); } catch (e) { console.warn('urlstate: extra serialize', e); } }
   return p.join('&');
 }
 const sansCamera = (h) => (h || '').split('&').filter((s) => !s.startsWith('at=')).join('&');
@@ -131,8 +133,12 @@ async function apply(str, { initial = false } = {}) {
   try {
     // 视角
     let L = s.lens ? findLens(s.lens) : null;
+    // 启动时不存在、按需生成的视角（如「按排行指标上色」rank:…）：交给模块现建
+    if (!L && s.lens && typeof APP.lensFactory === 'function') { try { L = await APP.lensFactory(s.lens); } catch (e) { console.warn('urlstate: lensFactory', e); } }
     if (!L && !initial) L = APP.LENSES.find((l) => l.default && l.available());
     if (L && APP.state.lens !== L && (typeof L.available !== 'function' || L.available())) await APP.setLens(L); // 不可用的视角（如宗教内容关闭时的信仰视角）不从地址恢复
+    // 模块追加的参数（视角之后应用：图例区间依赖当前视角）
+    for (const x of APP.urlExtras || []) { try { await x.apply(s, { initial }); } catch (e) { console.warn('urlstate: extra apply', e); } }
     // 地图图层开关（缺省 = 各图层默认值）
     const ML = APP.mapLayers;
     if (ML && typeof ML.apply === 'function') {
@@ -529,7 +535,7 @@ export async function install(app) {
     document.head.appendChild(link);
   }
   app.share = share; app.showShortcuts = showShortcuts; app.openShortcuts = showShortcuts; app.exportImage = exportImage;
-  app.urlState = { serialize, parse, apply: (h) => apply(h), write: (push) => write(!!push) };
+  app.urlState = { serialize, parse, apply: (h) => apply(h), write: (push) => write(!!push), schedule: (kind) => schedule(kind || 'state') };
 
   // 记录经 app 打开的城市 / 省视图（模块可能晚于本模块定义这些函数：启动后再包一次）
   const wrapOpeners = () => {

@@ -169,7 +169,7 @@ body:has(#panel:not(.hidden)) #lens-area { right: 394px; }
 
 /* 手机：图例默认收起（只留标题与色带，点标题展开）；打开选择卡 / 图层时让出图例的位置 */
 @media (max-width: 720px) {
-  #lens-area #legend.compact > :not(.lg-head):not(.lg-scale):not(.lg-ticks) { display: none; }
+  #lens-area #legend.compact > :not(.lg-head):not(.lg-scale):not(.lg-ticks):not(.lg-range) { display: none; }
   #lens-area #legend .lg-head { cursor: pointer; }
   #lens-area #legend .lg-name::after { content: ' ▾'; color: var(--gold); font-size: 10px; }
   #lens-area #legend.compact .lg-name::after { content: ' ▸'; }
@@ -233,3 +233,21 @@ body:has(#panel:not(.hidden)) #lens-area { right: 394px; }
 /* 叠压：视角选择卡 / 图层卡打开时收起南海附图；产出报告、面板、顾问打开时收起小地图 */
 body:has(.tb-pop) #southsea-inset { display: none; }
 body:has(.tb-report) #minimap, body:has(.tb-report) #minimap-toggle { display: none !important; }
+
+/* 图例直方图：区间滑块与快捷按钮（toolbar.js setupScale） */
+#legend .lg-h { position: absolute; top: -2px; bottom: -2px; width: 14px; margin-left: -7px; cursor: ew-resize; touch-action: none; z-index: 2; }
+#legend .lg-h::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--gold-bright, #ecd08e); box-shadow: 0 0 3px #000c; }
+#legend .lg-h::after { content: ''; position: absolute; left: 2px; top: 50%; width: 10px; height: 16px; margin-top: -8px; border-radius: 3px; background: var(--gold-bright, #ecd08e); border: 1px solid #3a2f15; }
+#legend .lg-h[hidden] { display: none; }
+#legend .lg-range { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 11px; color: var(--ink-dim, #b9ab88); }
+#legend .lg-rv { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+#legend .lg-qb { display: inline-flex; gap: 3px; flex: none; }
+#legend .lg-qb[hidden] { display: none; }
+#legend .lg-qb button { padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(201, 164, 92, 0.45); background: rgba(0, 0, 0, 0.3); color: var(--ink, #efe4c6); font-size: 11px; cursor: pointer; }
+#legend .lg-qb button.on { background: linear-gradient(#5a4a24, #3a2f15); color: var(--gold-bright, #ecd08e); border-color: var(--gold, #c9a45c); }
+@media (max-width: 720px) {
+  #lens-area #legend.compact > .lg-range { display: flex; }
+  #legend .lg-h { width: 24px; margin-left: -12px; } /* 手指更好按 */
+  #legend .lg-h::before { left: 11px; } #legend .lg-h::after { left: 7px; }
+  #legend .lg-qb button { padding: 4px 9px; font-size: 12px; }
+}

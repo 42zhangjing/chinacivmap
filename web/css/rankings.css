@@ -1,0 +1,47 @@
+/* 排行榜（rankings.js）：左侧抽屉；手机上为底部面板。表格可横向滚动，名次与名称列固定 */
+#rankings { position: absolute; left: 12px; top: 12px; bottom: 12px; z-index: 6; width: min(760px, calc(100% - 420px)); display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+#rankings[hidden] { display: none; }
+#rankings .rk-head { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--line-soft, rgba(201, 164, 92, 0.25)); }
+#rankings .rk-title { font: 700 15px var(--serif); color: var(--gold-bright); letter-spacing: 0.06em; }
+#rankings .rk-tabs { display: inline-flex; gap: 4px; }
+#rankings .rk-tabs button { padding: 3px 10px; border-radius: 4px; border: 1px solid rgba(201, 164, 92, 0.4); background: rgba(0, 0, 0, 0.3); color: var(--ink); font: 13px var(--serif); cursor: pointer; }
+#rankings .rk-tabs button.on { background: linear-gradient(#5a4a24, #3a2f15); color: var(--gold-bright); border-color: var(--gold); }
+#rankings .rk-x { margin-left: auto; }
+#rankings .rk-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#rankings .rk-loading { padding: 24px; color: var(--ink-dim); }
+#rankings .rk-metric { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 12px; border-bottom: 1px solid var(--line-soft, rgba(201, 164, 92, 0.2)); }
+#rankings .rk-mname { font: 14px var(--serif); color: var(--ink); }
+#rankings .rk-mname b { color: var(--gold-bright); }
+#rankings .rk-mname small { color: var(--ink-dim); }
+#rankings .rk-msrc { flex-basis: 100%; order: 3; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11.5px; color: var(--ink-dim); }
+#rankings .rk-msrc .warn { color: #e8b064; }
+#rankings .rk-paint { margin-left: auto; }
+#rankings .rk-scroll { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+#rankings .rk-t { border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; min-width: 100%; }
+#rankings .rk-t th, #rankings .rk-t td { padding: 5px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); white-space: nowrap; background: var(--panel-bg, #131e2a); }
+#rankings .rk-t thead th { position: sticky; top: 0; z-index: 2; vertical-align: bottom; text-align: right; background: #1a2838; }
+#rankings .rk-t thead th button { all: unset; cursor: pointer; color: var(--ink); font: 600 12px var(--serif); }
+#rankings .rk-t thead th small { display: block; font-size: 10px; color: var(--ink-dim); font-weight: 400; }
+#rankings .rk-t thead th.on button { color: var(--gold-bright); }
+#rankings .rk-t th.rk-rk, #rankings .rk-t td.rk-rk { width: 30px; text-align: right; color: var(--ink-dim); }
+#rankings .rk-t th.rk-nm, #rankings .rk-t td.rk-nm { position: sticky; left: 0; z-index: 1; text-align: left; min-width: 92px; box-shadow: 4px 0 6px -4px #000a; }
+#rankings .rk-t thead th.rk-nm { z-index: 3; } #rankings .rk-t thead th.rk-rk, #rankings .rk-t thead th.rk-nm { text-align: left; color: var(--ink-dim); font: 12px var(--serif); }
+#rankings .rk-t td.rk-nm span { font-family: var(--serif); color: var(--ink); }
+#rankings .rk-t td.rk-nm small { margin-left: 5px; font-size: 10.5px; color: var(--ink-dim); }
+#rankings .rk-t td.n { text-align: right; color: var(--ink); }
+#rankings .rk-t td.n.on { color: var(--gold-bright); font-weight: 600; background: #1c2a1f; }
+#rankings .rk-t td.n.nd { color: #6f7884; }
+#rankings .rk-t td small.yr { margin-left: 3px; font-size: 9.5px; color: #e8b064; }
+#rankings .rk-t tbody tr { cursor: pointer; }
+#rankings .rk-t tbody tr:hover td, #rankings .rk-t tbody tr:focus td { background: #22344a; }
+#rankings .rk-t tbody tr:focus { outline: none; }
+#rankings .rk-foot { padding: 6px 12px 8px; font-size: 11px; color: var(--ink-dim); border-top: 1px solid var(--line-soft, rgba(201, 164, 92, 0.2)); }
+@media (max-width: 1100px) { #rankings { width: calc(100% - 24px); } }
+@media (max-width: 720px) {
+  #rankings { left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: 72vh; border-radius: 12px 12px 0 0; }
+  #rankings .rk-paint { margin-left: 0; }
+  #rankings .rk-t { font-size: 12px; }
+  #rankings .rk-t th.rk-nm, #rankings .rk-t td.rk-nm { min-width: 76px; }
+  #rankings .rk-t th.rk-rk, #rankings .rk-t td.rk-rk { width: 24px; padding-left: 6px; padding-right: 4px; }
+  body.rk-open #lens-area, body.rk-open #minimap-toggle { display: none; }
+}

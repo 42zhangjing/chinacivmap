@@ -345,13 +345,14 @@ function renderLegend(L, res, el) {
     const tk = ticks.map((t, k) => `<span>${k === 0 ? '≤' : k === ticks.length - 1 ? '≥' : ''}${esc(fmt(t))}</span>`).join('');
     const bt = BETTER[META[L.id]?.better];
     const src = /来源/.test(res.legendExtra || '') ? '' : legendSources(L);
-    body = `<div class="lg-scale" title="悬停或拖动色带，只显示该区间">
-        <canvas class="lg-hist" height="38"></canvas><div class="lg-bandbox"></div>
+    body = `<div class="lg-scale" title="拖动选区间；拖两端的滑块调整">
+        <canvas class="lg-hist" height="38"></canvas><div class="lg-bandbox"></div><div class="lg-h lg-h0" hidden aria-hidden="true"></div><div class="lg-h lg-h1" hidden aria-hidden="true"></div>
         <div class="lg-ramp" style="background:linear-gradient(90deg,${s.pal.join(',')})"></div>
       </div>
       <div class="lg-ticks">${tk}</div>
+      <div class="lg-range"><span class="lg-rv">拖动直方图选区间，或用右侧快捷按钮</span><span class="lg-qb" role="group" aria-label="区间快捷"><button type="button" data-q="top" title="数值最高的 10% 格子">前10%</button><button type="button" data-q="bot" title="数值最低的 10% 格子">后10%</button><button type="button" data-q="all" title="清除区间，显示全部">全部</button></span></div>
       <div class="lg-meta">${bt ? `<span class="${bt[1]}">${bt[0]}</span>` : ''}${s.scale === 'log' ? '<span>对数色阶</span>' : ''}${src ? `<span>来源：${esc(src)}</span>` : ''}</div>
-      <div class="lg-hint">悬停或拖动色带，只显示该区间<button class="lg-clear" hidden>清除筛选</button></div>
+      <div class="lg-hint">悬停预览，拖动锁定区间<button class="lg-clear" hidden>清除筛选</button></div>
       <div class="lg-nd"><i style="background:${APP.mods.civlenses?.NODATA || '#2a2f36'}"></i>无数据</div><div class="lg-nd"><i style="background:${APP.mods.civlenses?.NOSTATS_FILL || '#aab4bf'}"></i>台湾省、香港、澳门暂无统计数据</div>`;
   } else if (leg.type === 'cats' && leg.items?.length) {
     const fill = APP.map.fill;
@@ -385,43 +386,98 @@ function drawHist(cv, res) {
     ctx.fillRect(b * bw + 0.5, 38 - h, bw - 1, h);
   }
 }
+// 区间筛选（图例直方图）：两个滑块选区间，只高亮区间内的格子，其余变暗；快捷按钮 前10% / 后10% / 全部。
+// 区间按「数值」记（不是色带位置），这样色带两端被截断的大量同值格子也能正确计入前 / 后 10%。
+// 加载视角时预处理：有值格子的下标按数值排序（Uint32Array），拖动时只做二分查找 + 遍历一段下标。
+let RANGE = null;
+let PENDING_RANGE = null; // { lens, v: [v0, v1] } // 当前数值视角的区间筛选上下文 { vals, order, sv, f, inv, unit, set(v0, v1, locked), clear() }
 function setupScale(el, res) {
   const box = $('.lg-scale', el), cv = $('.lg-hist', el), bb = $('.lg-bandbox', el), clr = $('.lg-clear', el);
+  const h0 = $('.lg-h0', el), h1 = $('.lg-h1', el), rv = $('.lg-rv', el), qb = $('.lg-qb', el);
   requestAnimationFrame(() => drawHist(cv, res));
-  if (!res.values) { $('.lg-hint', el).hidden = true; return; }
-  const s = res.legend.scale, vals = res.values, cty = STORE.grid.county;
-  const tArr = new Float32Array(vals.length).fill(-1);
-  for (let i = 0; i < vals.length; i++) { const v = vals[i]; if (cty[i] >= 0 && v != null && isFinite(v)) tArr[i] = Math.max(0, Math.min(1, s.f(v))); }
-  let drag = null, raf = 0;
-  const tAt = (e) => { const r = box.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
-  const show = (t0, t1, locked) => {
-    if (!band) band = { prevHL: APP.map.highlight };
-    Object.assign(band, { t0, t1, locked, tArr });
+  RANGE = null;
+  if (!res.values) { $('.lg-hint', el).hidden = true; if (qb) qb.hidden = true; return; }
+  const s = res.legend.scale, vals = res.values, cty = STORE.grid.county, unit = res.legend.unit || '';
+  // ---- 预处理：有值的大陆格按数值升序 ----
+  const idx = []; for (let i = 0; i < vals.length; i++) { const v = vals[i]; if (cty[i] >= 0 && v != null && isFinite(v)) idx.push(i); }
+  const order = Uint32Array.from(idx).sort((a, b) => vals[a] - vals[b]);
+  const n = order.length, sv = new Float64Array(n); for (let k = 0; k < n; k++) sv[k] = vals[order[k]];
+  const tOf = (v) => Math.max(0, Math.min(1, s.f(v)));
+  // 色带位置 → 数值：在已排序的数值里找第一个 f(v) ≥ t 的值（两端返回 ±∞，表示不设边界）
+  const vAtT = (t) => { if (t <= 0.0005) return -Infinity; if (t >= 0.9995) return Infinity; let a = 0, b = n; while (a < b) { const m = (a + b) >> 1; if (tOf(sv[m]) < t) a = m + 1; else b = m; } return a < n ? sv[a] : Infinity; };
+  const lowerIdx = (v) => { let a = 0, b = n; while (a < b) { const m = (a + b) >> 1; if (sv[m] < v) a = m + 1; else b = m; } return a; };
+  const upperIdx = (v) => { let a = 0, b = n; while (a < b) { const m = (a + b) >> 1; if (sv[m] <= v) a = m + 1; else b = m; } return a; };
+  let raf = 0;
+  const paint = () => {
+    if (!band || band.v0 == null) return;
+    const t0 = band.v0 === -Infinity ? 0 : tOf(band.v0), t1 = band.v1 === Infinity ? 1 : tOf(band.v1);
     bb.style.display = 'block'; bb.style.left = t0 * 100 + '%'; bb.style.width = Math.max(0.6, (t1 - t0) * 100) + '%';
-    clr.hidden = !locked;
+    for (const [h, t] of [[h0, t0], [h1, t1]]) if (h) { h.hidden = !band.locked; h.style.left = t * 100 + '%'; }
+    clr.hidden = !band.locked;
+    const a = band.v0 === -Infinity ? 0 : lowerIdx(band.v0), b = band.v1 === Infinity ? n : upperIdx(band.v1);
+    const cnt = Math.max(0, b - a);
+    if (rv) rv.textContent = cnt ? `${fmt(sv[a])} – ${fmt(sv[b - 1])}${unit ? ' ' + unit : ''} · ${cnt.toLocaleString('zh-CN')} 格（${(cnt / n * 100).toFixed(cnt / n < 0.1 ? 1 : 0)}%）` : '区间内没有格子';
     if (!raf) raf = requestAnimationFrame(() => {
-      raf = 0; if (!band) return;
-      const set = new Set(); const a = band.t0 - 1e-6, b = band.t1 + 1e-6;
-      for (let i = 0; i < tArr.length; i++) if (tArr[i] >= a && tArr[i] <= b) set.add(i);
+      raf = 0; if (!band || band.v0 == null) return;
+      const a2 = band.v0 === -Infinity ? 0 : lowerIdx(band.v0), b2 = band.v1 === Infinity ? n : upperIdx(band.v1);
+      const set = new Set(); for (let k = a2; k < b2; k++) set.add(order[k]);
       APP.map.highlight = set; APP.map.redraw();
     });
   };
-  box.addEventListener('pointerdown', (e) => { e.preventDefault(); box.setPointerCapture(e.pointerId); drag = tAt(e); show(Math.max(0, drag - 0.01), Math.min(1, drag + 0.01), true); });
+  const set = (v0, v1, locked) => {
+    if (!band || band.cat) band = { prevHL: band?.prevHL ?? APP.map.highlight };
+    if (v0 > v1) [v0, v1] = [v1, v0];
+    Object.assign(band, { v0, v1, locked });
+    el.querySelectorAll('.lg-qb button').forEach((b) => b.classList.remove('on'));
+    paint();
+    if (locked) APP.urlState?.schedule?.('state');
+  };
+  const tAt = (e) => { const r = box.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+  // 拖动：按在滑块上 = 移动该端；按在空白处 = 新拉一段区间
+  let drag = null; // { edge: 0|1 } 或 { from: t }
+  box.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); try { box.setPointerCapture(e.pointerId); } catch { /* 合成事件或指针已结束 */ }
+    const hd = e.target.closest('.lg-h');
+    if (hd && band?.locked) { drag = { edge: hd.classList.contains('lg-h0') ? 0 : 1 }; return; }
+    const t = tAt(e); drag = { from: t }; set(vAtT(Math.max(0, t - 0.01)), vAtT(Math.min(1, t + 0.01)), true);
+  });
   box.addEventListener('pointermove', (e) => {
     const t = tAt(e);
-    if (drag != null) show(Math.min(drag, t), Math.max(drag, t), true);
-    else if (e.pointerType === 'mouse' && !band?.locked) show(Math.max(0, t - 0.08), Math.min(1, t + 0.08), false);
+    if (drag?.edge === 0) set(vAtT(t), band.v1, true);
+    else if (drag?.edge === 1) set(band.v0, vAtT(t), true);
+    else if (drag) set(vAtT(Math.min(drag.from, t)), vAtT(Math.max(drag.from, t)), true);
+    else if (e.pointerType === 'mouse' && !band?.locked) set(vAtT(Math.max(0, t - 0.08)), vAtT(Math.min(1, t + 0.08)), false);
   });
-  const up = () => { if (drag != null) { drag = null; if (band && band.t1 - band.t0 < 0.03) { band.t0 = Math.max(0, band.t0 - 0.07); band.t1 = Math.min(1, band.t1 + 0.07); show(band.t0, band.t1, true); } } };
+  const up = () => {
+    if (drag && !('edge' in drag) && band) { // 只是点了一下：展开成 ±7% 的一段
+      const t0 = band.v0 === -Infinity ? 0 : tOf(band.v0), t1 = band.v1 === Infinity ? 1 : tOf(band.v1);
+      if (t1 - t0 < 0.03) set(vAtT(Math.max(0, t0 - 0.07)), vAtT(Math.min(1, t1 + 0.07)), true);
+    }
+    drag = null;
+  };
   box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
-  box.addEventListener('pointerleave', () => { if (drag == null && band && !band.locked) clearBand(); });
-  clr.onclick = () => clearBand();
+  box.addEventListener('pointerleave', () => { if (!drag && band && !band.locked) clearBand(); });
+  clr.onclick = () => { clearBand(); APP.urlState?.schedule?.('state'); };
+  // 快捷按钮：按格子数的分位（同值的格子一起计入）
+  if (qb) qb.onclick = (e) => {
+    const b = e.target.closest('button[data-q]'); if (!b || !n) return;
+    if (b.dataset.q === 'all') { clearBand(); APP.urlState?.schedule?.('state'); return; }
+    if (b.dataset.q === 'top') set(sv[Math.min(n - 1, Math.floor(n * 0.9))], Infinity, true);
+    else set(-Infinity, sv[Math.max(0, Math.ceil(n * 0.1) - 1)], true);
+    b.classList.add('on');
+  };
+  RANGE = { lens: APP.state.lens?.id, n, set, clear: () => clearBand(), get: () => (band && band.locked && band.v0 != null ? [band.v0, band.v1] : null) };
+  // 分享链接里的区间：图例画好后再套用（地址解析可能早于图例渲染）
+  if (PENDING_RANGE && PENDING_RANGE.lens === APP.state.lens?.id) { const [v0, v1] = PENDING_RANGE.v; PENDING_RANGE = null; set(v0, v1, true); }
 }
+// 供 urlstate 读写：当前区间（数值）
+export function getRange() { return RANGE?.get() || null; }
+export function setRange(v0, v1) { PENDING_RANGE = { lens: APP.state.lens?.id, v: [v0, v1] }; if (RANGE && RANGE.n && RANGE.lens === APP.state.lens?.id) { PENDING_RANGE = null; RANGE.set(v0, v1, true); } }
 function clearBand(silent) {
   if (!band) return;
   const prev = band.prevHL; band = null;
   APP.map.highlight = prev && prev.size ? prev : null; APP.map.redraw();
-  if (!silent) { const bb = $('#legend .lg-bandbox'); if (bb) bb.style.display = 'none'; const c = $('#legend .lg-clear'); if (c) c.hidden = true; $('#legend .lg-cat.on')?.classList.remove('on'); }
+  if (!silent) { const bb = $('#legend .lg-bandbox'); if (bb) bb.style.display = 'none'; const c = $('#legend .lg-clear'); if (c) c.hidden = true; $('#legend .lg-cat.on')?.classList.remove('on'); document.querySelectorAll('#legend .lg-h').forEach((h) => { h.hidden = true; }); document.querySelectorAll('#legend .lg-qb button.on').forEach((b) => b.classList.remove('on')); const rv = $('#legend .lg-rv'); if (rv) rv.textContent = '拖动直方图选区间，或用右侧快捷按钮'; }
 }
 function bindLegend() {
   const el = $('#legend');
@@ -461,6 +517,12 @@ function onKey(e) {
 
 // ======================================================================
 export async function install(app) {
+  // 图例区间写进地址：band=<下限>,<上限>（数值；空 = 不设边界）
+  const num = (v) => (v === -Infinity || v === Infinity ? '' : String(+Number(v).toPrecision(6)));
+  app.urlExtras.push({
+    serialize: () => { const r = getRange(); return r ? 'band=' + num(r[0]) + ',' + num(r[1]) : null; },
+    apply: (s) => { if (s.band == null) return; const [a, b] = String(s.band).split(','); const v0 = a === '' || a == null ? -Infinity : +a, v1 = b === '' || b == null ? Infinity : +b; if (!isNaN(v0) && !isNaN(v1)) setRange(v0, v1); },
+  });
   APP = app; STORE = app.store;
   if (!document.querySelector('link[href="css/toolbar.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/toolbar.css'; document.head.appendChild(l); }
   if (!STORE.layers.civ && STORE.has('civ')) { try { await STORE.layer('civ'); } catch (e) { console.warn('toolbar: civ', e); } }
