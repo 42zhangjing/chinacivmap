@@ -1,8 +1,10 @@
 import { noFaith, prefs, isReligionLens } from './prefs.js';
 import { store } from './store.js';
-import { HexMap } from './map.js';
+import { HexMap } from './map.js?v=2.0.1';
 import { fmt, pct } from './scales.js';
 import { LENSES, numericLens, bindStore } from './lenses.js';
+
+const ASSET_VER = new URL(import.meta.url).search;
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -15,6 +17,7 @@ const TOP_ICONS = { 顾问: '🏛', 城市: '🏙', 探索: '🧭', 省份: '�
 let drawer = null; // 当前打开的左侧抽屉 {name, close}
 // 模块共享的应用接口
 export const app = {
+  assetVer: ASSET_VER,    // 入口版本号查询串（如 ?v=2.0.1），透传给子模块与 CSS 避免缓存版本撕裂
   urlExtras: [],          // [{ serialize() → 'k=v' | ['k=v'] | null, apply(parsed, {initial}) }] 地址栏参数扩展（urlstate.js）
   lensFactories: [],      // [(id) → Lens | null | Promise] 按 id 现建视角（分享链接里的 rank:… 等）
   async lensFactory(id) { for (const f of this.lensFactories) { const L = await f(id); if (L) return L; } return null; },
@@ -76,7 +79,7 @@ async function boot() {
   map.onHover = onHover; map.onClick = onClick;
   // 功能模块：每个模块 export async function install(app)，各自只改自己的文件
   for (const name of MODULES) {
-    try { const mod = await import(`./${name}.js`); mods[name] = mod; if (mod.install) await mod.install(app); }
+    try { const mod = await import(`./${name}.js${ASSET_VER}`); mods[name] = mod; if (mod.install) await mod.install(app); }
     catch (e) { console.warn('module', name, 'failed', e); }
   }
   // 宗教相关视角默认隐藏（prefs.religion；「图层」里可打开）

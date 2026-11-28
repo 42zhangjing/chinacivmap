@@ -373,7 +373,7 @@ function buildThemeBar() {
   stage.appendChild(barEl);
   barEl.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.theme) { APP.tiles?.setTheme(b.dataset.theme); syncBar(); }
+    if (b.dataset.theme) { APP.tiles?.setTheme?.(b.dataset.theme); syncBar(); }
     else if (b.dataset.act === 'motion') { setMotion(!motionOn); }
   });
   syncBar();
@@ -437,7 +437,7 @@ function flyTo({ lon, lat, hexes, zoomPx, ms = 720, padRight = 0, padBottom = 0 
 export async function install(app) {
   APP = app; STORE = app.store; MAP = app.map;
   if (!document.querySelector('link[data-mod="atmosphere"]')) {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/atmosphere.css'; l.dataset.mod = 'atmosphere'; document.head.appendChild(l);
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/atmosphere.css' + (app.assetVer || ''); l.dataset.mod = 'atmosphere'; document.head.appendChild(l);
   }
   motionOn = initMotionPref();
   const civ = await STORE.layer('civ');
@@ -487,7 +487,7 @@ export async function install(app) {
       const order = ['day', 'night', 'parchment'];
       const idx = order.indexOf(APP.tiles?.theme || 'day');
       const next = order[(idx + 1) % order.length];
-      APP.tiles?.setTheme(next);
+      APP.tiles?.setTheme?.(next);
       syncBar();
     } else if (e.key === 'm' || e.key === 'M') {
       setMotion(!motionOn);

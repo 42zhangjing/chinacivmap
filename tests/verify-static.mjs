@@ -62,7 +62,7 @@ await check('main.js MODULES 清单、相对 import 与 CSS 引用存在性', ()
   for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
     const src = fs.readFileSync(path.join(JS_DIR, f), 'utf8');
     for (const im of src.matchAll(/\bfrom\s+['"](\.[^'"]+)['"]/g)) {
-      const target = path.resolve(JS_DIR, im[1]);
+      const target = path.resolve(JS_DIR, im[1].split(/[?#]/)[0]);
       assert.ok(fs.existsSync(target), `${f} 引用了不存在的模块：${im[1]}`);
     }
     for (const css of src.matchAll(/href\s*=\s*['"](css\/[^'"]+\.css)['"]/g)) {

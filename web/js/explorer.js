@@ -28,7 +28,7 @@ const isNum = (v) => typeof v === 'number' && isFinite(v);
 // ---------- 安装 ----------
 export async function install(a) {
   app = a; store = a.store;
-  const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'css/explorer.css'; document.head.appendChild(link);
+  const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'css/explorer.css' + (app.assetVer || ''); document.head.appendChild(link);
   loadPrefs();
   app.topButtons('探索', '数据探索器：任意县 / 市 / 省数据列 → 表格 + 散点图，联动地图', () => toggle());
   app.onHexClick.push((i) => { if (S.open && T) selectFromHex(i); return false; });

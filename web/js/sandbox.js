@@ -799,7 +799,7 @@ export async function install(app) {
   APP = app; STORE = app.store; MAP = app.map;
   if (!STORE.has('civ')) return;
   if (!document.querySelector('link[data-mod="sandbox"]')) {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/sandbox.css'; l.dataset.mod = 'sandbox'; document.head.appendChild(l);
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/sandbox.css' + (app.assetVer || ''); l.dataset.mod = 'sandbox'; document.head.appendChild(l);
   }
   app.topButtons('沙盘', '治国沙盘（2025→2035）：基于真实基线的政策卡、地图落子工程与灾害推演', () => (isOpen ? closeSandbox() : openSandbox()), '🏛️');
   app.openSandbox = openSandbox;

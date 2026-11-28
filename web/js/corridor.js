@@ -394,7 +394,7 @@ export async function install(app) {
   APP = app; STORE = app.store; MAP = app.map;
   if (!STORE.has('terrain') || !STORE.has('civ')) return;
   if (!document.querySelector('link[data-mod="corridor"]')) {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/corridor.css'; l.dataset.mod = 'corridor'; document.head.appendChild(l);
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/corridor.css' + (app.assetVer || ''); l.dataset.mod = 'corridor'; document.head.appendChild(l);
   }
   app.topButtons('纵览', '千里纵览：点选地图任意两点，绘制真实海拔地形剖面与沿线经济/气候曲线', () => (open ? closeCorridor() : openCorridor()), '📏');
   app.openCorridor = openCorridor;

@@ -616,7 +616,7 @@ function close() {
 export async function install(app) {
   APP = app; STORE = app.store; MAP = app.map;
   if (!STORE.has('civ')) return;
-  if (!document.querySelector('link[data-mod="daily"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/daily.css'; l.dataset.mod = 'daily'; document.head.appendChild(l); }
+  if (!document.querySelector('link[data-mod="daily"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/daily.css' + (app.assetVer || ''); l.dataset.mod = 'daily'; document.head.appendChild(l); }
   app.topButtons('玩法', '沉浸地图玩法：每日猜地块 · 地图盲猜 GeoGuessr · 巅峰对决 · 开局选址大师 · 神州图鉴', () => (isOpen ? close() : open()), '🎯');
   app.openGame = open;
   app.closeGame = close;

@@ -12,7 +12,7 @@ let APP = null, DATA = null, EL = null, current = null, myHighlight = null;
 
 export async function install(app) {
   APP = app;
-  const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'css/advisors.css'; document.head.appendChild(link);
+  const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'css/advisors.css' + (app.assetVer || ''); document.head.appendChild(link);
   if (!app.store.has('advisors')) { console.warn('advisors: 图层 advisors 未打包（运行 node pipeline/85-advisors.mjs && node pipeline/90-bundle.mjs）'); return; }
   const btn = app.topButtons('顾问', '九位顾问的数据简报', () => toggle());
   btn.classList.add('adv-topbtn');
