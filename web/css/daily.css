@@ -1,0 +1,51 @@
+/* 🎯 游戏（daily.js）：每日猜地块 + 城市对决，放在通用 #modal 卡片里 */
+.modal-card.gm-card { width: min(560px, calc(100vw - 24px)); }
+#game .gm-head { display: flex; align-items: center; gap: 10px; margin: 0 26px 10px 0; }
+#game .gm-title { font: 700 17px var(--serif); color: var(--gold-bright); }
+#game .gm-tabs { display: inline-flex; gap: 4px; }
+#game .gm-tabs button { padding: 3px 10px; border-radius: 4px; border: 1px solid rgba(201, 164, 92, 0.4); background: rgba(0, 0, 0, 0.3); color: var(--ink); font: 13px var(--serif); cursor: pointer; }
+#game .gm-tabs button.on { background: linear-gradient(#5a4a24, #3a2f15); color: var(--gold-bright); border-color: var(--gold); }
+#game .gm-sub { font-size: 13px; color: var(--ink-dim); margin-bottom: 10px; line-height: 1.55; }
+#game .gm-sub b { color: var(--ink); }
+#game .gm-loading { padding: 20px; color: var(--ink-dim); }
+#game .gm-clues { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
+#game .gm-clues li { display: grid; grid-template-columns: 22px 64px 1fr; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 5px; background: rgba(0, 0, 0, 0.25); color: #6f7884; font-size: 13px; }
+#game .gm-clues li.on { background: rgba(201, 164, 92, 0.1); color: var(--ink); }
+#game .gm-clues li b { font: 600 12.5px var(--serif); color: var(--gold); }
+#game .gm-guesses { display: grid; gap: 3px; margin-bottom: 10px; }
+#game .gm-g { display: grid; grid-template-columns: 26px 1fr auto 28px; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.06); font-size: 13px; }
+#game .gm-g.empty { color: #5d6672; }
+#game .gm-g.win { border-color: #5fae5f; background: rgba(95, 174, 95, 0.15); }
+#game .gm-g .nm small { margin-left: 5px; font-size: 10.5px; color: var(--ink-dim); }
+#game .gm-g .km { font-variant-numeric: tabular-nums; color: var(--ink); }
+#game .gm-g .dir { text-align: center; }
+#game .gm-input { position: relative; }
+#game .gm-q { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(201, 164, 92, 0.5); background: rgba(0, 0, 0, 0.35); color: var(--ink); font-size: 14px; }
+#game .gm-dd { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; margin-top: 3px; max-height: 260px; overflow: auto; border-radius: 6px; border: 1px solid rgba(201, 164, 92, 0.4); background: #131e2a; box-shadow: 0 6px 18px #000a; }
+#game .gm-dd[hidden] { display: none; }
+#game .gm-dd div { padding: 7px 10px; cursor: pointer; font-size: 13px; }
+#game .gm-dd div small { margin-left: 6px; color: var(--ink-dim); font-size: 11px; }
+#game .gm-dd div.on, #game .gm-dd div:hover { background: #22344a; }
+#game .gm-result { padding: 8px 10px; border-radius: 6px; background: rgba(224, 96, 76, 0.12); margin-bottom: 8px; font-size: 14px; }
+#game .gm-result.win { background: rgba(95, 174, 95, 0.15); }
+#game .gm-result b { color: var(--gold-bright); }
+#game .gm-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+#game .gm-stats, #game .gm-score { display: flex; gap: 14px; font-size: 13px; color: var(--ink-dim); margin-bottom: 6px; }
+#game .gm-stats b, #game .gm-score b { color: var(--gold-bright); font-size: 15px; }
+#game .gm-note { font-size: 11.5px; color: var(--ink-dim); margin: 6px 0; }
+#game .gm-how { font-size: 12px; color: var(--ink-dim); margin-top: 8px; }
+#game .gm-how summary { cursor: pointer; }
+#game .gm-duel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 10px; margin: 8px 0 12px; }
+#game .gm-duel .vs { align-self: center; font: 700 16px var(--serif); color: var(--gold); }
+#game .gm-city { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 8px; border-radius: 8px; border: 1px solid rgba(201, 164, 92, 0.5); background: linear-gradient(#24364a, #131e2a); color: var(--ink); cursor: pointer; }
+#game .gm-city b { font: 700 18px var(--serif); color: var(--gold-bright); }
+#game .gm-city small { color: var(--ink-dim); font-size: 12px; }
+#game .gm-city .v { font-size: 14px; font-variant-numeric: tabular-nums; }
+#game .gm-city.gm-hi { border-color: #5fae5f; background: rgba(95, 174, 95, 0.18); }
+#game .gm-city.gm-lo { opacity: 0.7; }
+#game .gm-city:disabled { cursor: default; }
+@media (max-width: 720px) {
+  #game .gm-clues li { grid-template-columns: 20px 56px 1fr; font-size: 12.5px; }
+  #game .gm-city b { font-size: 16px; }
+}
+#game .gm-city { min-width: 0; width: 100%; box-sizing: border-box; }

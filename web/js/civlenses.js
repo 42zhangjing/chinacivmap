@@ -335,6 +335,19 @@ const ECON = [
     extra: () => catsHtml([['#ffd76a', '高铁'], ['#c8ced6', '普速铁路'], ['#e07b39', '高速公路'], ['#ffffff', '✈ 机场（按旅客量）'], ['#5fb3d9', '⚓ 港口（按货物量）']]), ov: ['transport'],
     tip: (i) => { const ap = pointsIn('transport', ['airport'], i)[0], pt = pointsIn('transport', ['port'], i)[0]; return small([`高铁 ${fmt(hx('transport', 'hsrKm')?.[i], 'km')} · 高速 ${fmt(hx('transport', 'expresswayKm')?.[i], 'km')} · 普铁 ${fmt(hx('transport', 'railKm')?.[i], 'km')}`, `到最近高铁站 ${fmt(hx('transport', 'distHsrStationKm')?.[i], 'km')}`, ap ? `✈ ${esc(ap.name)} ${fmt(ap.props.pax2025, '人次')}（2025）` : '', pt ? `⚓ ${esc(pt.name)} ${fmt(pt.props.cargo10kt2025, '万吨')}（2025）` : ''].filter(Boolean).join('<br>')); },
   }),
+  // 高铁通达（估算）：到北京 / 上海 / 广州 / 成都最短几小时（pipeline/89-hsr-access.mjs；OSM 线网 + 固定假设，非时刻表）
+  scaleLens({
+    id: 'eco:hsrtime', group: '经济', label: '高铁通达（估算）', layer: 'hsraccess', field: 'hsrTimeBJ', unit: '小时', scale: 'linear', domain: [1, 16],
+    palette: ['#fff6d6', '#f7dc8f', '#e8b64c', '#c98f22', '#9c6c17', '#6b4a12', '#3d2c0c', '#1a1408'], // 时间越短越亮
+    desc: '从格子到目标城市的最短时间估算：地面接驳 + 高铁 / 铁路乘车（不是时刻表）',
+    subs: [['hsrTimeBJ', '到北京'], ['hsrTimeSH', '到上海'], ['hsrTimeGZ', '到广州'], ['hsrTimeCD', '到成都']].map(([f, n]) => ({ key: f, label: n, field: f, tipLabel: n + '最短（估算）' })),
+    meta: () => { const M = STORE.layers.hsraccess?.meta?.method || {}; return {
+      year: 'OSM 线网 2026-11', res: '格中心 → 最近 8 个高铁站中最快的一个',
+      src: 'OpenStreetMap 铁路线与车站（ODbL）；不使用 12306 时刻表',
+      note: `估算：接驳 = 直线距离 × ${M.DETOUR ?? 1.3} ÷ ${M.ROAD_KMH ?? 60} km/h；乘车 = 线网最短路，高铁按标注速度 × ${M.F_HSR ?? '—'}（用京沪最快车次校准），普速 × ${M.F_RAIL ?? 0.6}；不含换乘候车与班次。离高铁站 300 km 以上的地区可靠性低；约 600 km 内没有高铁站的格子（西藏西部、新疆部分地区）不估算，显示为灰色` }; },
+    fmtV: (v) => { const h = Math.floor(v), m = Math.round((v - h) * 60); return h ? `${h} 小时${m ? ` ${m} 分` : ''}` : `${m} 分`; },
+    tip: (i) => { const km = hx('hsraccess', 'hsrStationKm')?.[i]; return km == null ? '' : small(`最近高铁站约 ${fmt(km)} km${km > 300 ? ' · 远离高铁，估算可靠性低' : ''}`); },
+  }),
 ];
 export const MINE_GROUPS = [
   [['gold', 'silver', 'pgm'], '贵金属', '#ffd54a'],
