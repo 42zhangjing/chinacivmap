@@ -195,6 +195,7 @@ function selectedAd() {
   const i = MAP.selected; return i >= 0 ? CIV.hex.cityHex?.[i] ?? null : null;
 }
 function drawBanners(ctx, map) {
+  if (APP.banners?.blind) { BOXES = []; return; }
   const R = map.s * map.k, W = map.W, H = map.H;
   const lay = R < 4 ? 'compact' : 'full';
   const floor = popFloor(R);
@@ -346,10 +347,11 @@ function obbHit(A, B) {
   }
   return true;
 }
-// 省名精灵：每个（省, 量化字号, 粗细, dpr）栅格化一次，之后只贴图（原来每次重建缓存都逐字描边，缩放时很慢）
+// 省名精灵：每个（省, 量化字号, 粗细, dpr, 主题）栅格化一次，之后只贴图（原来每次重建缓存都逐字描边，缩放时很慢）
 const PROV_SPR = new Map();
 function provSprite(P, px, small, n, len, sp, ux, uy, hw, hh, dpr) {
-  const key = P.ad + '|' + px.toFixed(2) + '|' + (small ? 1 : 0) + '|' + dpr;
+  const th = APP?.tiles?.theme || 'day';
+  const key = P.ad + '|' + px.toFixed(2) + '|' + (small ? 1 : 0) + '|' + dpr + '|' + th;
   let o = PROV_SPR.get(key); if (o) return o;
   if (PROV_SPR.size > 400) PROV_SPR.clear();
   const w = Math.ceil(2 * hw + px * 0.6 + 6), h = Math.ceil(2 * hh + px * 0.6 + 6);
@@ -357,8 +359,17 @@ function provSprite(P, px, small, n, len, sp, ux, uy, hw, hh, dpr) {
   const g = cv.getContext('2d'); g.scale(dpr, dpr);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   g.font = `${small ? 700 : 600} ${px.toFixed(1)}px ${SERIF}`;
-  g.lineWidth = small ? 1.6 : Math.max(1, Math.min(2.2, px * 0.025)); // 原作：细暗描边
-  g.strokeStyle = 'rgba(25,18,10,0.45)'; g.fillStyle = `rgba(255,246,222,${small ? 0.9 : 0.72})`;
+  g.lineWidth = small ? 1.8 : Math.max(1.2, Math.min(2.6, px * 0.03));
+  if (th === 'parchment') {
+    g.strokeStyle = 'rgba(246,238,218,0.82)';
+    g.fillStyle = `rgba(52,34,18,${small ? 0.92 : 0.78})`;
+  } else if (th === 'night') {
+    g.strokeStyle = 'rgba(4,10,18,0.82)';
+    g.fillStyle = `rgba(240,218,162,${small ? 0.88 : 0.62})`;
+  } else {
+    g.strokeStyle = 'rgba(25,18,10,0.48)';
+    g.fillStyle = `rgba(255,246,222,${small ? 0.92 : 0.74})`;
+  }
   for (let j = 0; j < n; j++) {
     const t = -len / 2 + px / 2 + j * (px + sp);
     g.save(); g.translate(w / 2 + ux * t, h / 2 + uy * t); g.rotate(P.rot);
@@ -368,6 +379,7 @@ function provSprite(P, px, small, n, len, sp, ux, uy, hw, hh, dpr) {
 }
 function drawProvLabels(ctx, map) {
   PROV_HITS = [];
+  if (APP.banners?.blind) return;
   const R = map.s * map.k;
   const fade = 1 - smooth(8, 13, R);
   if (fade <= 0.01) return;
@@ -497,9 +509,13 @@ export async function install(app) {
   }
   window.addEventListener('resize', () => SPRITES.size > 2000 && SPRITES.clear());
 
+  let isBlind = false;
   app.banners = {
-    redraw() { SPRITES.clear(); MAP.redraw(); },
+    get blind() { return isBlind; },
+    setBlind(v) { v = !!v; if (isBlind === v) return; isBlind = v; MAP.redraw(); },
+    redraw() { SPRITES.clear(); PROV_SPR.clear(); MAP.redraw(); },
     hitTest, boxes: () => BOXES.slice(), _provs: () => PROVS, provLabels: () => PROV_HITS.map((h) => ({ ad: h.ad, px: +(h.hh * 2 * MAP.k).toFixed(1), a: +h.a.toFixed(2) })), DISTRICT, dominantDistrict,
   };
+  if (Array.isArray(app.tiles?.onThemeChange)) app.tiles.onThemeChange.push(() => { PROV_SPR.clear(); SPRITES.clear(); });
   MAP.redraw();
 }

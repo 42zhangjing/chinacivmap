@@ -5,7 +5,11 @@
 // 数据：data/layers/southsea.json（pipeline/88-southsea.mjs）。
 const DASH = '#d2352b', DASH_EDGE = 'rgba(20,8,6,0.75)';
 const ISLAND = '#f0dc9a';
-const INSET_SEA = '#173b5c', INSET_LAND = '#5d6468', INSET_CHINA = '#c9b886', INSET_EDGE = 'rgba(0,0,0,0.35)';
+const THEME_INSET = {
+  day: { sea: '#173b5c', land: '#5d6468', china: '#c9b886', edge: 'rgba(0,0,0,0.35)', txt: '#f3e7c4', stroke: 'rgba(8,16,26,0.9)' },
+  night: { sea: '#061526', land: '#141d29', china: '#2b3c4f', edge: 'rgba(235,196,112,0.4)', txt: '#f0d89a', stroke: 'rgba(2,6,12,0.95)' },
+  parchment: { sea: '#b7ac94', land: '#cec5af', china: '#dfc996', edge: 'rgba(72,48,24,0.48)', txt: '#3a2412', stroke: 'rgba(246,238,218,0.9)' },
+};
 const SHOW_BELOW_KM = 2600;
 // 主图标注锚点：[对齐, x 偏移 px, y 偏移 px, 最小 Rpx]；钓鱼岛标在左、赤尾屿标在右、黄尾屿标在上，任何缩放都不互相压住
 const MAIN_ANCHOR = { 钓鱼岛: ['right', -6, 0], 赤尾屿: ['left', 6, 0], 黄尾屿: ['center', 0, -12, 5] };
@@ -101,12 +105,13 @@ export function renderInset(c, cssW, { lineScale = 1 } = {}) {
   if (!L) return 0;
   const [x0, y0, x1, y1] = L.inset; // 单位 U
   const s = cssW / (x1 - x0); const cssH = Math.round((y1 - y0) * s);
+  const pal = THEME_INSET[APP?.tiles?.theme] || THEME_INSET.day;
   c.save();
   const tf = (x, y) => [(x / U - x0) * s, (y / U - y0) * s];
-  c.fillStyle = INSET_SEA; c.fillRect(0, 0, cssW, cssH);
-  c.fillStyle = INSET_LAND; c.fill(ringPath(L.land, U, tf));
+  c.fillStyle = pal.sea; c.fillRect(0, 0, cssW, cssH);
+  c.fillStyle = pal.land; c.fill(ringPath(L.land, U, tf));
   const ch = ringPath(L.china, U, tf);
-  c.fillStyle = INSET_CHINA; c.fill(ch); c.strokeStyle = INSET_EDGE; c.lineWidth = 0.6; c.stroke(ch);
+  c.fillStyle = pal.china; c.fill(ch); c.strokeStyle = pal.edge; c.lineWidth = 0.6; c.stroke(ch);
   // 断续线：沿每段长轴画短粗线
   c.lineCap = 'round';
   for (const r of L.dashes) {
@@ -128,8 +133,8 @@ export function renderInset(c, cssW, { lineScale = 1 } = {}) {
     const a = INSET_ANCHOR[lb.name] || ['center', 0, 1.2];
     if (a[3]) { c.fillStyle = ISLAND; c.beginPath(); c.arc(px, py, 1.4, 0, Math.PI * 2); c.fill(); } // 单点（黄岩岛、曾母暗沙）
     c.textAlign = a[0]; const tx = px + a[1] * fs, ty = py + a[2] * fs;
-    c.lineWidth = 2.5; c.strokeStyle = 'rgba(8,16,26,0.9)'; c.strokeText(lb.name, tx, ty);
-    c.fillStyle = '#f3e7c4'; c.fillText(lb.name, tx, ty);
+    c.lineWidth = 2.5; c.strokeStyle = pal.stroke; c.strokeText(lb.name, tx, ty);
+    c.fillStyle = pal.txt; c.fillText(lb.name, tx, ty);
   }
   c.restore();
   return cssH;
@@ -164,7 +169,8 @@ export async function install(app) {
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 
   L = await app.store.layer('southsea'); U = L.unit || 100;
-  app.southsea = { renderInset, insetAspect };
+  app.southsea = { renderInset, insetAspect, repaint: paintInset };
+  if (Array.isArray(app.tiles?.onThemeChange)) app.tiles.onThemeChange.push(() => paintInset());
   { const { project } = await import('./proj.js'); SOUTH_Y = project(113, 18.3)[1]; }
   map.staticOverlays.push({ draw: drawMain });
   const draw0 = map.draw.bind(map); map.draw = function () { draw0(); updateVisibility(); };

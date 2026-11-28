@@ -1,0 +1,106 @@
+/* 千里纵览：海拔地形剖面与走廊工作台（corridor.js） */
+#corridor {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 56px;
+  z-index: 7;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 9px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: cr-up 0.2s ease-out;
+}
+@keyframes cr-up { from { opacity: 0; transform: translateY(10px); } }
+#corridor .cr-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+#corridor .cr-title {
+  font: 700 14.5px var(--serif);
+  color: var(--gold-bright);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+#corridor .cr-title small {
+  font: 400 11px var(--sans);
+  color: var(--ink-dim);
+  letter-spacing: 0;
+  margin-left: 5px;
+}
+#corridor .cr-presets,
+#corridor .cr-metrics {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+#corridor .cr-presets button,
+#corridor .cr-metrics button,
+#corridor .cr-act {
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(201, 164, 92, 0.35);
+  background: rgba(0, 0, 0, 0.32);
+  color: var(--ink);
+  font: 11.5px var(--serif);
+  white-space: nowrap;
+}
+#corridor .cr-presets button:hover,
+#corridor .cr-metrics button:hover,
+#corridor .cr-act:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+#corridor .cr-presets button.on {
+  background: linear-gradient(#5a4a24, #3a2f15);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+#corridor .cr-metrics button.on {
+  border-color: var(--mc, var(--gold));
+  background: color-mix(in srgb, var(--mc, #c9a45c) 22%, rgba(0, 0, 0, 0.4));
+  color: var(--mc, var(--gold-bright));
+  font-weight: 600;
+}
+#corridor .cr-act { margin-left: auto; color: var(--gold-bright); }
+#corridor .cr-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 11.5px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+  border-top: 1px solid var(--line-soft);
+}
+#corridor .cr-stats b { color: var(--gold-bright); font-weight: 600; }
+#corridor .cr-chart {
+  position: relative;
+  height: 132px;
+  background: rgba(8, 15, 24, 0.65);
+  border: 1px solid var(--line-soft);
+  border-radius: 5px;
+  overflow: hidden;
+}
+#corridor .cr-chart canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+/* 纵览打开时把左下角小地图和南海附图收起以免遮挡 */
+body.cr-open #minimap,
+body.cr-open #minimap-toggle,
+body.cr-open #southsea-inset,
+body.cr-open #legend {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  #corridor { left: 6px; right: 6px; bottom: 52px; padding: 8px; }
+  #corridor .cr-title small { display: none; }
+  #corridor .cr-chart { height: 116px; }
+}

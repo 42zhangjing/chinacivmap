@@ -27,12 +27,12 @@ let APP = null, STORE = null;
 
 // ---------- 视角分组（按原作的分组改编；auto:* 为自动字段视角，存在才显示） ----------
 const GROUPS = [
-  { id: 'base', name: '基础', icon: '🗺️', ids: [TERRAIN_ID, RES_LENS, 'admin'] },
+  { id: 'base', name: '基础', icon: '🗺️', ids: [TERRAIN_ID, RES_LENS, 'sim:settler', 'admin'] },
   { id: 'yield', name: '文明产出', icon: '⭐', ids: ['civ:total', 'civ:food', 'civ:production', 'civ:gold', 'civ:culture'] },
   { id: 'people', name: '人口', icon: '👥', ids: ['soc:density', 'soc:urban', 'soc:aging', 'soc:ethnic', 'auto:population.growth1020', 'auto:population.share0_14'] },
   { id: 'prosper', name: '繁荣', icon: '💰', ids: ['soc:income', 'eco:gdp', 'eco:sector', 'auto:livelihood.avgWage'] },
   { id: 'know', name: '知识', icon: '🎓', ids: ['soc:edu', 'civ:science', 'auto:census.avgYears15', 'auto:science.univCount'] },
-  { id: 'daily', name: '日常生活', icon: '🏠', ids: ['eco:transport', 'env:pm25', 'env:climate', 'auto:livelihood.doctorsPer1k', 'auto:livelihood.lifeExp', 'auto:livelihood.amenityIndex'] },
+  { id: 'daily', name: '日常生活', icon: '🏠', ids: ['eco:transport', 'eco:hsrtime', 'env:pm25', 'env:climate', 'auto:livelihood.doctorsPer1k', 'auto:livelihood.lifeExp', 'auto:livelihood.amenityIndex'] },
   { id: 'faith', name: '信仰', icon: '🛐', ids: ['civ:faith', 'auto:religion.sites', 'auto:religion.believersEst'] },
   { id: 'hazard', name: '灾害', icon: '⚠️', ids: ['env:hazard', 'auto:hazards.eqMaxMag', 'auto:hazards.tcPerYear', 'auto:hazards.floodFrac100'] },
   { id: 'land', name: '土地', icon: '🌲', ids: ['auto:terrain.lcTree', 'auto:terrain.lcCrop', 'auto:terrain.lcBuilt', 'auto:terrain.elevMean', 'eco:energy', 'eco:mining', 'auto:agriculture.grain'] },
@@ -41,17 +41,17 @@ const GROUPS = [
 const META = {
   'civ:terrain': { icon: '⛰️', short: '地形', strip: ['#2d6d97', '#5f8f3a', '#a39a4c', '#d6c286', '#8a7a64', '#e4eaee'] },
   'civ:resource': { icon: '⛏️', strip: ['#e0604c', '#b07cd8', '#7ec46a'] },
-  admin: { icon: '🏳️', strip: ['#e8b64c', '#5fb3d9', '#e0604c', '#7ec46a', '#b07cd8'] },
-  'civ:total': { icon: '⭐', pal: 'gold' }, 'civ:food': { icon: '🌾', pal: 'greens' }, 'civ:production': { icon: '⚙️', pal: 'earth' },
+  'sim:settler': { icon: '🏰', short: '选址评分', pal: 'viridis', better: 1 },
+  admin: { icon: '🏳️', short: '行政区', strip: ['#e8b64c', '#5fb3d9', '#e0604c', '#7ec46a', '#b07cd8'] },
+  'civ:total': { icon: '⭐', pal: 'gold', short: '总产出' }, 'civ:food': { icon: '🌾', pal: 'greens' }, 'civ:production': { icon: '⚙️', pal: 'earth' },
   'civ:gold': { icon: '💰', pal: 'gold' }, 'civ:science': { icon: '🔬', pal: 'blues' }, 'civ:culture': { icon: '🎭', pal: 'purples' }, 'civ:faith': { icon: '🛐', pal: 'teal' },
   'soc:density': { icon: '👥', pal: 'magma', short: '人口' }, 'soc:income': { icon: '💴', pal: 'gold', short: '收入', better: 1 },
   'soc:edu': { icon: '🎓', pal: 'blues', short: '学历', better: 1 }, 'soc:ethnic': { icon: '🧑‍🤝‍🧑', pal: 'purples' },
   'soc:aging': { icon: '👴', pal: 'reds' }, 'soc:urban': { icon: '🏙️', pal: 'teal' },
   'eco:gdp': { icon: '🏦', pal: 'gold', better: 1 }, 'eco:sector': { icon: '🏭', strip: ['#7ec46a', '#e0604c', '#5fb3d9'] },
   'eco:energy': { icon: '⚡', pal: 'dimgold' }, 'eco:mining': { icon: '⛏️', pal: 'earth' }, 'eco:transport': { icon: '🚄', pal: 'dimblue', better: 1 },
+  'eco:hsrtime': { icon: '⏱️', short: '高铁通达', pal: 'gold', better: -1 },
   'env:hazard': { icon: '⚠️', pal: 'heat', better: -1 }, 'env:climate': { icon: '🌡️', pal: 'heat' }, 'env:pm25': { icon: '🌫️', pal: 'smog', better: -1 },
-  admin: { icon: '🏳️', short: '行政区', strip: ['#e8b64c', '#5fb3d9', '#e0604c', '#7ec46a', '#b07cd8'] },
-  'civ:total': { icon: '⭐', pal: 'gold', short: '总产出' },
   // 自动字段视角：短名（全名在悬停提示里）与各自的图标
   'auto:population.growth1020': { icon: '📈', short: '人口增长', better: 0 }, 'auto:population.share0_14': { icon: '🧒', short: '儿童占比' },
   'auto:livelihood.avgWage': { icon: '💵', short: '平均工资', better: 1 }, 'auto:census.avgYears15': { icon: '📚', short: '受教育年限', better: 1 },

@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "serve": "node serve.mjs"
+    "serve": "node serve.mjs",
+    "test": "node tests/verify-static.mjs",
+    "verify:e2e": "node tests/verify-e2e.mjs",
+    "verify": "npm test && npm run verify:e2e"
   },
   "dependencies": {
     "adm-zip": "^0.6.1",

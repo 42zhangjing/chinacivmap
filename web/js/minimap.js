@@ -1,7 +1,7 @@
 // 小地图（左下角）：全国缩略图（按当前地图颜色，跟随视角）+ 视口框；点击 / 拖动移动镜头。
 // 缩略图只在视角或地图内容变化时重画（防抖），视口框只在镜头移动时重画。手机上收进左下角圆形按钮。
 // 本模块给 app 增加：app.minimap = { repaint() }（地图配色在别处改变后可调用）。样式在 css/toolbar.css。
-const OCEAN = '#0d2a47';
+const OCEAN_BY_THEME = { day: '#0d2a47', night: '#05111f', parchment: '#b6ab93' };
 const W_CSS = 230;
 let APP = null, map = null, wrap = null, cv = null, ctx = null, thumb = null, scale = 1, dpr = 1;
 let lastBox = '', thumbTimer = 0;
@@ -20,12 +20,14 @@ function paintThumb() {
   if (!thumb) thumb = document.createElement('canvas');
   thumb.width = cv.width; thumb.height = cv.height;
   const t = thumb.getContext('2d'); t.setTransform(dpr, 0, 0, dpr, 0, 0);
-  t.fillStyle = OCEAN; t.fillRect(0, 0, w, h);
+  const th = APP?.tiles?.theme || 'day';
+  const useGround = APP?.state?.lens?.id === 'civ:terrain' && APP?.tiles?.groundColor;
+  t.fillStyle = OCEAN_BY_THEME[th] || OCEAN_BY_THEME.day; t.fillRect(0, 0, w, h);
   const s = map.s * Math.sqrt(3) * scale; // 一格宽（css px）
   const hh = map.s * 1.6 * scale;
   const buckets = new Map();
   for (let i = 0; i < map.N; i++) {
-    let c = map.fill[i];
+    let c = useGround ? APP.tiles.groundColor(i) : map.fill[i];
     if (!c) c = fallbackColor(i);
     if (!c) continue;
     let b = buckets.get(c); if (!b) buckets.set(c, (b = [])); b.push(i);
@@ -77,6 +79,7 @@ export async function install(app) {
   const draw0 = map.draw.bind(map); map.draw = function () { draw0(); paintView(); };
   const redraw0 = map.redraw.bind(map); map.redraw = function () { redraw0(); repaintSoon(); };
   app.onLensChange.push(() => repaintSoon());
+  if (Array.isArray(app.tiles?.onThemeChange)) app.tiles.onThemeChange.push(() => repaintSoon());
   window.addEventListener('resize', () => { lastBox = ''; repaintSoon(); });
   app.minimap = { repaint: paintThumb };
   repaintSoon();

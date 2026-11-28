@@ -272,9 +272,26 @@ export class HexMap {
     ctx.drawImage(C.cv, (C.ox - this.ox) * this.k, (C.oy - this.oy) * this.k, C.W * f, C.H * f);
     // 每帧叠加层
     for (const o of this._allOverlays()) if (!o.under && !o.cache) this._safeDraw(o, ctx);
-    // 悬停 / 选中
-    if (this.selected >= 0) { ctx.beginPath(); this.hexPath(ctx, this.selected, 1); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke(); }
-    if (this.hover >= 0) { ctx.beginPath(); this.hexPath(ctx, this.hover, 1); ctx.strokeStyle = '#f5d27a'; ctx.lineWidth = 2; ctx.stroke(); }
+    // 悬停 / 选中：柔和鎏金外晕 + 锐利描边
+    if (this.selected >= 0) {
+      ctx.save();
+      ctx.lineJoin = 'round';
+      ctx.beginPath(); this.hexPath(ctx, this.selected, 1.03);
+      ctx.strokeStyle = 'rgba(240, 213, 146, 0.42)'; ctx.lineWidth = 5.5; ctx.stroke();
+      ctx.beginPath(); this.hexPath(ctx, this.selected, 1);
+      ctx.strokeStyle = '#fff9e6'; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.restore();
+    }
+    if (this.hover >= 0 && this.hover !== this.selected) {
+      ctx.save();
+      ctx.lineJoin = 'round';
+      ctx.beginPath(); this.hexPath(ctx, this.hover, 1.02);
+      ctx.fillStyle = 'rgba(245, 210, 122, 0.11)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(245, 210, 122, 0.32)'; ctx.lineWidth = 4.5; ctx.stroke();
+      ctx.beginPath(); this.hexPath(ctx, this.hover, 1);
+      ctx.strokeStyle = '#f5d27a'; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.restore();
+    }
     this.stats.frames++; this.stats.lastFrameMs = Math.round((now() - t0) * 10) / 10;
   }
   // ---- 事件 ----

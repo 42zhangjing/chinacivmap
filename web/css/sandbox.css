@@ -1,0 +1,272 @@
+/* 治国沙盘（sandbox.js）：右侧深海鎏金决策面板 */
+#sandbox {
+  position: fixed;
+  top: calc(var(--topbar-h) + 12px);
+  right: 12px;
+  bottom: 12px;
+  width: 396px;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+#sandbox .sb-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(112, 86, 36, 0.35), rgba(20, 32, 46, 0.4) 70%);
+}
+#sandbox .sb-title {
+  flex: 1;
+  font: 700 16px var(--serif);
+  color: var(--gold-bright);
+  letter-spacing: 0.08em;
+}
+#sandbox .sb-title small {
+  font: 400 11px var(--sans);
+  color: var(--ink-dim);
+  letter-spacing: 0;
+  margin-left: 5px;
+}
+#sandbox .sb-back {
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--gold-bright);
+  font: 11.5px var(--serif);
+}
+#sandbox .sb-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #5a4a24 transparent;
+}
+#sandbox .sb-loading { padding: 36px 12px; text-align: center; color: var(--gold-bright); font-family: var(--serif); }
+#sandbox .sb-banner {
+  padding: 8px 10px;
+  border-radius: 5px;
+  border-left: 3px solid var(--gold);
+  background: rgba(201, 164, 92, 0.09);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+#sandbox .sb-cards { display: flex; flex-direction: column; gap: 9px; }
+#sandbox .sb-sc {
+  padding: 10px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--line-soft);
+  background: rgba(0, 0, 0, 0.28);
+}
+#sandbox .sb-sc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+#sandbox .sb-sc-ic { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #1a2838; border: 1px solid var(--gold); font-size: 16px; flex: none; }
+#sandbox .sb-sc-top b { display: block; font: 700 14px var(--serif); color: var(--gold-bright); }
+#sandbox .sb-sc-top small { font-size: 11px; color: var(--ink-dim); }
+#sandbox .sb-sc p { margin: 0 0 6px; font-size: 12px; line-height: 1.5; color: var(--ink); }
+#sandbox .sb-goals { list-style: none; margin: 0 0 8px; padding: 0; font-size: 11.5px; color: var(--ink-dim); display: grid; gap: 3px; }
+#sandbox .sb-goals.live li.ok { color: var(--good); font-weight: 600; }
+#sandbox .sb-free-row { display: flex; gap: 6px; }
+#sandbox .sb-prov-sel { flex: 1; min-width: 0; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--line); background: #0c1724; color: var(--ink); font-size: 12px; }
+#sandbox .sb-start { width: 100%; justify-content: center; }
+#sandbox .sb-free-row .sb-start { width: auto; }
+#sandbox .sb-rank {
+  margin-left: auto; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 14px var(--serif); color: #1a1204; border: 1.5px solid #fff2c4;
+}
+#sandbox .sb-rank.lg { margin-left: 0; width: 40px; height: 40px; font-size: 20px; flex: none; }
+#sandbox .sb-rank.r-S { background: radial-gradient(circle at 35% 30%, #fff6c8, #e8bc48); }
+#sandbox .sb-rank.r-A { background: radial-gradient(circle at 35% 30%, #d8ffd0, #6bc464); }
+#sandbox .sb-rank.r-B { background: radial-gradient(circle at 35% 30%, #d4efff, #5aa8d8); }
+#sandbox .sb-rank.r-C { background: radial-gradient(circle at 35% 30%, #ffe0c4, #c98048); }
+
+/* 推演主面板 */
+#sandbox .sb-top {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--line-soft);
+}
+#sandbox .sb-top b { font: 700 14px var(--serif); color: var(--gold-bright); display: block; }
+#sandbox .sb-top small { font-size: 10.5px; color: var(--ink-dim); display: block; }
+#sandbox .sb-yr, #sandbox .sb-bud { text-align: right; }
+#sandbox .sb-bud.bad b { color: var(--bad); }
+
+#sandbox .sb-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+#sandbox .sb-kpis > div {
+  padding: 6px 7px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--line-soft);
+  text-align: center;
+}
+#sandbox .sb-kpis span { display: block; font-size: 10.5px; color: var(--ink-dim); }
+#sandbox .sb-kpis b { display: block; font: 700 14px var(--serif); color: var(--gold-bright); margin: 1px 0; }
+#sandbox .sb-kpis em { font-style: normal; font-size: 10.5px; font-weight: 600; }
+#sandbox .sb-kpis em.up { color: var(--good); }
+#sandbox .sb-kpis em.dn { color: var(--bad); }
+
+#sandbox .sb-lens-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+#sandbox .sb-lens-row button {
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(201, 164, 92, 0.3);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--ink);
+  font-size: 11px;
+}
+#sandbox .sb-lens-row button.on { background: linear-gradient(#5a4a24, #3a2f15); border-color: var(--gold); color: var(--gold-bright); }
+
+#sandbox .sb-sec {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 12px 0 6px;
+  font: 600 12px var(--serif);
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  border-bottom: 1px solid var(--line-soft);
+  padding-bottom: 3px;
+}
+#sandbox .sb-sec small { font: 400 10.5px var(--sans); color: var(--ink-dim); letter-spacing: 0; }
+
+#sandbox .sb-pols { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+#sandbox .sb-pol {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 1px 5px;
+  align-items: center;
+  padding: 6px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(201, 164, 92, 0.25);
+  background: rgba(0, 0, 0, 0.26);
+  text-align: left;
+}
+#sandbox .sb-pol:hover { border-color: var(--gold); }
+#sandbox .sb-pol.on {
+  border-color: var(--gold-bright);
+  background: linear-gradient(135deg, rgba(118, 92, 36, 0.45), rgba(46, 36, 16, 0.6));
+  box-shadow: inset 0 0 0 1px rgba(236, 208, 142, 0.25);
+}
+#sandbox .sb-pol .ic { font-size: 14px; }
+#sandbox .sb-pol .nm { font: 600 12px var(--serif); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sandbox .sb-pol.on .nm { color: var(--gold-bright); }
+#sandbox .sb-pol small { grid-column: 1 / -1; font-size: 10px; color: var(--ink-dim); }
+
+#sandbox .sb-projs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+#sandbox .sb-proj {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(201, 164, 92, 0.32);
+  background: rgba(0, 0, 0, 0.28);
+  font: 600 12px var(--serif);
+  color: var(--ink);
+}
+#sandbox .sb-proj b { font: 600 11px var(--sans); color: var(--gold-bright); }
+#sandbox .sb-proj.on { border-color: #8ef096; background: rgba(74, 156, 86, 0.24); color: #e2ffe4; }
+#sandbox .sb-proj:disabled { opacity: 0.42; cursor: not-allowed; }
+#sandbox .sb-build-tip {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: rgba(78, 162, 92, 0.18);
+  border: 1px solid rgba(142, 240, 150, 0.5);
+  color: #dcffe0;
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#sandbox .sb-build-tip button { padding: 2px 7px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.35); color: #fff; font-size: 11px; }
+
+#sandbox .sb-next {
+  width: 100%;
+  height: 36px;
+  margin-top: 10px;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  background: linear-gradient(#7d632c, #4f3d18);
+  border-color: var(--gold-bright);
+}
+#sandbox .sb-next:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#sandbox .sb-event {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #f0b46a;
+  background: linear-gradient(135deg, rgba(168, 92, 34, 0.22), rgba(20, 24, 34, 0.85));
+}
+#sandbox .sb-ev-t { font: 700 14px var(--serif); color: #ffe0a8; margin-bottom: 4px; }
+#sandbox .sb-event p { margin: 0 0 8px; font-size: 12px; line-height: 1.5; color: var(--ink); }
+#sandbox .sb-ev-opts { display: flex; flex-direction: column; gap: 5px; }
+#sandbox .sb-ev-btn {
+  padding: 6px 9px;
+  border-radius: 4px;
+  border: 1px solid rgba(236, 208, 142, 0.55);
+  background: rgba(16, 26, 38, 0.85);
+  color: var(--gold-bright);
+  text-align: left;
+  font-size: 12px;
+}
+#sandbox .sb-ev-btn:hover { background: rgba(90, 74, 36, 0.6); border-color: var(--gold-bright); }
+
+#sandbox .sb-end {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--gold-bright);
+  background: linear-gradient(135deg, rgba(118, 92, 36, 0.32), rgba(14, 22, 34, 0.9));
+}
+#sandbox .sb-end-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+#sandbox .sb-end-top b { display: block; font: 700 14px var(--serif); color: var(--gold-bright); }
+#sandbox .sb-end-top small { font-size: 11px; color: var(--ink-dim); }
+#sandbox .sb-vic { display: grid; gap: 4px; margin-bottom: 9px; }
+#sandbox .sb-vr { display: grid; grid-template-columns: 82px 1fr 28px; align-items: center; gap: 6px; font-size: 11.5px; }
+#sandbox .sb-vr .bar { height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 3px; overflow: hidden; }
+#sandbox .sb-vr .bar i { display: block; height: 100%; border-radius: 3px; }
+#sandbox .sb-vr b { text-align: right; color: var(--gold-bright); }
+#sandbox .sb-end-acts { display: flex; gap: 8px; }
+
+#sandbox .sb-spark { display: block; width: 100%; height: 56px; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--line-soft); border-radius: 4px; }
+#sandbox .sb-log { list-style: none; margin: 0; padding: 0; font-size: 11.5px; color: var(--ink-dim); display: grid; gap: 4px; line-height: 1.45; }
+#sandbox .sb-log b { color: var(--gold); margin-right: 4px; }
+
+/* 沙盘打开时让位并暂收南海小框，给图例与地图留出呼吸感 */
+@media (min-width: 721px) {
+  body.sb-open #lens-area { right: 418px; }
+  body.sb-open #theme-bar { right: 418px; }
+  body.sb-open #southsea-inset { display: none; }
+}
+@media (max-width: 720px) {
+  #sandbox { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 62vh; border-radius: 12px 12px 0 0; }
+  body.sb-open #lens-area, body.sb-open #minimap, body.sb-open #theme-bar { display: none !important; }
+}

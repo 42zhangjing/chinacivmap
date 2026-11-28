@@ -1,4 +1,5 @@
 import { noFaith } from './prefs.js';
+import { renderRadarSvg } from './radar.js';
 // 省视图（对应原作的 state view）：点省内任意非城市格、搜索省名、或调用 app.openProvince(adcode) 打开。
 // 地图：省外变暗（复用 map.highlight，画进离屏缓存，平移不重画），省界发光 + 行进虚线（约 4 s 后静止）。
 // 右侧面板（手机为 55vh 底部抽屉）：头部（省/自治区/直辖市、省会）、人口/GDP/人均 GDP/收入卡片（年份 + 来源）、
@@ -341,7 +342,7 @@ function render(tableFailed = false) {
     }
   }
 
-  // 六项产出
+  // 六项产出 + 六维雷达画像
   if (!ns) {
     const pm = civ.nation?.pointMeaning || {};
     const tiles = YIELDS.filter(([k]) => noFaith(k)).map(([k, l, ic, col]) => {
@@ -351,7 +352,18 @@ function render(tableFailed = false) {
         <span class="pv-y-bar"><i style="width:${Math.min(100, (sh || 0) / 0.15 * 100).toFixed(1)}%"></i></span>
         <span class="pv-y-s">全国 ${pctFmt(sh)}</span>${pc != null ? `<span class="pv-chip ${pc >= 1.25 ? 'hi' : pc <= 0.75 ? 'lo' : ''}" title="人均产出 ÷ 全国人均">人均×${pc >= 10 ? Math.round(pc) : (+pc).toPrecision(2)}</span>` : ''}${r ? `<span class="pv-y-r">第 ${r.k} / ${r.of}</span>` : ''}</div>`;
     }).join('');
-    body += sec('⬡', '产出 · 全国排名', `<div class="pv-yields">${tiles}</div><div class="pv-tiny">点数：全国大陆每项合计 100,000 点；份额条满格 = 15%。${esc(pm.gold || '')}。</div>`);
+    const pcv = p.perCapitaVsNational || {};
+    const incMed = table ? median((a) => TV('livelihood.income2025', a) ?? TV('livelihood.income2024', a))?.med : null;
+    const livRatio = inc != null && incMed ? inc / incMed : (gpc != null ? gpc / 95749 : null);
+    const radar = renderRadarSvg([
+      { label: '食物', icon: '🌾', ratio: pcv.food ?? null, color: '#8fc95a' },
+      { label: '生产力', icon: '⚙️', ratio: pcv.production ?? null, color: '#e0894a' },
+      { label: '金币', icon: '🪙', ratio: pcv.gold ?? null, color: '#ecd08e' },
+      { label: '科技', icon: '🔬', ratio: pcv.science ?? null, color: '#6ab8e6' },
+      { label: '文化', icon: '🎭', ratio: pcv.culture ?? null, color: '#c48ae0' },
+      { label: inc != null ? '收入' : '人均GDP', icon: '🏡', ratio: livRatio, color: '#78d4a2' },
+    ], { accent: provColor(ad), title: `${shortName(p.name)} · 人均六维画像`, note: '虚线为全国人均基准 ×1.0' });
+    body += sec('⬡', '产出 · 全国排名', `${radar}<div class="pv-yields">${tiles}</div><div class="pv-tiny">点数：全国大陆每项合计 100,000 点；份额条满格 = 15%。${esc(pm.gold || '')}。</div>`);
   }
 
   // 民生

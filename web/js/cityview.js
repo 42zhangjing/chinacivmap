@@ -1,4 +1,5 @@
 import { noFaith } from './prefs.js';
+import { renderRadarSvg } from './radar.js';
 // 城市视图（对应原作的 City View）：点城市 → 镜头飞到该市领土、其余地图变暗、领土描金边，
 // 每格一个小标签（格内人口 · 主要土地覆盖），城区徽章画在市中心周围的格上（位置为示意），
 // 市中心的城市横幅放大；右侧（手机为底部抽屉）是一条长滚动的城市面板：市民 / 城区 / 经济 / 就业 / 资源 / 对比。
@@ -858,9 +859,22 @@ function economyHtml(c) {
   out += `<div class="cv-kfig"><div><span>GDP</span><b>${gdp ? fmtGdp(gdp.value) : '—'}</b><small>${c.rank?.gdp ? `第 ${c.rank.gdp} / ${c.rank.ofBy?.gdp || c.rank.of}` : ''}</small></div>
     <div><span>人均 GDP</span><b class="${gpc && ngpc ? (gpc >= ngpc ? 'good' : 'bad') : ''}">${gpc ? (c.gdpPerCap.est ? '≈' : '') + num(gpc / 1e4, 1) + ' 万元' : '—'}</b><small>${gpc && ngpc ? `全国的 ${(gpc / ngpc * 100).toFixed(0)}%` : ''}${c.rank?.gdpPerCap ? ` · 第 ${c.rank.gdpPerCap} / ${c.rank.ofBy?.gdpPerCap || c.rank.of}` : ''}${c.gdpPerCap?.est ? `<br>${esc(c.gdpPerCap.src)}，估` : ''}</small></div>
     <div><span>占全国 GDP</span><b>${gShare != null ? pc(gShare, 2) : '—'}</b><small>${pShare != null ? `人口占 ${pc(pShare, 2)}` : ''}</small></div></div>`;
-  // 产出格
+  // 产出格 + 六维能力雷达图
   const y = c.yields || {}, pm = nat.pointMeaning || {};
+  const pShareSafe = pShare && pShare > 0 ? pShare : null;
+  const incVal = X('livelihood.income') ?? X('livelihood.incomeEst');
+  const natInc = NAT('livelihood.income') || 41314;
+  const livRatio = isN(incVal) && natInc ? incVal / natInc : (gpc && ngpc ? gpc / ngpc : null);
+  const radarAxes = pShareSafe && !ns ? [
+    { label: '食物', icon: '🌾', ratio: isN(y.food) ? (y.food / (nat.yields?.food || 1e5)) / pShareSafe : null, color: '#8fc95a' },
+    { label: '生产力', icon: '⚙️', ratio: isN(y.production) ? (y.production / (nat.yields?.production || 1e5)) / pShareSafe : null, color: '#e0894a' },
+    { label: '金币', icon: '💰', ratio: isN(y.gold) ? (y.gold / (nat.yields?.gold || 1e5)) / pShareSafe : null, color: '#f2c94c' },
+    { label: '科技', icon: '🔬', ratio: isN(y.science) ? (y.science / (nat.yields?.science || 1e5)) / pShareSafe : null, color: '#6ab8e6' },
+    { label: '文化', icon: '🎭', ratio: isN(y.culture) ? (y.culture / (nat.yields?.culture || 1e5)) / pShareSafe : null, color: '#c48ae0' },
+    { label: isN(incVal) ? '收入' : '人均GDP', icon: '🏡', ratio: livRatio, color: '#78d4a2' },
+  ] : null;
   out += `<div class="cv-ytiles">${YIELDS.filter(([k]) => noFaith(k)).map(([k, l, ic, col]) => `<div class="cv-yt" style="--yc:${col}" title="${esc(l)}：${esc(pm[k] || '')}"><span class="ic">${ic}</span><b>${fmtY(y[k])}</b><span>${l}</span><small>${c.rank?.[k] ? `第 ${c.rank[k]} / ${c.rank.of}` : '—'}</small></div>`).join('')}</div>
+    ${radarAxes ? renderRadarSvg(radarAxes, { accent: provColor(c.prov), title: `${shortName(c.name)} · 人均六维画像`, note: '虚线为全国人均基准 ×1.0（对数刻度）' }) : ''}
     <div class="cv-small">产出点：全国每项合计 100,000 点（本图合成）。${esc(pm.gold || '')}。</div>`;
   if (!cur.x) return out;
   // 三次产业结构

@@ -281,6 +281,8 @@ function showShortcuts() {
         ${row(`${k('/')} 或 ${k('Ctrl')}${k('K')}`, '搜索城市 / 省 / 县')}
         ${row(`${k('L')} / ${k('Shift')}${k('L')}`, '下一个 / 上一个视角')}
         ${row(k('R'), '资源图标 开 / 关')}
+        ${row(k('T'), '切换 日光 / 华灯夜色 / 青铜古舆 主题')}
+        ${row(k('M'), '动态微动效（高铁流光 / 奇观星辉）开 / 关')}
       </section>
       <section><h3>面板</h3>
         ${row(k('?'), '本说明')}
@@ -442,7 +444,8 @@ export async function exportImage(W = 1600, H = 900, opts = {}) {
   const title = '中华文明地图'; o.fillText(title, 72, ey - 1);
   let x = 72 + o.measureText(title).width + 22;
   const L = APP.state.lens, vc = viewCaption();
-  const sub = [L ? `视角：${L.label}` : '', vc].filter(Boolean).join('　·　');
+  const thName = APP.tiles?.theme === 'night' ? '华灯夜色' : APP.tiles?.theme === 'parchment' ? '青铜古舆' : '';
+  const sub = [L ? `视角：${L.label}` : '', thName, vc].filter(Boolean).join('　·　');
   o.fillStyle = '#efe4c6'; o.font = `500 19px ${serif}`;
   o.fillText(sub, x, ey - 9);
   o.fillStyle = '#b9ab88'; o.font = `13px ${sans}`;

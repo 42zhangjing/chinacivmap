@@ -3,8 +3,8 @@
   --ex-w: min(600px, 46vw);
   position: fixed; top: 92px; left: 10px; bottom: 10px; width: var(--ex-w); z-index: 7;
   display: flex; flex-direction: column; overflow: hidden;
-  background: linear-gradient(#142335f7, #0f1b2af7); border: 1px solid #3a5470; border-radius: 10px;
-  box-shadow: 0 8px 30px #000b; font-size: 12.5px;
+  background: linear-gradient(var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: var(--panel-shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 12.5px;
 }
 #explorer.min { bottom: auto; }
 #explorer.min .ex-body { display: none; }

@@ -499,7 +499,17 @@ export async function install(app) {
   // ---- 每格分类 ----
   const WATER_T = new Set(['ocean', 'coast', 'lake']);
   const isWater = new Uint8Array(N), isForeign = new Uint8Array(N), china = new Uint8Array(N);
-  const ground = new Array(N), waterCol = new Array(N);
+  const groundDay = new Array(N), groundNight = new Array(N), groundParch = new Array(N), waterCol = new Array(N);
+  const nightLit = new Float32Array(N);
+  const THEME_KEY = 'chinaciv.theme.v1';
+  const readTheme = () => {
+    const m = /[?&#]theme=(day|night|parchment)\b/.exec(location.search + location.hash);
+    if (m) return m[1];
+    try { const v = localStorage.getItem(THEME_KEY); if (v === 'day' || v === 'night' || v === 'parchment') return v; } catch { /* */ }
+    return 'day';
+  };
+  let curTheme = readTheme();
+  const groundOf = (i) => (curTheme === 'night' ? groundNight[i] : curTheme === 'parchment' ? groundParch[i] : groundDay[i]);
   const texKey = new Array(N).fill(null), stamps = new Array(N).fill(null), icon = new Array(N).fill(null);
   const urban = new Uint8Array(N);
   const cityPop = new Map((STORE.layers.civ.cities || []).map((c) => [c.adcode, c.pop?.value || 0]));
@@ -521,7 +531,11 @@ export async function install(app) {
       else c = d < 600 ? mixc(PAL.coast, PAL.ocean, (d - 200) / 400) : mixc(PAL.ocean, PAL.deep, clamp((d - 600) / 3400, 0, 1));
       // 与陆地相邻的海一律算近岸浅色
       if (t !== 'lake') for (let k = 0; k < 6; k++) { const j = nb[i * 6 + k]; if (j >= 0 && !WATER_T.has(C.terrain[j]) && C.terrain[j]) { c = mixc(c, PAL.coast, 0.6); break; } }
-      waterCol[i] = c; ground[i] = toHexQ(c);
+      waterCol[i] = c; groundDay[i] = toHexQ(c);
+      const nc = t === 'lake' ? [14, 42, 68] : mixc([5, 16, 30], [16, 44, 72], clamp((c[2] - 71) / 130, 0, 1));
+      groundNight[i] = toHexQ(nc);
+      const pc = t === 'lake' ? [152, 174, 166] : mixc([174, 163, 140], [198, 189, 166], clamp((c[2] - 71) / 130, 0, 1));
+      groundParch[i] = toHexQ(pc);
       texKey[i] = (t === 'lake' ? 'lake' : d != null && d >= 200 ? 'ocean' : 'shelf') + ':' + (hashInt(i) & 3);
       continue;
     }
@@ -545,9 +559,10 @@ export async function install(app) {
     // 坡向阴影（西北光）+ 随机明暗
     const en = (d) => { const j = nb[i * 6 + d]; const v = j >= 0 ? E?.[j] : null; return v == null ? e : v; };
     const sh = (en(5) - en(2)) * 0.7 + (en(0) - en(3)) * 0.3;
-    c = scl(c, (1 + ((hashInt(i) & 1023) / 1023 - 0.5) * 0.08) * (1 + clamp(sh / 1400, -0.2, 0.2)));
+    const shadeF = (1 + ((hashInt(i) & 1023) / 1023 - 0.5) * 0.08) * (1 + clamp(sh / 1400, -0.2, 0.2));
+    c = scl(c, shadeF);
     if (foreign) { const l = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11; c = mixc(scl(mixc(c, [l, l, l], 0.6), 0.7), [70, 82, 96], 0.25); fogSum[0] += c[0]; fogSum[1] += c[1]; fogSum[2] += c[2]; fogSum[3]++; }
-    ground[i] = toHexQ(c);
+    groundDay[i] = toHexQ(c);
     // 纹理
     const v = hashInt(i) % 6;
     const crop = T.lcCrop?.[i] || 0, built = T.lcBuilt?.[i] || 0, tree = T.lcTree?.[i] || 0, snowF = T.lcSnow?.[i] || 0;
@@ -569,6 +584,35 @@ export async function install(app) {
       else if (built >= 0.06) lvl = Math.max(lvl, 2);
     }
     urban[i] = foreign ? 0 : lvl;
+    // 夜色主题：基于真实建成区（lcBuilt）+ 经济产出（civ.gold）计算夜光强度，呈现胡焕庸线灯海
+    if (foreign) {
+      groundNight[i] = toHexQ([12, 17, 25]);
+    } else {
+      const luma = c[0] * 0.29 + c[1] * 0.58 + c[2] * 0.13;
+      let nc = mixc([14, 23, 35], [luma * 0.25, luma * 0.29, luma * 0.36], 0.55);
+      if (relief === 'mountains') nc = mixc(nc, [30, 44, 62], 0.38);
+      if (bt === 'snow' || snowF >= 0.4) nc = mixc(nc, [56, 74, 96], 0.45);
+      const gVal = C.gold?.[i];
+      const builtTerm = built > 0 ? Math.pow(Math.min(1, built * 1.45), 0.52) : 0;
+      const goldTerm = gVal != null && gVal > 0 ? clamp(Math.log10(1 + gVal * 1.8) / 3.1, 0, 1) : builtTerm * 0.85;
+      const lit = clamp(builtTerm * 0.62 + goldTerm * 0.42 + (lvl >= 4 ? 0.2 : lvl >= 2 ? 0.1 : 0) + (ch ? 0.12 : 0), 0, 1);
+      nightLit[i] = lit;
+      if (lit > 0.1) nc = mixc(nc, lit > 0.65 ? [252, 206, 114] : [188, 128, 44], Math.pow(lit, 1.35) * 0.72);
+      groundNight[i] = toHexQ(nc);
+    }
+    // 青铜古舆主题：仿宋明青绿山水 + 宣纸古舆色盘
+    if (foreign) {
+      groundParch[i] = toHexQ([194, 185, 165]);
+    } else {
+      let pc = bt === 'grassland' ? [174, 189, 146] : bt === 'plains' ? [216, 204, 168] : bt === 'desert' ? [224, 201, 152] : bt === 'tundra' ? [184, 186, 166] : [238, 234, 222];
+      if (feat === 'forest' || feat === 'jungle') pc = mixc(pc, [118, 150, 116], 0.46);
+      else if (feat === 'marsh') pc = mixc(pc, [142, 168, 154], 0.4);
+      else if (crop >= 0.35) pc = mixc(pc, [214, 198, 134], 0.35);
+      if (relief === 'mountains') pc = mixc(pc, [140, 148, 136], 0.42);
+      else if (relief === 'hills') pc = mixc(pc, [176, 166, 138], 0.25);
+      pc = scl(pc, 0.88 + 0.12 * shadeF);
+      groundParch[i] = toHexQ(pc);
+    }
     // 图章
     const st = [];
     const hb = clamp(Math.floor(((ER?.[i] ?? 1500) - 800) / 1200), 0, 2);
@@ -647,8 +691,19 @@ export async function install(app) {
   }
 
   // ---- 网格以外的邻国陆地（worldland 图层：Natural Earth 陆地轮廓，异步载入）----
-  const FOG_LAND = fogSum[3] ? toHex([fogSum[0] / fogSum[3], fogSum[1] / fogSum[3], fogSum[2] / fogSum[3]]) : '#5a6068';
-  const OUT_SEA = toHex(mixc(PAL.ocean, PAL.deep, 0.35));
+  const FOG_LAND_DAY = fogSum[3] ? toHex([fogSum[0] / fogSum[3], fogSum[1] / fogSum[3], fogSum[2] / fogSum[3]]) : '#5a6068';
+  const OUT_SEA_DAY = toHex(mixc(PAL.ocean, PAL.deep, 0.35));
+  const THEME_CFG = {
+    day: { fog: FOG_LAND_DAY, sea: OUT_SEA_DAY, mist: 'rgba(24,48,74,0.92)', mist0: 'rgba(24,48,74,0)', mistSolid: '#18304a', lake: toHex(PAL.lake), worldLake: toHex(mixc(PAL.lake, [70, 82, 96], 0.45)), coastLandSea: '#2d6d97', oceanCss: '#0d2a47' },
+    night: { fog: '#0b1018', sea: '#05111f', mist: 'rgba(4,12,24,0.94)', mist0: 'rgba(4,12,24,0)', mistSolid: '#040c18', lake: '#0d2e4a', worldLake: '#081d33', coastLandSea: '#0b243f', oceanCss: '#05111f' },
+    parchment: { fog: '#c2b9a4', sea: '#b2a68d', mist: 'rgba(166,154,130,0.92)', mist0: 'rgba(166,154,130,0)', mistSolid: '#a69a82', lake: '#97b0a8', worldLake: '#a8b5ab', coastLandSea: '#c4baa2', oceanCss: '#a69a82' },
+  };
+  const tcfg = () => THEME_CFG[curTheme] || THEME_CFG.day;
+  const applyThemeDom = () => {
+    document.body.dataset.theme = curTheme;
+    document.documentElement.style.setProperty('--ocean', tcfg().oceanCss);
+  };
+  applyThemeDom();
   const [wx0, wy0, wx1, wy1] = map.allBounds;
   let worldLand = null, worldLakes = null;
   const loadWorld = () => {
@@ -712,8 +767,8 @@ export async function install(app) {
     }
   }
   // 湖岸格：用相邻陆地的底色把湖格超出平滑岸线的角补成陆地（湖面因此是圆滑的，不是六边形台阶）
-  const lakeShoreCol = new Array(N).fill(null);
-  for (let i = 0; i < N; i++) if (C.terrain[i] === 'lake') for (let d = 0; d < 6; d++) { const j = nb[i * 6 + d]; if (j >= 0 && !isWater[j]) { lakeShoreCol[i] = ground[j]; break; } }
+  const lakeShoreIdx = new Int32Array(N).fill(-1);
+  for (let i = 0; i < N; i++) if (C.terrain[i] === 'lake') for (let d = 0; d < 6; d++) { const j = nb[i * 6 + d]; if (j >= 0 && !isWater[j]) { lakeShoreIdx[i] = j; break; } }
 
   // ---- 农田：世界锚定的田块图案（每约 280 km 一个方向），田块跨格连续 ----
   const CROP_TW = 34000; // 图案一块的世界尺寸（米）
@@ -806,9 +861,10 @@ export async function install(app) {
     const list = hexesIn(X0 - mg, Y0 - mg, X0 + size / S + mg, Y0 + size / S + mg);
     const P = (i) => [(map.cx[i] - X0) * S + PAD, (map.cy[i] - Y0) * S + PAD];
     const toWorld = () => ctx.setTransform(S, 0, 0, S, -X0 * S + PAD, -Y0 * S + PAD);
-    // 1. 网格以外：海 + 邻国陆地（雾色：去饱和、压暗、偏青灰）+ 大湖
-    ctx.fillStyle = OUT_SEA; ctx.fillRect(0, 0, size, size);
-    if (worldLand) { toWorld(); ctx.fillStyle = FOG_LAND; ctx.fill(worldLand); ctx.fillStyle = toHex(mixc(PAL.lake, [70, 82, 96], 0.45)); ctx.fill(worldLakes); ctx.setTransform(1, 0, 0, 1, 0, 0); }
+    const TC = tcfg(), isNight = curTheme === 'night', isParch = curTheme === 'parchment';
+    // 1. 网格以外：海 + 邻国陆地（雾色）+ 大湖
+    ctx.fillStyle = TC.sea; ctx.fillRect(0, 0, size, size);
+    if (worldLand) { toWorld(); ctx.fillStyle = TC.fog; ctx.fill(worldLand); ctx.fillStyle = TC.worldLake; ctx.fill(worldLakes); ctx.setTransform(1, 0, 0, 1, 0, 0); }
     // 2. 网格内的海：低分辨率画再放大，深浅自然过渡
     if (list.length) {
       const f = clamp(Math.round(Rd / 1.6), 1, 10);
@@ -818,9 +874,9 @@ export async function install(app) {
       const lg = lowCv.getContext('2d'); lg.setTransform(1, 0, 0, 1, 0, 0); lg.globalAlpha = 1; lg.clearRect(0, 0, lowCv.width, lowCv.height);
       const byCol = new Map();
       // 网格最外圈向外柔和延伸一点，避免网格边缘露出硬台阶
-      for (const i of list) { if (!edgeHex[i]) continue; lg.globalAlpha = isWater[i] ? 0.45 : 0.3; lg.fillStyle = ground[i]; lg.beginPath(); const [x, y] = P(i); hexAt(lg, x / f, y / f, (Rd * 1.8) / f); lg.fill(); }
+      for (const i of list) { if (!edgeHex[i]) continue; lg.globalAlpha = isWater[i] ? 0.45 : 0.3; lg.fillStyle = groundOf(i); lg.beginPath(); const [x, y] = P(i); hexAt(lg, x / f, y / f, (Rd * 1.8) / f); lg.fill(); }
       lg.globalAlpha = 1;
-      for (const i of list) { if (!isWater[i] && !coastLand[i]) continue; const c = isWater[i] ? ground[i] : '#2d6d97'; let a = byCol.get(c); if (!a) byCol.set(c, (a = [])); a.push(i); }
+      for (const i of list) { if (!isWater[i] && !coastLand[i]) continue; const c = isWater[i] ? groundOf(i) : TC.coastLandSea; let a = byCol.get(c); if (!a) byCol.set(c, (a = [])); a.push(i); }
       for (const [c, arr] of byCol) { lg.fillStyle = c; lg.beginPath(); for (const i of arr) { const [x, y] = P(i); hexAt(lg, x / f, y / f, (Rd * 1.08) / f); } lg.fill(); }
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(lowCv, 0, 0, lw, lw, 0, 0, lw * f, lw * f);
@@ -829,13 +885,15 @@ export async function install(app) {
     if (Rc >= 2.5) {
       const wp = wavePattern(ctx, dpr), T2 = Math.round(84 * dpr);
       wp.setTransform(new DOMMatrix().translateSelf((-X0 * S) % T2, (-Y0 * S) % T2));
-      ctx.globalAlpha = clamp((Rc - 2.5) / 4, 0.3, 1); ctx.fillStyle = wp; ctx.fillRect(0, 0, size, size); ctx.globalAlpha = 1;
+      ctx.globalAlpha = clamp((Rc - 2.5) / 4, 0.3, 1) * (isNight ? 0.45 : isParch ? 0.65 : 1); ctx.fillStyle = wp; ctx.fillRect(0, 0, size, size); ctx.globalAlpha = 1;
     }
     if (worldLand) { // 网格外陆地盖住波纹；再叠一层雾中地貌的明暗斑（世界锚定，只是质感，不代表任何数据）
-      toWorld(); ctx.fillStyle = FOG_LAND; ctx.fill(worldLand);
+      toWorld(); ctx.fillStyle = TC.fog; ctx.fill(worldLand);
       ctx.save(); ctx.clip(worldLand); ctx.setTransform(1, 0, 0, 1, 0, 0);
       const fp = fogPattern(ctx), T3 = 256; fp.setTransform(new DOMMatrix().translateSelf((-X0 * S) % T3, (-Y0 * S) % T3));
+      ctx.globalAlpha = isNight ? 0.35 : isParch ? 0.14 : 1;
       ctx.fillStyle = fp; ctx.fillRect(0, 0, size, size); ctx.restore();
+      ctx.globalAlpha = 1;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
     }
     if (!list.length) { stats.built++; stats.lastChunkMs = Math.round(performance.now() - t0); return cv; }
@@ -849,42 +907,51 @@ export async function install(app) {
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     if (Rc >= 4) {
       chainPath(() => true);
-      ctx.strokeStyle = 'rgba(96,196,206,0.2)'; ctx.lineWidth = Rd * 0.7; ctx.stroke();
-      ctx.strokeStyle = 'rgba(120,214,214,0.16)'; ctx.lineWidth = Rd * 0.32; ctx.stroke();
+      if (isNight) {
+        ctx.strokeStyle = 'rgba(42,118,168,0.16)'; ctx.lineWidth = Rd * 0.65; ctx.stroke();
+        ctx.strokeStyle = 'rgba(110,186,232,0.12)'; ctx.lineWidth = Rd * 0.25; ctx.stroke();
+      } else if (isParch) {
+        ctx.strokeStyle = 'rgba(98,128,124,0.22)'; ctx.lineWidth = Rd * 0.72; ctx.stroke();
+        ctx.strokeStyle = 'rgba(72,96,94,0.18)'; ctx.lineWidth = Rd * 0.32; ctx.stroke();
+      } else {
+        ctx.strokeStyle = 'rgba(96,196,206,0.22)'; ctx.lineWidth = Rd * 0.72; ctx.stroke();
+        ctx.strokeStyle = 'rgba(130,224,224,0.18)'; ctx.lineWidth = Rd * 0.34; ctx.stroke();
+      }
     }
     // 4. 陆地底色
     const byCol = new Map();
-    for (const i of list) { if (isWater[i]) continue; const c = ground[i]; let a = byCol.get(c); if (!a) byCol.set(c, (a = [])); a.push(i); }
+    for (const i of list) { if (isWater[i]) continue; const c = groundOf(i); let a = byCol.get(c); if (!a) byCol.set(c, (a = [])); a.push(i); }
     const sc = 1 + 0.8 / Rd;
     for (const [c, arr] of byCol) { ctx.fillStyle = c; ctx.beginPath(); for (const i of arr) { const [x, y] = P(i); hexAt(ctx, x, y, Rd * sc); } ctx.fill(); }
     // 4b. 湖：湖岸格先补成岸边陆地色，再按平滑岸线填湖面（不再是六边形台阶）
     if (Rc >= 3) {
       byCol.clear();
-      for (const i of list) { const c = lakeShoreCol[i]; if (!c) continue; let a = byCol.get(c); if (!a) byCol.set(c, (a = [])); a.push(i); }
+      for (const i of list) { const j = lakeShoreIdx[i]; if (j < 0) continue; const c = groundOf(j); let a = byCol.get(c); if (!a) byCol.set(c, (a = [])); a.push(i); }
       if (byCol.size) {
         for (const [c, arr] of byCol) { ctx.fillStyle = c; ctx.beginPath(); for (const i of arr) { const [x, y] = P(i); hexAt(ctx, x, y, Rd * 1.02); } ctx.fill(); }
-        chainPath((c) => c.lake && c.closed); ctx.fillStyle = toHex(PAL.lake); ctx.fill('evenodd');
+        chainPath((c) => c.lake && c.closed); ctx.fillStyle = TC.lake; ctx.fill('evenodd');
       }
     }
     // 5. 地表纹理（农田用世界锚定图案，其它按格精灵）
-    if (Rc >= 5) {
+    if (Rc >= 5 && !isNight) {
       const rb = pickRb(Rd);
+      const texAlpha = isParch ? 0.56 : 1;
       const crops = new Map();
       for (const i of list) {
         if (isWater[i]) continue;
         const tk = texKey[i];
         if (!isForeign[i] && (tk.startsWith('crop') || tk.startsWith('paddy'))) { const ck = (tk.startsWith('paddy') ? 'paddy' : 'crop') + '|' + cropAng(i) + '|' + tk.split(':')[1]; let a = crops.get(ck); if (!a) crops.set(ck, (a = [])); a.push(i); continue; }
         const [x, y] = P(i);
-        ctx.globalAlpha = isForeign[i] ? 0.4 : Rc < 8 ? 0.7 : 1;
+        ctx.globalAlpha = (isForeign[i] ? 0.35 : Rc < 8 ? 0.7 : 1) * texAlpha;
         blit(ctx, getSprite('tex', tk, rb), x, y, Rd);
       }
       ctx.globalAlpha = 1;
       for (const [ck, arr] of crops) {
         const [kind, ang, lv] = ck.split('|');
         const pat = cropPattern(ctx, kind, S);
-        if (!pat) { ctx.globalAlpha = Rc < 8 ? 0.7 : 1; for (const i of arr) { const [x, y] = P(i); blit(ctx, getSprite('tex', texKey[i], rb), x, y, Rd); } ctx.globalAlpha = 1; continue; }
+        if (!pat) { ctx.globalAlpha = (Rc < 8 ? 0.7 : 1) * texAlpha; for (const i of arr) { const [x, y] = P(i); blit(ctx, getSprite('tex', texKey[i], rb), x, y, Rd); } ctx.globalAlpha = 1; continue; }
         pat.setTransform(new DOMMatrix().translateSelf(-X0 * S + PAD, -Y0 * S + PAD).rotateSelf(+ang * 180 / Math.PI));
-        ctx.fillStyle = pat; ctx.globalAlpha = lv === '4' ? 0.75 : 0.9;
+        ctx.fillStyle = pat; ctx.globalAlpha = (lv === '4' ? 0.75 : 0.9) * texAlpha;
         ctx.beginPath(); for (const i of arr) { const [x, y] = P(i); hexAt(ctx, x, y, Rd * 1.01); } ctx.fill();
         ctx.globalAlpha = 1;
       }
@@ -893,12 +960,18 @@ export async function install(app) {
     if (Rc > 11) {
       ctx.beginPath();
       for (const i of list) { if (isWater[i]) continue; const [x, y] = P(i); for (let d = 0; d < 3; d++) { const [a, b] = DIR_EDGE[d]; ctx.moveTo(x + CORNERS[a][0] * Rd, y + CORNERS[a][1] * Rd); ctx.lineTo(x + CORNERS[b][0] * Rd, y + CORNERS[b][1] * Rd); } }
-      ctx.strokeStyle = `rgba(0,0,0,${Math.min(0.07, (Rc - 11) * 0.005).toFixed(3)})`; ctx.lineWidth = dpr; ctx.lineCap = 'butt'; ctx.stroke();
+      ctx.strokeStyle = isNight ? `rgba(180,210,245,${Math.min(0.08, (Rc - 11) * 0.005).toFixed(3)})` : isParch ? `rgba(82,58,32,${Math.min(0.11, (Rc - 11) * 0.006).toFixed(3)})` : `rgba(0,0,0,${Math.min(0.07, (Rc - 11) * 0.005).toFixed(3)})`;
+      ctx.lineWidth = dpr; ctx.lineCap = 'butt'; ctx.stroke();
     }
     // 7. 浪花线（沿平滑岸线）
     chainPath(() => true);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    if (Rc < 4) { ctx.strokeStyle = 'rgba(240,226,180,0.5)'; ctx.lineWidth = 1.1 * dpr; ctx.stroke(); }
+    if (isNight) {
+      ctx.strokeStyle = 'rgba(104,172,224,0.34)'; ctx.lineWidth = Math.max(0.8, clamp(Rc * 0.06, 0.8, 2.2)) * dpr; ctx.stroke();
+    } else if (isParch) {
+      ctx.strokeStyle = 'rgba(66,48,28,0.52)'; ctx.lineWidth = clamp(Rc * 0.09, 0.9, 2.8) * dpr; ctx.stroke();
+      if (Rc >= 6) { ctx.strokeStyle = 'rgba(244,236,216,0.45)'; ctx.lineWidth = clamp(Rc * 0.04, 0.5, 1.4) * dpr; ctx.stroke(); }
+    } else if (Rc < 4) { ctx.strokeStyle = 'rgba(240,226,180,0.5)'; ctx.lineWidth = 1.1 * dpr; ctx.stroke(); }
     else {
       ctx.strokeStyle = 'rgba(214,196,150,0.55)'; ctx.lineWidth = clamp(Rc * 0.12, 1, 5) * dpr; ctx.stroke(); // 沙
       ctx.strokeStyle = 'rgba(242,252,252,0.62)'; ctx.lineWidth = clamp(Rc * 0.06, 0.7, 3) * dpr; ctx.stroke(); // 浪花
@@ -907,13 +980,15 @@ export async function install(app) {
     // 8. 立体图章（按行序 = 由北向南，近处压远处）；同类起伏的相邻格之间加「桥」，山脉 / 丘陵连成一线
     if (Rc >= 4) {
       const rb = pickRb(Rd);
+      const stampAlpha = isNight ? 0.34 : isParch ? 0.78 : 1;
       for (const i of list) {
         const st = stamps[i]; if (!st) continue;
         const [x, y] = P(i);
         for (const [k, key] of st) {
+          if (isNight && k !== 'm' && k !== 'h') continue; // 夜色下只保留山脉/丘陵剪影，城镇改由夜光灯海呈现
           if (k === 'm' ? Rc < 4.5 : k === 'u' ? Rc < (urban[i] >= 3 ? 4 : 7) : Rc < 6) continue;
           if (k !== 'm' && k !== 'u' && Rc < 9 && (k === 'r' || k === 'p')) continue;
-          ctx.globalAlpha = isForeign[i] ? 0.4 : 1;
+          ctx.globalAlpha = (isForeign[i] ? 0.35 : 1) * stampAlpha;
           blit(ctx, getSprite('stamp', k === 'u' ? key + ':' + pIdx(provOf[i]) : key, rb), x, y, Rd);
           if (k === 'm' || (k === 'h' && Rc >= 6)) for (const d of [0, 5, 4]) {
             const j = nb[i * 6 + d]; if (j < 0 || !stamps[j]?.some((q) => q[0] === k)) continue;
@@ -925,8 +1000,47 @@ export async function install(app) {
       }
       ctx.globalAlpha = 1;
     }
+    // 8b. 华灯夜色模式：真实建成区与 GDP 驱动的「卫星夜光灯海」
+    if (isNight) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (const i of list) {
+        if (!china[i] || isWater[i]) continue;
+        const lit = nightLit[i];
+        if (lit < 0.09) continue;
+        const [x, y] = P(i);
+        const rad = Rd * (0.95 + lit * 1.45);
+        const gr = ctx.createRadialGradient(x, y, 0, x, y, rad);
+        const a0 = Math.min(0.88, lit * 0.78);
+        if (lit >= 0.62) {
+          gr.addColorStop(0, `rgba(255,244,205,${a0.toFixed(3)})`);
+          gr.addColorStop(0.32, `rgba(255,196,82,${(a0 * 0.68).toFixed(3)})`);
+          gr.addColorStop(0.7, `rgba(218,118,28,${(a0 * 0.22).toFixed(3)})`);
+          gr.addColorStop(1, 'rgba(0,0,0,0)');
+        } else {
+          gr.addColorStop(0, `rgba(255,210,118,${(a0 * 0.72).toFixed(3)})`);
+          gr.addColorStop(0.45, `rgba(220,132,36,${(a0 * 0.28).toFixed(3)})`);
+          gr.addColorStop(1, 'rgba(0,0,0,0)');
+        }
+        ctx.fillStyle = gr;
+        ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+        // 放大后增加细腻街区灯火颗粒（按格内确定性分布）
+        if (Rc >= 4.5 && lit >= 0.16) {
+          const rand = rng(hashInt(i ^ 0x51a7));
+          const dots = Math.min(28, Math.round(3 + lit * lit * (Rc >= 14 ? 24 : 10)));
+          for (let q = 0; q < dots; q++) {
+            const ang = rand() * TAU, dist = Math.sqrt(rand()) * Rd * (0.35 + 0.52 * (1 - lit * 0.3));
+            const dx = x + Math.cos(ang) * dist, dy = y + Math.sin(ang) * dist * 0.88;
+            const sz = Math.max(0.8, (0.7 + rand() * 1.1) * dpr * clamp(Rc / 14, 0.65, 1.45));
+            ctx.fillStyle = q < 3 && lit > 0.55 ? 'rgba(255,250,224,0.85)' : rand() < 0.7 ? 'rgba(255,212,112,0.72)' : 'rgba(240,152,64,0.58)';
+            ctx.fillRect(dx - sz / 2, dy - sz / 2, sz, sz);
+          }
+        }
+      }
+      ctx.restore();
+    }
     // 9. 改良设施图标
-    if (Rc >= 28) {
+    if (Rc >= 28 && !isNight) {
       if (energyState === 0 && STORE.has('energy')) { energyState = 1; STORE.layer('energy').then(() => { if (mergeEnergy()) api.invalidate(); }).catch((e) => { console.warn('tiles: energy', e); energyState = 2; }); }
       const rb = pickRb(Rd);
       for (const i of list) { if (!icon[i]) continue; const [x, y] = P(i); blit(ctx, getSprite('icon', icon[i], rb), x - Rd * 0.46, y + Rd * 0.42, Rd * 0.8); }
@@ -953,16 +1067,17 @@ export async function install(app) {
   const visList = (map, pred) => { const out = []; const vis = map._vis; for (let i = 0; i < N; i++) if (vis[i] && pred(i)) out.push(i); return out; };
   const fillHexes = (ctx, map, arr, scale) => { for (let j = 0; j < arr.length; j += 96) { ctx.beginPath(); const e = Math.min(arr.length, j + 96); for (let q = j; q < e; q++) map.hexPath(ctx, arr[q], scale); ctx.fill(); } };
 
-  // 海雾：网格外接矩形以外渐变到不透明（原作：世界矩形外是 rgba(24,48,74,.92) 的海雾，边缘 260 km 柔和过渡）
-  const EXT = 320000, MIST = 'rgba(24,48,74,0.92)', MIST_SOLID = '#18304a';
+  // 海雾：网格外接矩形以外渐变到不透明（随主题切换海雾色）
+  const EXT = 320000;
   function drawMist(ctx, map) {
+    const TC = tcfg();
     const k = map.k, ox = map.ox, oy = map.oy, W = map.W, H = map.H, B = 260000;
     const X = (x) => (x - ox) * k, Y = (y) => (y - oy) * k;
     const a0 = X(wx0), b0 = Y(wy0), a1 = X(wx1), b1 = Y(wy1), d = B * k;
     ctx.save();
     const p = new Path2D(); p.rect(-10, -10, W + 20, H + 20); p.rect(a0 - d, b0 - d, a1 - a0 + 2 * d, b1 - b0 + 2 * d);
-    ctx.fillStyle = MIST; ctx.fill(p, 'evenodd');
-    const strip = (x0, y0, x1, y1, gx0, gy0, gx1, gy1) => { const g = ctx.createLinearGradient(gx0, gy0, gx1, gy1); g.addColorStop(0, 'rgba(24,48,74,0)'); g.addColorStop(1, MIST); ctx.fillStyle = g; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); };
+    ctx.fillStyle = TC.mist; ctx.fill(p, 'evenodd');
+    const strip = (x0, y0, x1, y1, gx0, gy0, gx1, gy1) => { const g = ctx.createLinearGradient(gx0, gy0, gx1, gy1); g.addColorStop(0, TC.mist0); g.addColorStop(1, TC.mist); ctx.fillStyle = g; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); };
     strip(a0 - d, b0 - d, a0, b1 + d, a0, 0, a0 - d, 0);
     strip(a1, b0 - d, a1 + d, b1 + d, a1, 0, a1 + d, 0);
     strip(a0, b0 - d, a1, b0, 0, b0, 0, b0 - d);
@@ -973,6 +1088,7 @@ export async function install(app) {
     ownsGrid: true,
     // 画进地图视口缓存（ctx 已带 dpr 变换；map.ox/oy/W/H 此时就是缓存画布的范围）
     drawBase(ctx, map) {
+      const TC = tcfg();
       const k = map.k, dpr = map.dpr, kb = bucketOf(k), S = kb * dpr, WW = CH / S;
       const x0 = map.ox, y0 = map.oy, x1 = map.ox + map.W / k, y1 = map.oy + map.H / k;
       const ix0 = Math.floor(x0 / WW), ix1 = Math.floor(x1 / WW), iy0 = Math.floor(y0 / WW), iy1 = Math.floor(y1 / WW);
@@ -983,7 +1099,7 @@ export async function install(app) {
         const bx0 = ix * WW, by0 = iy * WW;
         if (bx0 > wx1 + EXT || by0 > wy1 + EXT || bx0 + WW < wx0 - EXT || by0 + WW < wy0 - EXT) { todo.push([ix, iy, null]); continue; }
         needed++;
-        const key = kb.toFixed(9) + '|' + dpr + '|' + ix + '|' + iy;
+        const key = curTheme + '|' + kb.toFixed(9) + '|' + dpr + '|' + ix + '|' + iy;
         let c = chunks.get(key);
         if (!c && performance.now() - t0 < 50) { c = renderChunk(kb, dpr, ix, iy); chunks.set(key, c); }
         else if (c) touchLRU(key, c);
@@ -991,10 +1107,10 @@ export async function install(app) {
         todo.push([ix, iy, c]);
       }
       trimLRU(needed);
-      ctx.fillStyle = MIST_SOLID; ctx.fillRect(0, 0, map.W, map.H);
+      ctx.fillStyle = TC.mistSolid; ctx.fillRect(0, 0, map.W, map.H);
       if (missing) { // 来不及画的块：先用平面底色顶上
         const vis = map._vis;
-        const by = new Map(); for (let i = 0; i < N; i++) { if (!vis[i]) continue; const c = ground[i]; let a = by.get(c); if (!a) by.set(c, (a = [])); a.push(i); }
+        const by = new Map(); for (let i = 0; i < N; i++) { if (!vis[i]) continue; const c = groundOf(i); let a = by.get(c); if (!a) by.set(c, (a = [])); a.push(i); }
         for (const [c, arr] of by) { ctx.fillStyle = c; fillHexes(ctx, map, arr, 1.03); }
         clearTimeout(pendingTimer); pendingTimer = setTimeout(() => map.redraw(), 30);
       }
@@ -1032,12 +1148,13 @@ export async function install(app) {
       ctx.globalAlpha = 1;
       return true;
     },
-    // 省界：内侧玩家色光带 + 暗线 + 浅色虚线；国界：亮金线带辉光
+    // 省界：内侧玩家色光带 + 暗线 + 浅色虚线；国界：亮金线带辉光（古舆下改为朱砂双线）
     drawBorders(ctx, map) {
       const k = map.k, ox = map.ox, oy = map.oy, vis = map._vis, Rpx = s * k;
       const full = modeOf().mode === 'full';
-      const bandA = full ? 0.62 : 0.45;
-      // 色带宽度按屏幕像素（3–5 px），从全国视图起就清楚可见（原作的主要分省视觉）
+      const isNight = curTheme === 'night', isParch = curTheme === 'parchment';
+      const bandA = isNight ? (full ? 0.28 : 0.24) : isParch ? (full ? 0.42 : 0.34) : (full ? 0.62 : 0.45);
+      // 色带宽度按屏幕像素（3–5 px），从全国视图起就清楚可见
       const bw = clamp(Rpx * 0.17, 3, 5);
       const t = clamp(bw / (Rpx * 0.866), 0.05, 0.9);
       const byC = new Map();
@@ -1072,18 +1189,43 @@ export async function install(app) {
       };
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       lines(provE, true);
-      ctx.strokeStyle = 'rgba(15,10,5,0.55)'; ctx.lineWidth = clamp(Rpx * 0.09, 0.8, 2.2); ctx.stroke();
-      if (Rpx >= 4) { ctx.setLineDash([clamp(Rpx * 0.35, 2, 9), clamp(Rpx * 0.25, 2, 6)]); ctx.strokeStyle = 'rgba(255,236,190,0.55)'; ctx.lineWidth = clamp(Rpx * 0.04, 0.6, 1.3); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.strokeStyle = isNight ? 'rgba(90,145,205,0.42)' : isParch ? 'rgba(66,44,24,0.52)' : 'rgba(15,10,5,0.55)';
+      ctx.lineWidth = clamp(Rpx * 0.09, 0.8, 2.2); ctx.stroke();
+      if (Rpx >= 4) {
+        ctx.setLineDash([clamp(Rpx * 0.35, 2, 9), clamp(Rpx * 0.25, 2, 6)]);
+        ctx.strokeStyle = isNight ? 'rgba(235,206,140,0.34)' : isParch ? 'rgba(130,86,42,0.5)' : 'rgba(255,236,190,0.55)';
+        ctx.lineWidth = clamp(Rpx * 0.04, 0.6, 1.3); ctx.stroke(); ctx.setLineDash([]);
+      }
       lines(natE, false);
-      ctx.strokeStyle = 'rgba(255,200,90,0.22)'; ctx.lineWidth = clamp(Rpx * 0.4, 3, 9); ctx.stroke();
-      ctx.strokeStyle = 'rgba(30,20,6,0.6)'; ctx.lineWidth = clamp(Rpx * 0.16, 1.8, 4.5); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,232,160,0.85)'; ctx.lineWidth = clamp(Rpx * 0.08, 1.2, 3); ctx.stroke();
+      if (isParch) {
+        ctx.strokeStyle = 'rgba(168,52,38,0.22)'; ctx.lineWidth = clamp(Rpx * 0.42, 3.2, 9); ctx.stroke();
+        ctx.strokeStyle = 'rgba(72,26,18,0.72)'; ctx.lineWidth = clamp(Rpx * 0.16, 1.8, 4.2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(196,64,46,0.92)'; ctx.lineWidth = clamp(Rpx * 0.09, 1.2, 2.8); ctx.stroke();
+      } else {
+        ctx.strokeStyle = isNight ? 'rgba(255,204,96,0.28)' : 'rgba(255,200,90,0.22)'; ctx.lineWidth = clamp(Rpx * 0.4, 3, 9); ctx.stroke();
+        ctx.strokeStyle = 'rgba(30,20,6,0.6)'; ctx.lineWidth = clamp(Rpx * 0.16, 1.8, 4.5); ctx.stroke();
+        ctx.strokeStyle = isNight ? 'rgba(255,222,140,0.92)' : 'rgba(255,232,160,0.85)'; ctx.lineWidth = clamp(Rpx * 0.08, 1.2, 3); ctx.stroke();
+      }
     },
   };
 
+  const onThemeChange = [];
   const api = {
+    get theme() { return curTheme; },
+    setTheme(t) {
+      if (t !== 'day' && t !== 'night' && t !== 'parchment') return;
+      if (t === curTheme) return;
+      curTheme = t;
+      try { localStorage.setItem(THEME_KEY, t); } catch { /* */ }
+      applyThemeDom();
+      api.invalidate();
+      for (const f of onThemeChange) { try { f(t); } catch (e) { console.warn('tiles theme cb', e); } }
+      APP.urlState?.schedule?.('state');
+    },
+    onThemeChange,
+    nightLit,
     provColor: (ad) => provColor.get(+ad) || '#9aa8b8',
-    groundColor: (i) => ground[i] || null,
+    groundColor: (i) => groundOf(i) || null,
     urbanLevel: (i) => urban[i] || 0,
     isWater: (i) => !!isWater[i], isForeign: (i) => !!isForeign[i],
     lod: (m = MAP) => lodOf(m.s * m.k),
@@ -1091,6 +1233,10 @@ export async function install(app) {
     stats, renderer,
   };
   app.tiles = api;
+  app.urlExtras.push({
+    serialize: () => (curTheme !== 'day' ? 'theme=' + curTheme : null),
+    apply: (s) => { if (s.theme === 'day' || s.theme === 'night' || s.theme === 'parchment') api.setTheme(s.theme); },
+  });
   map.tileRenderer = renderer;
   loadWorld();
   // main.js 的金色省界线由 drawBorders 取代；保留地级市分界（调淡）

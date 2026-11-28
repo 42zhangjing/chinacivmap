@@ -8,7 +8,17 @@
 .ychip .yn { color: var(--ink-dim); font-size: 11px; }
 .ychip::after { content: ''; position: absolute; left: 50%; bottom: 1px; margin-left: -3px; border: 3px solid transparent; border-top-color: var(--gold); transition: transform 0.15s; transform-origin: 50% 25%; }
 .ychip.open::after { transform: rotate(180deg); }
-@media (max-width: 1500px) { .ychip .yn { display: none; } }
+@media (max-width: 2040px) { .ychip .yn { display: none; } }
+@media (max-width: 1620px) {
+  .ychip { padding: 0 4px; gap: 2px; }
+  .ychip .yi { font-size: 12.5px; }
+  .ychip b { font-size: 12px; }
+}
+@media (max-width: 1360px) {
+  .ychip[data-y="unemployment"] { display: none; }
+  .ychip { padding: 0 3px; }
+  .ychip b { font-size: 11.5px; }
+}
 
 /* ---------- 产出报告下拉 ---------- */
 .tb-report { position: fixed; z-index: 35; display: flex; flex-direction: column; overflow: hidden; }

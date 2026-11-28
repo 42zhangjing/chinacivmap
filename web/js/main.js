@@ -8,10 +8,10 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const state = { lens: null, map: null, panelHex: -1 };
 // 按顺序安装的功能模块（web/js/<name>.js）
-const MODULES = ['tiles', 'civlenses', 'overlays', 'banners', 'cityview', 'provview', 'advisors', 'explorer', 'rankings', 'daily', 'help', 'toolbar', 'minimap', 'southsea', 'urlstate'];
+const MODULES = ['tiles', 'civlenses', 'overlays', 'atmosphere', 'banners', 'cityview', 'provview', 'settler', 'corridor', 'atlas', 'advisors', 'explorer', 'rankings', 'sandbox', 'daily', 'help', 'toolbar', 'minimap', 'southsea', 'urlstate'];
 const mods = {};
 const FOLD = new Set(['城市', '探索', '排行']);
-const TOP_ICONS = { 顾问: '🏛', 城市: '🏙', 探索: '🧭', 省份: '🗺' };
+const TOP_ICONS = { 顾问: '🏛', 城市: '🏙', 探索: '🧭', 省份: '🗺', 沙盘: '🏛️', 纵览: '📏', 玩法: '🎯' };
 let drawer = null; // 当前打开的左侧抽屉 {name, close}
 // 模块共享的应用接口
 export const app = {

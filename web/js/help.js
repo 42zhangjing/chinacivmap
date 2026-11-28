@@ -210,7 +210,7 @@ function openShortcuts() {
   const body = APP.openModal(`<div class="keys-root"><h2 class="alm-h"><span class="ic q">?</span>操作</h2>
     <div class="keys-cols">
       <section><h3>移动</h3>${row('拖动', '平移地图')}${row('<kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>', '按住平移')}${row('滚轮 / <kbd>+</kbd> <kbd>-</kbd>', '缩放')}${row('双击', '在该点放大')}${row('双指', '捏合缩放、平移')}${row('<kbd>0</kbd>', '回到全国')}${row('小地图', '点击或拖动跳转')}</section>
-      <section><h3>探索</h3>${row('点城市', '城市视图')}${row('点土地', '所在省份')}${row('<kbd>/</kbd> / <kbd>Ctrl</kbd> <kbd>K</kbd>', '搜索')}${row('<kbd>L</kbd> / <kbd>Shift</kbd> <kbd>L</kbd>', '下一个 / 上一个视角')}${row('图例色带', '悬停或拖动只显示该区间')}${row('<kbd>R</kbd>', '资源图标开 / 关')}</section>
+      <section><h3>探索</h3>${row('点城市', '城市视图')}${row('点土地', '所在省份')}${row('<kbd>/</kbd> / <kbd>Ctrl</kbd> <kbd>K</kbd>', '搜索')}${row('<kbd>L</kbd> / <kbd>Shift</kbd> <kbd>L</kbd>', '下一个 / 上一个视角')}${row('图例色带', '悬停或拖动只显示该区间')}${row('<kbd>R</kbd>', '资源图标开 / 关')}${row('<kbd>T</kbd>', '切换 日光 / 夜色 / 古舆 主题')}${row('<kbd>M</kbd>', '开关高铁流光与奇观星辉')}</section>
       <section><h3>面板</h3>${row('<kbd>?</kbd>', '本窗口')}${row('<kbd>Esc</kbd>', '依次关闭：弹窗 → 搜索 → 浮层（分享、产出报告、视角选择、图层）→ 抽屉 → 面板')}${row('📖 百科', '口径、规则与全部数据来源')}</section>
     </div>
     <p class="keys-foot">每个数字都来自公开数据，口径与出处见「百科 → 数据来源」。地址栏随时记录当前视图，复制即可分享同一画面。在输入框里打字时快捷键不生效（Esc 除外）。</p></div>`);
