@@ -73,7 +73,8 @@ await check('main.js MODULES 清单、相对 import 与 CSS 引用存在性', ()
   // 检查 index.html 引用的静态资源
   const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
   for (const ref of html.matchAll(/(?:href|src)="((?!https?:|data:)[^"]+)"/g)) {
-    assert.ok(fs.existsSync(path.join(WEB, ref[1])), `index.html 引用了不存在的文件：web/${ref[1]}`);
+    const cleanPath = ref[1].split(/[?#]/)[0];
+    assert.ok(fs.existsSync(path.join(WEB, cleanPath)), `index.html 引用了不存在的文件：web/${cleanPath}`);
   }
   assert.ok(fs.readdirSync(CSS_DIR).length >= 10, 'web/css 样式文件数异常');
 });

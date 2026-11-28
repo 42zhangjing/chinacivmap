@@ -1,0 +1,17 @@
+# Cloudflare Pages 缓存策略：
+# 前端代码与样式走 ETag 协商（未变更返回 304，发版即时生效，避免 4 小时旧缓存）
+/style.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 字体与大数据图层保留较长缓存
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  Cache-Control: public, max-age=86400, must-revalidate
