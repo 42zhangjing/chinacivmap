@@ -19,7 +19,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const isN = (v) => typeof v === 'number' && isFinite(v);
 const LS = { get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 隐私模式等 */ } } };
 const K_STATS = 'chinaciv.daily.stats.v1', K_TODAY = 'chinaciv.daily.today.v1', K_DUEL = 'chinaciv.duel.best.v1';
-const SITE = 'https://chinacivmap.com';
+const SITE = 'https://chinaciv.chengyu.dev';
 
 // ---------- 日期与种子 ----------
 const todayCN = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // 北京时间日期

@@ -269,7 +269,7 @@ const RENDER = {
     <h3>分辨率要诚实</h3>
     <p>格子是 25 km，但很多数据没有这么细：GDP 是<b>县级</b>值按面积 / 人口摊到格；R&D 除广东地市和直辖市外是<b>省级总额</b>的模型摊分；粮食是 2010 年作物格局校准到 2025 年<b>省级</b>总量；信众是<b>省级</b>调查比例 × 格人口。所以格级的金币、科技、食物、信仰都只是「真实总量的一种空间分配」，不是格内实测值。详见「已知缺口」。</p>
     <h3>源码</h3>
-    <p>本项目在 GitHub 开源：<a href="https://github.com/wanghao2025100-oss/chinacivmap" target="_blank" rel="noopener noreferrer">github.com/wanghao2025100-oss/chinacivmap</a>（代码为 MIT 许可；数据沿用各来源的原许可，见「数据来源」）。</p>
+    <p>本站点源码：<a href="https://github.com/42zhangjing/chinacivmap" target="_blank" rel="noopener noreferrer">github.com/42zhangjing/chinacivmap</a>，基于开源项目 <a href="https://github.com/wanghao2025100-oss/chinacivmap" target="_blank" rel="noopener noreferrer">wanghao2025100-oss/chinacivmap</a>（代码为 MIT 许可；数据沿用各来源的原许可，见「数据来源」）。</p>
     <h3>致谢</h3>
     <ul>
       <li>数据：${top ? `${top} 等 ${S.counts.publishers} 个发布方` : '见「数据来源」'}，以及 OpenStreetMap 与维基百科的全体贡献者。各数据按其原许可使用，逐条见「数据来源」。行政区划边界：阿里云 DataV。</li>
